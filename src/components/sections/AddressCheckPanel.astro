@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/AddressCheckPanel.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { SITE } from "@config/site";
 import { formatRubles } from "@lib/format";
@@ -27,8 +28,8 @@ type Props = {
 };
 
 const {
-  title = "Заявка на подключение",
-  lead = "Не будем делать вид, будто сайт уже знает всё о вашем доме. Нам важен номер: менеджер уточнит район, задачу и предложит честный вариант подключения.",
+  title = editorialCopy.data_1,
+  lead = editorialCopy.data_2,
   tariffs = [],
   selectedTariff = null,
   initialAddress = null,
@@ -39,9 +40,9 @@ const {
 } = Astro.props;
 
 const optionLabels: Record<TariffOption, string> = {
-  routerRent: "Нужен роутер",
-  staticIp: "Нужен статический IP",
-  tvPack: "Нужно ТВ"
+  routerRent: editorialCopy.data_3,
+  staticIp: editorialCopy.data_4,
+  tvPack: editorialCopy.data_5
 };
 
 const requestedTariff = tariffs.find((tariff) => tariff.slug === selectedTariff);
@@ -56,7 +57,7 @@ const selectedPrice =
     ? calculateMonthlyPrice(selectedTariffData).total
     : null;
 const selectedPriceLabel =
-  selectedPrice !== null ? `${formatRubles(selectedPrice)}/мес. до\u00a0дополнительных опций` : "";
+  selectedPrice !== null ? `${formatRubles(selectedPrice)}${editorialCopy.data_41}` : "";
 const availableOptions = Array.from(new Set(tariffs.flatMap((tariff) => tariff.availableOptions)));
 const formStartedAt = Date.now().toString();
 const actionData = actionResult?.data;
@@ -77,7 +78,9 @@ function getOptionHint(option: TariffOption): string {
     )
     .find((amount): amount is number => typeof amount === "number");
 
-  return optionPrice ? `+${formatRubles(optionPrice)}/мес.` : "по\u00a0выбранному тарифу";
+  return optionPrice
+    ? `+${formatRubles(optionPrice)}${editorialCopy.data_42}`
+    : editorialCopy.data_6;
 }
 ---
 
@@ -91,19 +94,19 @@ function getOptionHint(option: TariffOption): string {
 >
   <span class="visually-hidden" id="address-check" aria-hidden="true"></span>
   <div class="address-copy">
-    <p class="eyebrow">Обратный звонок</p>
+    <p class="eyebrow">{editorialCopy.p_7}</p>
     <h2>{title}</h2>
     <p>{lead}</p>
-    <ol class="mini-flow" aria-label="Шаги заявки">
-      <li>Телефон</li>
-      <li>Живой звонок</li>
-      <li>Понятное предложение</li>
-      <li>Подключение без сюрпризов</li>
+    <ol class="mini-flow" aria-label={editorialCopy.aria_label_8}>
+      <li>{editorialCopy.li_9}</li>
+      <li>{editorialCopy.li_10}</li>
+      <li>{editorialCopy.li_11}</li>
+      <li>{editorialCopy.li_12}</li>
     </ol>
     {
       selectedTariffData && selectedPrice !== null && (
         <div class="price-summary" data-price-summary aria-live="polite">
-          <span>Ориентир для разговора</span>
+          <span>{editorialCopy.span_13}</span>
           <strong data-price-title>{selectedTariffData.title}</strong>
           <p data-price-value>{selectedPriceLabel}</p>
         </div>
@@ -126,21 +129,18 @@ function getOptionHint(option: TariffOption): string {
       actionData && (
         <div class="form-status is-success" id={formStatusId} role="status" tabindex="-1">
           <strong>{actionData.message}</strong>
-          <span>Номер заявки: {actionData.leadId}</span>
           <span>
-            Специалист перезвонит, уточнит детали и&nbsp;предложит актуальный вариант по адресу.
+            {editorialCopy.span_14} {actionData.leadId}
           </span>
+          <span>{editorialCopy.span_15}</span>
         </div>
       )
     }
     {
       actionError && (
         <div class="form-status is-error" id={formStatusId} role="alert" tabindex="-1">
-          <strong>Заявка не отправлена</strong>
-          <span>
-            {actionError.message ??
-              "Проверьте телефон, адрес, тариф и согласие на\u00a0обработку данных."}
-          </span>
+          <strong>{editorialCopy.strong_16}</strong>
+          <span>{actionError.message ?? editorialCopy.label_17}</span>
         </div>
       )
     }
@@ -148,28 +148,33 @@ function getOptionHint(option: TariffOption): string {
     <input name="sourcePath" type="hidden" value={Astro.url.pathname} />
     <input name="formStartedAt" type="hidden" value={formStartedAt} />
     <label class="visually-hidden">
-      <span>Оставьте это поле пустым</span>
+      <span>{editorialCopy.span_18}</span>
       <input name="website" type="text" tabindex="-1" autocomplete="off" />
     </label>
 
     <fieldset class="form-group">
-      <legend>Телефон для звонка</legend>
+      <legend>{editorialCopy.legend_19}</legend>
       <div class="contact-grid">
         <label class="form-field">
-          <span>Телефон</span>
+          <span>{editorialCopy.span_20}</span>
           <input
             name="phone"
             type="tel"
             autocomplete="tel"
             inputmode="tel"
-            placeholder="+7"
+            placeholder={editorialCopy.placeholder_21}
             value={initialPhone ?? ""}
             required
           />
         </label>
         <label class="form-field">
-          <span>Имя, если удобно</span>
-          <input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" />
+          <span>{editorialCopy.span_22}</span>
+          <input
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder={editorialCopy.placeholder_23}
+          />
         </label>
       </div>
     </fieldset>
@@ -177,15 +182,15 @@ function getOptionHint(option: TariffOption): string {
     {
       tariffs.length > 0 && (
         <fieldset class="form-group">
-          <legend>Ориентир по тарифу</legend>
+          <legend>{editorialCopy.legend_24}</legend>
           <div class="choice-grid">
             {tariffs.map((tariff) => {
               const price = calculateMonthlyPrice(tariff);
               const hasConfirmedPrice = tariff.commercialReview.priceStatus === "confirmed";
               const hasConfirmedSpeed = tariff.commercialReview.speedStatus === "confirmed";
               const priceLabel = hasConfirmedPrice
-                ? `${formatRubles(price.total)}/мес. до\u00a0дополнительных опций`
-                : "стоимость уточняется по адресу";
+                ? `${formatRubles(price.total)}${editorialCopy.label_43}`
+                : editorialCopy.label_44;
 
               return (
                 <label
@@ -203,10 +208,14 @@ function getOptionHint(option: TariffOption): string {
                   <span>
                     <strong>{tariff.title}</strong>
                     <small>
-                      {hasConfirmedSpeed ? `${tariff.speedDownload} Мбит/с` : "скорость по адресу"}
+                      {hasConfirmedSpeed
+                        ? `${tariff.speedDownload}${editorialCopy.label_45}`
+                        : editorialCopy.label_46}
                     </small>
                     <em>
-                      {hasConfirmedPrice ? `${formatRubles(price.total)}/мес.` : "уточняется"}
+                      {hasConfirmedPrice
+                        ? `${formatRubles(price.total)}${editorialCopy.label_47}`
+                        : editorialCopy.label_48}
                     </em>
                   </span>
                 </label>
@@ -220,7 +229,7 @@ function getOptionHint(option: TariffOption): string {
     {
       availableOptions.length > 0 && (
         <fieldset class="form-group">
-          <legend>Пожелания к&nbsp;подключению</legend>
+          <legend>{editorialCopy.legend_25}</legend>
           <div class="option-grid">
             {availableOptions.map((option) => {
               const optionHint = getOptionHint(option);
@@ -243,22 +252,22 @@ function getOptionHint(option: TariffOption): string {
     }
 
     <fieldset class="form-group">
-      <legend>Населённый пункт и адрес, если уже знаете</legend>
+      <legend>{editorialCopy.legend_26}</legend>
       <div class="contact-grid">
         <label class="form-field">
-          <span>Населённый пункт</span>
+          <span>{editorialCopy.span_27}</span>
           <select name="addressCity" autocomplete="address-level2">
             {SITE.serviceLocations.map((location) => <option value={location}>{location}</option>)}
-            <option value="manual">Уточнить по телефону</option>
+            <option value="manual">{editorialCopy.option_28}</option>
           </select>
         </label>
         <label class="form-field">
-          <span>Район, улица или адрес</span>
+          <span>{editorialCopy.span_29}</span>
           <input
             name="address"
             type="text"
             autocomplete="street-address"
-            placeholder="Например: ФМР, ул. Красная, частный дом"
+            placeholder={editorialCopy.placeholder_30}
             value={initialAddress ?? ""}
           />
         </label>
@@ -268,20 +277,22 @@ function getOptionHint(option: TariffOption): string {
     <label class="consent-check">
       <input name="consent" type="checkbox" value="true" required />
       <span>
-        Согласен на обработку персональных данных для обратного звонка и&nbsp;ознакомлен с
-        <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">политикой ПД</a>.
+        {editorialCopy.span_31}
+        <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">{editorialCopy.a_32}</a
+        >.
       </span>
     </label>
 
-    <button type="submit">Отправить заявку</button>
+    <button type="submit">{editorialCopy.button_33}</button>
     <p class="form-note" id="lead-form-note">
-      Достаточно телефона. Адрес, тариф и&nbsp;дополнительные пожелания можно уточнить уже
-      в&nbsp;разговоре со&nbsp;специалистом Kubtel.
+      {editorialCopy.p_34}
     </p>
   </form>
 </section>
 
 <script>
+  import editorialCopy from "@content/copy/components/sections/AddressCheckPanel.json";
+
   const panel = document.querySelector<HTMLElement>("[data-address-check]");
 
   if (panel) {
@@ -400,7 +411,7 @@ function getOptionHint(option: TariffOption): string {
       if (hint) {
         hint.textContent = isSupported
           ? (hint.dataset.defaultHint ?? "")
-          : "Недоступно для\u00a0выбранного тарифа";
+          : editorialCopy.message_35;
       }
     });
   }
@@ -410,24 +421,24 @@ function getOptionHint(option: TariffOption): string {
     const status = existingStatus ?? document.createElement("div");
     const tariff = form.querySelector<HTMLInputElement>('input[name="tariff"]:checked');
     const choice = tariff?.closest(".choice-card") as HTMLElement | null;
-    const title = choice?.dataset.tariffTitle ?? "выбранный тариф";
-    const price = choice?.dataset.tariffPrice ?? "стоимость уточним на\u00a0звонке";
+    const title = choice?.dataset.tariffTitle ?? editorialCopy.message_36;
+    const price = choice?.dataset.tariffPrice ?? editorialCopy.message_37;
 
     status.className = "form-status is-error";
     status.id = "lead-form-status";
     status.setAttribute("role", "alert");
     status.setAttribute("tabindex", "-1");
     status.replaceChildren(
-      createStatusLine("strong", "Заявка не отправлена с этого адреса."),
+      createStatusLine("strong", editorialCopy.message_38),
       createStatusLine(
         "span",
-        "Позвоните " +
+        editorialCopy.message_39 +
           (panel?.dataset.contactPhone ?? "") +
-          " или напишите на " +
+          editorialCopy.message_40 +
           (panel?.dataset.contactEmail ?? "") +
           "."
       ),
-      createStatusLine("span", `Вы выбрали: ${title}, ${price}.`)
+      createStatusLine("span", `${editorialCopy.message_49}${title}, ${price}.`)
     );
 
     if (!existingStatus) {

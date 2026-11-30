@@ -1,39 +1,40 @@
 ---
+import editorialCopy from "@content/copy/components/layout/Footer.json";
 import { getSitePath, SITE } from "@config/site";
 
 const footerGroups = [
   {
-    title: "Частным лицам",
+    title: editorialCopy.data_1,
     href: "/individual/",
     links: [
-      { href: "/individual/configurator/", label: "Конфигуратор услуг" },
-      { href: "/payment/", label: "Оплата" },
-      { href: "/devices/", label: "Устройства" }
+      { href: "/individual/configurator/", label: editorialCopy.data_2 },
+      { href: "/payment/", label: editorialCopy.data_3 },
+      { href: "/devices/", label: editorialCopy.data_4 }
     ]
   },
   {
-    title: "Бизнесу",
+    title: editorialCopy.data_5,
     href: "/business/",
     links: [
-      { href: "/business/b2b/", label: "Для бизнеса (B2B)" },
-      { href: "/business/b2g/", label: "Для госзаказчиков (B2G)" },
-      { href: "/business/b2o/", label: "Операторам связи (B2O)" },
-      { href: "/business/request/", label: "Заявка для бизнеса" }
+      { href: "/business/b2b/", label: editorialCopy.data_6 },
+      { href: "/business/b2g/", label: editorialCopy.data_7 },
+      { href: "/business/b2o/", label: editorialCopy.data_8 },
+      { href: "/business/request/", label: editorialCopy.data_9 }
     ]
   },
   {
-    title: "Компания",
+    title: editorialCopy.data_10,
     links: [
-      { href: "/news/", label: "Новости" },
-      { href: "/careers/", label: "Вакансии" },
-      { href: "/contacts/", label: "Контакты" }
+      { href: "/news/", label: editorialCopy.data_11 },
+      { href: "/careers/", label: editorialCopy.data_12 },
+      { href: "/contacts/", label: editorialCopy.data_13 }
     ]
   },
   {
-    title: "Помощь",
+    title: editorialCopy.data_14,
     links: [
-      { href: "/search/", label: "Поиск" },
-      { href: "/documents/", label: "Документы" }
+      { href: "/search/", label: editorialCopy.data_15 },
+      { href: "/documents/", label: editorialCopy.data_16 }
     ]
   }
 ];
@@ -41,7 +42,11 @@ const footerGroups = [
 
 <footer class="site-footer">
   <div>
-    <a class="footer-brand" href={getSitePath("/")} aria-label={`${SITE.name}, на главную`}>
+    <a
+      class="footer-brand"
+      href={getSitePath("/")}
+      aria-label={`${SITE.name}${editorialCopy.aria_label_18}`}
+    >
       <img
         class="footer-brand-logo"
         src={getSitePath("/logo-wordmark.svg")}
@@ -51,7 +56,7 @@ const footerGroups = [
       />
     </a>
   </div>
-  <nav aria-label="Нижняя навигация">
+  <nav aria-label={editorialCopy.aria_label_17}>
     <div class="site-footer__groups">
       {
         footerGroups.map((group) => (

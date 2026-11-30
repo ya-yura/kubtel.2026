@@ -1,41 +1,39 @@
 ---
+import editorialCopy from "@content/copy/components/sections/AddressStateMap.json";
 const addressStates = [
   {
     status: "available",
-    label: "Телефон получен",
-    title: "Заявка сразу попадает к специалисту",
-    description:
-      "Главный результат формы\u00a0— контакт для живого звонка, а не обещание автоматического ответа."
+    label: editorialCopy.data_1,
+    title: editorialCopy.data_2,
+    description: editorialCopy.data_3
   },
   {
     status: "manual",
-    label: "Детали уточняются",
-    title: "Район и задачу проговаривают голосом",
-    description:
-      "Адрес, дом, тариф и дополнительные пожелания можно спокойно уточнить уже в\u00a0разговоре."
+    label: editorialCopy.data_4,
+    title: editorialCopy.data_5,
+    description: editorialCopy.data_6
   },
   {
     status: "unavailable",
-    label: "Нет ложных обещаний",
-    title: "Не продаём невозможное заранее",
-    description:
-      "Если подключение не подходит по условиям, менеджер говорит об этом прямо и предлагает альтернативу."
+    label: editorialCopy.data_7,
+    title: editorialCopy.data_8,
+    description: editorialCopy.data_9
   },
   {
     status: "error",
-    label: "Ошибка формы",
-    title: "Просим поправить телефон",
-    description: "Форма не отправляет пустой контакт в отдел продаж и помогает исправить номер."
+    label: editorialCopy.data_10,
+    title: editorialCopy.data_11,
+    description: editorialCopy.data_12
   }
 ];
 ---
 
 <section class="section-pad state-map-section" id="address-states">
   <div class="section-heading">
-    <p class="eyebrow">Состояния формы</p>
-    <h2>Заявка должна быть понятной уже после одного номера</h2>
+    <p class="eyebrow">{editorialCopy.p_13}</p>
+    <h2>{editorialCopy.h2_14}</h2>
     <p>
-      Этот блок описывает поведение phone-first формы для будущих доработок CRM и&nbsp;аналитики.
+      {editorialCopy.p_15}
     </p>
   </div>
   <div class="state-grid">

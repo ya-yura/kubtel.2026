@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/HomepageControlDeck.json";
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
 import copy from "@content/pages/home-links.json";
 import { getResidentialServiceVisual } from "@lib/visuals";
@@ -10,9 +11,9 @@ type Props = {
 
 const { services } = Astro.props;
 const serviceLabels: Record<string, string> = {
-  connectivity: "Интернет",
-  media: "Телевидение",
-  security: "Видеонаблюдение"
+  connectivity: editorialCopy.data_1,
+  media: editorialCopy.data_2,
+  security: editorialCopy.data_3
 };
 const featuredServices = services
   .filter((service) => ["internet", "tv", "cctv"].includes(service.slug))

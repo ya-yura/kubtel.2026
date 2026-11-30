@@ -1,10 +1,11 @@
 ---
+import editorialCopy from "@content/copy/components/sections/SupportPathways.json";
 import { getPhoneHref, SITE } from "@config/site";
 import SectionHeading from "@components/ui/SectionHeading.astro";
 
 const chatLinks = [
-  SITE.vkChatUrl ? { label: "Написать в VK", href: SITE.vkChatUrl } : null,
-  SITE.maxChatUrl ? { label: "Написать в MAX", href: SITE.maxChatUrl } : null
+  SITE.vkChatUrl ? { label: editorialCopy.data_1, href: SITE.vkChatUrl } : null,
+  SITE.maxChatUrl ? { label: editorialCopy.data_2, href: SITE.maxChatUrl } : null
 ].filter((item): item is { label: string; href: string } => Boolean(item));
 
 const officeMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(SITE.officeAddress)}`;
@@ -12,29 +13,29 @@ const officeMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(SITE.off
 
 <section class="section-pad support-pathways" id="support-pathways">
   <SectionHeading
-    eyebrow="Каналы связи"
-    title="Выберите удобный способ обращения"
-    description="Телефон, почта, официальные чаты и адрес офиса собраны в одном месте."
+    eyebrow={editorialCopy.eyebrow_3}
+    title={editorialCopy.title_4}
+    description={editorialCopy.description_5}
   />
   <div class="pathway-grid support-channel-grid">
     <article>
-      <span>Единый круглосуточный номер</span>
+      <span>{editorialCopy.span_6}</span>
       <h3>{SITE.supportDirectPhone}</h3>
-      <p>Подключение, техническая поддержка, вопросы по оплате и услугам.</p>
-      <a href={getPhoneHref(SITE.supportDirectPhone)}>Позвонить</a>
+      <p>{editorialCopy.p_7}</p>
+      <a href={getPhoneHref(SITE.supportDirectPhone)}>{editorialCopy.a_8}</a>
     </article>
     <article>
-      <span>Почта</span>
+      <span>{editorialCopy.span_9}</span>
       <h3>{SITE.supportEmail}</h3>
-      <p>Для заявок, которые удобно описать письмом: адрес, договор, скриншот, история вопроса.</p>
-      <a href={`mailto:${SITE.supportEmail}`}>Написать</a>
+      <p>{editorialCopy.p_10}</p>
+      <a href={`mailto:${SITE.supportEmail}`}>{editorialCopy.a_11}</a>
     </article>
     {
       chatLinks.length > 0 && (
         <article>
-          <span>Мессенджеры</span>
-          <h3>Официальные чаты</h3>
-          <p>Выберите подтверждённый канал поддержки.</p>
+          <span>{editorialCopy.span_12}</span>
+          <h3>{editorialCopy.h3_13}</h3>
+          <p>{editorialCopy.p_14}</p>
           <div class="button-row">
             {chatLinks.map((chat) => (
               <a href={chat.href} target="_blank" rel="noopener noreferrer">
@@ -46,9 +47,9 @@ const officeMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(SITE.off
       )
     }
     <article>
-      <span>Офис</span>
+      <span>{editorialCopy.span_15}</span>
       <h3>{SITE.officeAddress}</h3>
-      <a href={officeMapUrl} target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+      <a href={officeMapUrl} target="_blank" rel="noopener noreferrer">{editorialCopy.a_16}</a>
     </article>
   </div>
 </section>

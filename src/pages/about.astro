@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/about.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { getSitePath } from "@config/site";
@@ -6,19 +7,17 @@ import { promoVisuals } from "@lib/visuals";
 ---
 
 <BaseLayout
-  title="О локальном провайдере"
-  description="Kubtel как местная команда Краснодара: живое отношение, понятные условия и внимательный сервис."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/about/"
   pageType="AboutPage"
 >
   <section class="page-intro section-pad visual-intro">
     <div>
-      <p class="eyebrow">О компании</p>
-      <h1>Kubtel&nbsp;— местная команда, которая отвечает за связь в&nbsp;своём городе</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1>{editorialCopy.h1_4}</h1>
       <p>
-        Мы работаем рядом с&nbsp;абонентами, знаем город, районы и&nbsp;реальные условия
-        подключения. Поэтому стараемся говорить с&nbsp;клиентом понятно и&nbsp;доводить обращение
-        до&nbsp;решения.
+        {editorialCopy.p_5}
       </p>
     </div>
     <PromoImage visual={promoVisuals.localTeam} class="is-page-intro" loading="eager" />
@@ -26,16 +25,12 @@ import { promoVisuals } from "@lib/visuals";
   <section class="section-pad narrative-section visual-story-split">
     <PromoImage visual={promoVisuals.support} class="is-inline" showMeta={false} />
     <div>
-      <h2>Понятные условия вместо давления</h2>
+      <h2>{editorialCopy.h2_6}</h2>
       <p>
-        Клиенту важно заранее видеть условия, цену после акции, состав услуги и&nbsp;порядок
-        обращения в поддержку. Kubtel строит коммуникацию вокруг этих вещей, а&nbsp;не вокруг
-        навязанной заявки.
+        {editorialCopy.p_7}
       </p>
       <p>
-        Главный показатель доверия&nbsp;— клиенты, которые приходят по&nbsp;рекомендации. Сосед,
-        коллега или технически подкованный друг советует Kubtel не&nbsp;за громкий баннер,
-        а&nbsp;потому что обещанное правда происходит.
+        {editorialCopy.p_8}
       </p>
     </div>
   </section>
@@ -45,13 +40,12 @@ import { promoVisuals } from "@lib/visuals";
   >
     <PromoImage visual={promoVisuals.documents} class="is-inline" showMeta={false} />
     <div>
-      <p class="eyebrow">Документы</p>
-      <h2 id="about-documents-title">Условия и реквизиты</h2>
+      <p class="eyebrow">{editorialCopy.p_9}</p>
+      <h2 id="about-documents-title">{editorialCopy.h2_10}</h2>
       <p>
-        Юридические данные, условия связи и политика обработки персональных данных собраны в одном
-        месте — без лишних переходов и поиска по сайту.
+        {editorialCopy.p_11}
       </p>
-      <a class="card-action" href={getSitePath("/documents/")}>Открыть документы</a>
+      <a class="card-action" href={getSitePath("/documents/")}>{editorialCopy.a_12}</a>
     </div>
   </section>
 </BaseLayout>

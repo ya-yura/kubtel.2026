@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/layout/StickyCta.json";
 import { getSitePath, SITE } from "@config/site";
 
 const basePath = SITE.basePath === "/" ? "" : SITE.basePath.replace(/\/$/, "");
@@ -30,12 +31,12 @@ const quietSections = [
   "/design-system/"
 ];
 const shouldRender = !quietSections.some((path) => currentPath.startsWith(path));
-const label = isBusinessPath ? "Оставить заявку" : "Проверить подключение";
-const hint = isBusinessPath ? "Заявка для бизнеса" : "Адрес и условия уточним по заявке";
+const label = isBusinessPath ? editorialCopy.data_1 : editorialCopy.data_2;
+const hint = isBusinessPath ? editorialCopy.data_3 : editorialCopy.data_4;
 const href = isBusinessPath
   ? `/business/request/?segment=${businessSegment}`
   : "/individual/configurator/#configurator";
-const actionLabel = isBusinessPath ? "Оставить заявку" : "Проверить";
+const actionLabel = isBusinessPath ? editorialCopy.data_5 : editorialCopy.data_6;
 ---
 
 {

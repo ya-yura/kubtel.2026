@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/FunnelOverview.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { getSitePath } from "@config/site";
 import { promoVisuals } from "@lib/visuals";
@@ -7,57 +8,52 @@ import { promoVisuals } from "@lib/visuals";
 <section class="section-pad funnel-section" id="connection-flow">
   <div class="visual-section-head">
     <div class="section-heading">
-      <p class="eyebrow">Сценарий заявки</p>
-      <h2>Сначала телефон. Всё остальное выясним по-человечески</h2>
+      <p class="eyebrow">{editorialCopy.p_1}</p>
+      <h2>{editorialCopy.h2_2}</h2>
       <p>
-        Главная задача сайта&nbsp;— быстро передать отделу продаж живой контакт. Без фальшивых
-        технических обещаний, лишних шагов и&nbsp;сценариев, которые потом неловко объяснять.
+        {editorialCopy.p_3}
       </p>
     </div>
     <PromoImage visual={promoVisuals.connection} class="is-inline" />
   </div>
-  <ol class="funnel-steps" aria-label="Путь пользователя до заявки">
+  <ol class="funnel-steps" aria-label={editorialCopy.aria_label_4}>
     <li>
-      <span>01</span>
-      <strong>Передать контакт</strong>
+      <span>{editorialCopy.span_5}</span>
+      <strong>{editorialCopy.strong_6}</strong>
       <p>
-        Один номер уже даёт достаточно, чтобы специалист связался и&nbsp;уточнил задачу без длинной
-        анкеты.
+        {editorialCopy.p_7}
       </p>
     </li>
     <li>
-      <span>02</span>
-      <strong>Получить звонок</strong>
+      <span>{editorialCopy.span_8}</span>
+      <strong>{editorialCopy.strong_9}</strong>
       <p>
-        Менеджер уточняет район и&nbsp;домашний сценарий: фильмы, игры, учёба, семья или частный
-        сектор. Коммерческие задачи переводятся в&nbsp;условия для бизнеса.
+        {editorialCopy.p_10}
       </p>
     </li>
     <li>
-      <span>03</span>
-      <strong>Услышать честные условия</strong>
+      <span>{editorialCopy.span_11}</span>
+      <strong>{editorialCopy.strong_12}</strong>
       <p>
-        Без скрытых платежей, навязанных услуг и&nbsp;резкого «после акции будет дороже» мелким
-        шрифтом.
+        {editorialCopy.p_13}
       </p>
     </li>
     <li>
-      <span>04</span>
-      <strong>Подключиться без волокиты</strong>
+      <span>{editorialCopy.span_14}</span>
+      <strong>{editorialCopy.strong_15}</strong>
       <p>
-        Команда доводит заявку до&nbsp;решения, а&nbsp;не&nbsp;перебрасывает клиента между отделами
-        и&nbsp;автоматическими ответами.
+        {editorialCopy.p_16}
       </p>
     </li>
   </ol>
-  <div class="funnel-actions" aria-label="Дальше по сценарию подключения">
+  <div class="funnel-actions" aria-label={editorialCopy.aria_label_17}>
     <a class="card-action" href={getSitePath("/individual/configurator/#configurator")}
-      >Оставить телефон</a
+      >{editorialCopy.a_18}</a
     >
     <a
       class="business-link"
       href={getSitePath("/individual/configurator/?service=internet#configurator")}
-      >Собрать услуги и тариф</a
+      >{editorialCopy.a_19}</a
     >
   </div>
 </section>

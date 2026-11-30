@@ -1,16 +1,5 @@
+import optionCatalog from "@content/tariff-options.json";
 import type { PriceBreakdown, Tariff, TariffOption } from "@models/domain";
-
-const optionLabels: Record<TariffOption, string> = {
-  routerRent: "Аренда роутера",
-  staticIp: "Статический IP",
-  tvPack: "ТВ-пакет"
-};
-
-const fallbackOptionPrices: Record<TariffOption, number> = {
-  routerRent: 150,
-  staticIp: 150,
-  tvPack: 200
-};
 
 export function calculateMonthlyPrice(
   tariff: Tariff,
@@ -21,7 +10,7 @@ export function calculateMonthlyPrice(
     .filter((option) => tariff.availableOptions.includes(option))
     .map((option) => ({
       id: option,
-      label: optionLabels[option],
+      label: optionCatalog[option].label,
       amount: getOptionPrice(tariff, option)
     }));
 
@@ -43,5 +32,5 @@ function getOptionPrice(tariff: Tariff, option: TariffOption): number {
     return tariff.staticIpPrice;
   }
 
-  return fallbackOptionPrices[option];
+  return optionCatalog[option].monthly;
 }

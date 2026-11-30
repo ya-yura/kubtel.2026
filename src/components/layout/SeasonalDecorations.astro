@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/layout/SeasonalDecorations.json";
 import { getSeasonalDecoration, HOMEPAGE_CONFIG } from "@config/homepage";
 import { getSitePath } from "@config/site";
 
@@ -16,7 +17,7 @@ const imageSrc = decoration ? getSitePath(`/assets/seasonal/${decoration.id}.png
       data-seasonal-theme={decoration?.id ?? ""}
       data-seasonal-asset-base={seasonalAssetBase}
       aria-hidden="true"
-      title={decoration?.label ?? "Сезонный декор"}
+      title={decoration?.label ?? editorialCopy.title_1}
       hidden={!decoration}
     >
       <div class="seasonal-decorations__header-art">

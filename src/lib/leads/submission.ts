@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/submission.json";
+
 import { createHash } from "node:crypto";
 import { checkAddressCoverage, type AddressCheckResult } from "@lib/leads/address";
 import type { LeadFormInput } from "@lib/leads/schema";
@@ -61,13 +63,13 @@ export function buildLeadSubmission({
   const requestedTariff = input.tariff ? tariffs.find((item) => item.slug === input.tariff) : null;
 
   if (input.tariff && !requestedTariff) {
-    throw new LeadSubmissionError("tariff", "Выбранный тариф не найден");
+    throw new LeadSubmissionError("tariff", editorialCopy.data_1);
   }
 
   const tariff = requestedTariff ?? tariffs.find((item) => item.isFeatured) ?? tariffs[0];
 
   if (!tariff) {
-    throw new LeadSubmissionError("tariff", "Тарифы временно недоступны");
+    throw new LeadSubmissionError("tariff", editorialCopy.data_2);
   }
 
   const invalidOptions = input.options.filter(
@@ -75,7 +77,7 @@ export function buildLeadSubmission({
   );
 
   if (invalidOptions.length > 0) {
-    throw new LeadSubmissionError("options", "Одна из выбранных опций недоступна для тарифа");
+    throw new LeadSubmissionError("options", editorialCopy.data_3);
   }
 
   const coverage = checkAddressCoverage(input.address, coverageAreas);

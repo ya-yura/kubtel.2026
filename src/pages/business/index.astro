@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/business/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import BusinessCalculator from "@components/sections/BusinessCalculator.astro";
 import TelephonyCalculatorGroup from "@components/sections/TelephonyCalculatorGroup.astro";
@@ -37,135 +38,144 @@ const businessPhoneHref = getPhoneHref(SITE.businessPhone);
 const budgetPhoneHref = getPhoneHref(SITE.budgetPhone);
 const businessJobs = [
   {
-    title: "Подключить офис или точку",
-    text: "Клиенту важно быстро понять техническую возможность, срок и контакт менеджера."
+    title: editorialCopy.data_1,
+    text: editorialCopy.data_2
   },
   {
-    title: "Переехать без потери связи",
-    text: "При переносе услуги ключевые данные - новый адрес, желаемая дата и действующие услуги."
+    title: editorialCopy.data_3,
+    text: editorialCopy.data_4
   },
   {
-    title: "Уйти от плохого качества",
-    text: "Снимаем тревогу резервными магистралями, поддержкой 24/7 и прямым контактом."
+    title: editorialCopy.data_5,
+    text: editorialCopy.data_6
   },
   {
-    title: "Не ошибиться с оплатой",
-    text: "Показываем путь к оплате и объясняем, что тариф можно изменить через менеджера."
+    title: editorialCopy.data_7,
+    text: editorialCopy.data_8
   }
 ];
 const businessFaq = [
   {
-    question: "Как быстро происходит подключение?",
-    answer:
-      "Типовой ориентир для стандартного подключения - 1-3 рабочих дня с момента оплаты счёта, если по адресу есть техническая возможность."
+    question: editorialCopy.data_9,
+    answer: editorialCopy.data_10
   },
   {
-    question: "Можно ли сменить тариф после подключения?",
-    answer:
-      "Да, тариф можно изменить в любой момент через менеджера. На сайте лучше оставить заявку или позвонить в коммерческий отдел."
+    question: editorialCopy.data_11,
+    answer: editorialCopy.data_12
   },
   {
-    question: "Как оплачивать услуги?",
-    answer:
-      "В начале месяца на почту приходят счета. Оплату нужно провести до 1 числа следующего месяца, чтобы не рисковать блокировкой услуги."
+    question: editorialCopy.data_13,
+    answer: editorialCopy.data_14
   }
 ];
 const internetOfficeProfiles = [
   {
     slug: "small",
-    title: "Малый офис",
-    seats: "2-5 рабочих мест",
-    speed: "10-20 Мбит/с",
-    summary: "Для небольшой команды, базовой телефонии, почты, мессенджеров и рабочих сервисов.",
-    configuration: "Малый офис 10-20 Мбит/с"
+    title: editorialCopy.data_15,
+    seats: editorialCopy.data_16,
+    speed: editorialCopy.data_17,
+    summary: editorialCopy.data_18,
+    configuration: editorialCopy.data_19
   },
   {
     slug: "medium",
-    title: "Средний офис",
-    seats: "10-15 рабочих мест",
-    speed: "30-50 Мбит/с",
-    summary: "Для офиса с общими файлами, CRM, видеозвонками и несколькими активными сервисами.",
-    configuration: "Средний офис 30-50 Мбит/с"
+    title: editorialCopy.data_20,
+    seats: editorialCopy.data_21,
+    speed: editorialCopy.data_22,
+    summary: editorialCopy.data_23,
+    configuration: editorialCopy.data_24
   },
   {
     slug: "large",
-    title: "Крупный офис",
-    seats: "20 и более рабочих мест",
-    speed: "70-100 Мбит/с",
-    summary: "Для большого офиса, активных видеоконференций, облачных систем и резервирования.",
-    configuration: "Крупный офис 70-100 Мбит/с"
+    title: editorialCopy.data_25,
+    seats: editorialCopy.data_26,
+    speed: editorialCopy.data_27,
+    summary: editorialCopy.data_28,
+    configuration: editorialCopy.data_29
   }
 ];
 
 const vdiPackages = [
   {
-    title: "Виртуальное рабочее место",
-    resources: "2 ядра, 4 ГБ ОЗУ, 50 ГБ HDD",
-    features: [
-      "удалённый доступ с компьютера или мобильного устройства",
-      "выбранная операционная система и бизнес-приложения",
-      "резервное копирование"
-    ]
+    title: editorialCopy.data_30,
+    resources: editorialCopy.data_31,
+    features: [editorialCopy.data_32, editorialCopy.data_33, editorialCopy.data_34]
   }
 ];
 
 const serviceTabs: ServiceTab[] = [
   {
     slug: "colocation",
-    title: "Размещение оборудования",
-    badge: "Калькулятор",
-    summary: "Разместить сервер в Краснодаре: ЦОД Kubtel, питание, связность и регламент доступа.",
-    options: ["юниты", "питание", "интернет", "IPv4", "удалённый доступ"],
+    title: editorialCopy.data_35,
+    badge: editorialCopy.data_36,
+    summary: editorialCopy.data_37,
+    options: [
+      editorialCopy.data_38,
+      editorialCopy.data_39,
+      editorialCopy.data_40,
+      "IPv4",
+      editorialCopy.data_41
+    ],
     config: businessCalculatorConfigs.colocation
   },
   {
     slug: "internet",
-    title: "Интернет в офис",
-    badge: "Профили",
-    summary: "Корпоративный доступ в интернет для офиса, магазина, склада или точки обслуживания.",
-    options: ["малый офис", "средний офис", "крупный офис"]
+    title: editorialCopy.data_42,
+    badge: editorialCopy.data_43,
+    summary: editorialCopy.data_44,
+    options: [editorialCopy.data_45, editorialCopy.data_46, editorialCopy.data_47]
   },
   {
     slug: "telephony",
-    title: "Телефония",
-    badge: "Калькулятор",
-    summary:
-      "Кубтел является оператором местной связи и предлагает современные услуги связи для офиса, отдела продаж, колл-центра, филиальной сети или госучреждения",
-    options: ["SIP-порты", "городские номера", "линии", "ВАТС", "автооператор"],
+    title: editorialCopy.data_48,
+    badge: editorialCopy.data_49,
+    summary: editorialCopy.data_50,
+    options: [
+      editorialCopy.data_51,
+      editorialCopy.data_52,
+      editorialCopy.data_53,
+      editorialCopy.data_54,
+      editorialCopy.data_55
+    ],
     config: businessCalculatorConfigs.telephony
   },
   {
     slug: "vps",
-    title: "Виртуальный сервер",
+    title: editorialCopy.data_56,
     navTitle: "VPS",
-    badge: "Калькулятор",
-    summary: "CPU, RAM, SSD, IP-адреса и резервное копирование.",
-    options: ["CPU", "RAM", "SSD", "IPv4", "резервное копирование"],
+    badge: editorialCopy.data_57,
+    summary: editorialCopy.data_58,
+    options: ["CPU", "RAM", "SSD", "IPv4", editorialCopy.data_59],
     config: businessCalculatorConfigs.vps
   },
   {
     slug: "cctv",
-    title: "Видеонаблюдение",
-    navTitle: "Камеры",
-    badge: "Калькулятор",
-    summary: "Камеры, облачный архив, оборудование и монтаж для офисов, складов и торговых точек.",
-    options: ["количество камер", "глубина архива", "поставка камер", "монтаж"],
+    title: editorialCopy.data_60,
+    navTitle: editorialCopy.data_61,
+    badge: editorialCopy.data_62,
+    summary: editorialCopy.data_63,
+    options: [
+      editorialCopy.data_64,
+      editorialCopy.data_65,
+      editorialCopy.data_66,
+      editorialCopy.data_67
+    ],
     config: businessCalculatorConfigs.cctv
   },
   {
     slug: "wifi-auth",
     title: "Hot-spot",
-    badge: "Тарифы",
-    summary: "Гостевой Wi-Fi с подтверждёнными способами авторизации и пакетами функций.",
-    options: ["Базовый", "Стандарт", "Премиум"]
+    badge: editorialCopy.data_68,
+    summary: editorialCopy.data_69,
+    options: [editorialCopy.data_70, editorialCopy.data_71, editorialCopy.data_72]
   },
   {
     slug: "vdi",
-    title: "Виртуальные рабочие места",
+    title: editorialCopy.data_73,
     navTitle: "VDI",
-    badge: "Пакеты",
-    summary: "Удалённые рабочие места с подтверждённым базовым профилем ресурсов.",
-    options: ["2 ядра", "4 ГБ ОЗУ", "50 ГБ HDD"]
+    badge: editorialCopy.data_74,
+    summary: editorialCopy.data_75,
+    options: [editorialCopy.data_76, editorialCopy.data_77, editorialCopy.data_78]
   }
 ];
 
@@ -193,11 +203,11 @@ const pageSchema: JsonLdObject = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${getAbsoluteUrl("/business/")}#business-services`,
-  name: "Kubtel для бизнеса",
-  serviceType: "Телеком-услуги для бизнеса",
+  name: editorialCopy.data_79,
+  serviceType: editorialCopy.data_80,
   areaServed: {
     "@type": "AdministrativeArea",
-    name: "Краснодар и Краснодарский край"
+    name: editorialCopy.data_81
   },
   provider: {
     "@type": "Organization",
@@ -206,7 +216,7 @@ const pageSchema: JsonLdObject = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "B2B-услуги Kubtel",
+    name: editorialCopy.data_82,
     itemListElement: businessServices.map((service, index) => ({
       "@type": "Offer",
       position: index + 1,
@@ -218,41 +228,45 @@ const pageSchema: JsonLdObject = {
 ---
 
 <BaseLayout
-  title="Размещение оборудования и услуги связи для бизнеса | Kubtel"
-  description="ЦОД в Краснодаре и услуги связи Kubtel для бизнеса: размещение оборудования и сервера, питание, связность, калькуляторы и заявка на расчёт."
+  title={editorialCopy.title_83}
+  description={editorialCopy.description_84}
   canonicalPath="/business/"
   schema={pageSchema}
 >
   <div class="business-page">
     <section class="business-compact-hero section-pad">
       <div>
-        <nav class="business-audience-nav" aria-label="Разделы для разных организаций">
-          <a href={getSitePath("/business/b2b/")}>Бизнесу <span>B2B</span></a>
-          <a href={getSitePath("/business/b2g/")}>Госзаказчикам <span>B2G</span></a>
-          <a href={getSitePath("/business/b2o/")}>Операторам связи <span>B2O</span></a>
+        <nav class="business-audience-nav" aria-label={editorialCopy.aria_label_85}>
+          <a href={getSitePath("/business/b2b/")}
+            >{editorialCopy.a_86} <span>{editorialCopy.span_87}</span></a
+          >
+          <a href={getSitePath("/business/b2g/")}
+            >{editorialCopy.a_88} <span>{editorialCopy.span_89}</span></a
+          >
+          <a href={getSitePath("/business/b2o/")}
+            >{editorialCopy.a_90} <span>{editorialCopy.span_91}</span></a
+          >
         </nav>
-        <p class="eyebrow">ЦОД в Краснодаре · связь для бизнеса</p>
-        <h1>Размещение оборудования и услуги связи</h1>
+        <p class="eyebrow">{editorialCopy.p_92}</p>
+        <h1>{editorialCopy.h1_93}</h1>
         <p>
-          Нужно разместить сервер в Краснодаре? Начните с параметров ЦОД: юниты, питание, связность,
-          IPv4 и удалённый доступ. Рядом собраны интернет, телефония, видеонаблюдение и виртуальные
-          серверы — с расчётом и заявкой в одном маршруте.
+          {editorialCopy.p_94}
         </p>
       </div>
-      <div class="business-quick-actions" aria-label="Быстрые действия">
+      <div class="business-quick-actions" aria-label={editorialCopy.aria_label_95}>
         <a class="card-action" href={getSitePath(`${legalRequestPath}&service=connection-request`)}>
-          Оставить заявку
+          {editorialCopy.a_96}
         </a>
-        <a class="business-link" href="#business-calculators">Разместить сервер в Краснодаре</a>
-        <a class="business-link" href="#organization-routes">Выбрать отдел</a>
+        <a class="business-link" href="#business-calculators">{editorialCopy.a_97}</a>
+        <a class="business-link" href="#organization-routes">{editorialCopy.a_98}</a>
         <a class="business-link" href={getSitePath("/business/datacenter-access/")}>
-          Заявка на посещение ЦОД
+          {editorialCopy.a_99}
         </a>
         <a
           class="business-link"
           href={getSitePath(`${legalRequestPath}&service=documents-payment`)}
         >
-          Запросить платёжные документы
+          {editorialCopy.a_100}
         </a>
       </div>
     </section>
@@ -263,61 +277,60 @@ const pageSchema: JsonLdObject = {
       aria-labelledby="organization-routes-title"
     >
       <div class="section-heading">
-        <p class="eyebrow">Три отдельных маршрута</p>
-        <h2 id="organization-routes-title">Выберите тип организации</h2>
+        <p class="eyebrow">{editorialCopy.p_101}</p>
+        <h2 id="organization-routes-title">{editorialCopy.h2_102}</h2>
         <p>
-          Заявка сразу попадёт нужным специалистам. Для бизнеса, государства и операторов связи
-          действуют свои услуги, условия и контакты.
+          {editorialCopy.p_103}
         </p>
       </div>
 
       <div class="business-routing-grid">
         <BusinessRoutingCard
           variant="legal"
-          eyebrow="B2B"
-          title="Для бизнеса"
-          hint="Интернет, телефония, видеонаблюдение, гостевой Wi‑Fi, VPS и размещение для офисов, магазинов, кафе, клиник и складов."
-          contactLabel="Контакты для бизнеса"
+          eyebrow={editorialCopy.eyebrow_104}
+          title={editorialCopy.title_105}
+          hint={editorialCopy.hint_106}
+          contactLabel={editorialCopy.contactLabel_161}
           email={SITE.businessEmail}
           phone={SITE.businessPhone}
           phoneHref={businessPhoneHref}
           primaryHref="/business/b2b/"
-          primaryLabel="Открыть раздел B2B"
+          primaryLabel={editorialCopy.primaryLabel_162}
           secondaryHref={legalRequestPath}
-          secondaryLabel="Сразу оставить заявку"
+          secondaryLabel={editorialCopy.secondaryLabel_163}
         />
         <BusinessRoutingCard
           variant="budget"
-          eyebrow="B2G"
-          title="Для государства"
-          hint="Связь для федеральных и муниципальных учреждений: закупки по 44‑ФЗ и 223‑ФЗ, документы, телефония, интернет и резервирование."
-          contactLabel="Контакты для государственных заказчиков"
+          eyebrow={editorialCopy.eyebrow_107}
+          title={editorialCopy.title_108}
+          hint={editorialCopy.hint_109}
+          contactLabel={editorialCopy.contactLabel_164}
           email={SITE.budgetEmail}
           phone={SITE.budgetPhone}
           phoneHref={budgetPhoneHref}
           primaryHref="/business/b2g/"
-          primaryLabel="Открыть раздел B2G"
+          primaryLabel={editorialCopy.primaryLabel_165}
           secondaryHref={budgetRequestPath}
-          secondaryLabel="Сразу оставить заявку"
+          secondaryLabel={editorialCopy.secondaryLabel_166}
         />
         <BusinessRoutingCard
           variant="operator"
-          eyebrow="B2O"
-          title="Для операторов связи"
-          hint="Региональная связность, ЦОД, colocation, cross‑connect, порты и партнёрские условия для операторов и инфраструктурных команд."
-          contactLabel="Контакты для операторов связи"
+          eyebrow={editorialCopy.eyebrow_110}
+          title={editorialCopy.title_111}
+          hint={editorialCopy.hint_112}
+          contactLabel={editorialCopy.contactLabel_167}
           email={SITE.businessEmail}
           phone={SITE.businessPhone}
           phoneHref={businessPhoneHref}
           primaryHref="/business/b2o/"
-          primaryLabel="Открыть раздел B2O"
+          primaryLabel={editorialCopy.primaryLabel_168}
           secondaryHref={`${requestPath}?segment=b2o&service=operators`}
-          secondaryLabel="Запросить условия"
+          secondaryLabel={editorialCopy.secondaryLabel_169}
         />
       </div>
     </section>
 
-    <section class="section-pad business-jobs-section" aria-label="Задачи клиентов бизнеса">
+    <section class="section-pad business-jobs-section" aria-label={editorialCopy.aria_label_113}>
       <div class="business-proof-strip">
         {
           businessProofStrip.map((item) => (
@@ -342,19 +355,17 @@ const pageSchema: JsonLdObject = {
 
     <section class="section-pad business-service-workspace" id="business-calculators">
       <div class="section-heading">
-        <p class="eyebrow">Семь направлений</p>
-        <h2>Информация, расчёт и заявка</h2>
+        <p class="eyebrow">{editorialCopy.p_114}</p>
+        <h2>{editorialCopy.h2_115}</h2>
         <p>
-          Четыре услуги можно собрать в калькуляторе. Для интернета выбирается профиль офиса, а
-          Hot-spot и виртуальные рабочие места представлены подтверждёнными пакетами без
-          неподтверждённых цен.
+          {editorialCopy.p_116}
         </p>
       </div>
 
       <div class="business-service-tabs" data-business-service-tabs>
         <label class="business-service-select">
-          <span>Направление</span>
-          <select data-service-select aria-label="Выберите бизнес-услугу">
+          <span>{editorialCopy.span_117}</span>
+          <select data-service-select aria-label={editorialCopy.aria_label_118}>
             {
               serviceTabs.map((item, index) => (
                 <option value={item.slug} selected={index === 0}>
@@ -364,7 +375,7 @@ const pageSchema: JsonLdObject = {
             }
           </select>
         </label>
-        <nav class="business-service-list" aria-label="Услуги для бизнеса">
+        <nav class="business-service-list" aria-label={editorialCopy.aria_label_119}>
           {
             serviceTabs.map((item, index) => (
               <button
@@ -390,7 +401,7 @@ const pageSchema: JsonLdObject = {
                 data-service-panel={item.slug}
               >
                 <div class="business-service-info">
-                  <span class="service-category">Информация</span>
+                  <span class="service-category">{editorialCopy.span_120}</span>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
                   <ul class="business-mini-list">
@@ -401,17 +412,11 @@ const pageSchema: JsonLdObject = {
                 </div>
                 <div class="business-calculator-stack">
                   {item.slug === "internet" ? (
-                    <section
-                      class="office-profile-panel"
-                      aria-label="Подбор интернета по размеру офиса"
-                    >
+                    <section class="office-profile-panel" aria-label={editorialCopy.aria_label_121}>
                       <div class="section-heading is-tight">
-                        <p class="eyebrow">Интернет в офис</p>
-                        <h3>Выберите размер офиса</h3>
-                        <p>
-                          Ориентиры по скорости помогают быстро начать заявку. Финальную полосу и
-                          техническую возможность менеджер подтвердит после проверки адреса.
-                        </p>
+                        <p class="eyebrow">{editorialCopy.p_122}</p>
+                        <h3>{editorialCopy.h3_123}</h3>
+                        <p>{editorialCopy.p_124}</p>
                       </div>
                       <div class="office-profile-grid">
                         {internetOfficeProfiles.map((profile) => (
@@ -426,7 +431,7 @@ const pageSchema: JsonLdObject = {
                                 `${requestPath}?segment=legal&service=internet&officeProfile=${profile.slug}&configurationSummary=${encodeURIComponent(profile.configuration)}`
                               )}
                             >
-                              Оставить заявку
+                              {editorialCopy.a_125}
                             </a>
                           </article>
                         ))}
@@ -435,11 +440,11 @@ const pageSchema: JsonLdObject = {
                   ) : item.slug === "telephony" ? (
                     <TelephonyCalculatorGroup requestPath={legalRequestPath} />
                   ) : item.slug === "wifi-auth" ? (
-                    <section class="hotspot-plan-panel" aria-label="Тарифы Hot-spot">
+                    <section class="hotspot-plan-panel" aria-label={editorialCopy.aria_label_126}>
                       <div class="section-heading is-tight">
-                        <p class="eyebrow">Подтверждённый состав</p>
-                        <h3>Тарифы Hot-spot</h3>
-                        <p>Выберите подходящий состав и стоимость тарифа в месяц.</p>
+                        <p class="eyebrow">{editorialCopy.p_127}</p>
+                        <h3>{editorialCopy.h3_128}</h3>
+                        <p>{editorialCopy.p_129}</p>
                       </div>
                       <div class="hotspot-plan-grid">
                         {hotspotPlans.map((plan) => (
@@ -447,7 +452,7 @@ const pageSchema: JsonLdObject = {
                             <h3>{plan.title}</h3>
                             <p class="hotspot-plan-price">
                               <strong>{formatRubles(plan.monthlyPrice)}</strong>
-                              <span>в месяц</span>
+                              <span>{editorialCopy.span_130}</span>
                             </p>
                             <ul class="business-mini-list">
                               {plan.features.map((feature) => (
@@ -457,10 +462,10 @@ const pageSchema: JsonLdObject = {
                             <a
                               class="card-action"
                               href={getSitePath(
-                                `${requestPath}?segment=legal&service=wifi-auth&monthlyEstimate=${plan.monthlyPrice}&configurationSummary=${encodeURIComponent(`Hot-spot, тариф ${plan.title} — ${formatRubles(plan.monthlyPrice)} в месяц.`)}`
+                                `${requestPath}?segment=legal&service=wifi-auth&monthlyEstimate=${plan.monthlyPrice}&configurationSummary=${encodeURIComponent(`${editorialCopy.hotspotRequestPrefix}${plan.title} — ${formatRubles(plan.monthlyPrice)}${editorialCopy.hotspotRequestSuffix}`)}`
                               )}
                             >
-                              Оставить заявку
+                              {editorialCopy.a_131}
                             </a>
                           </article>
                         ))}
@@ -471,24 +476,18 @@ const pageSchema: JsonLdObject = {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Официальное описание Hot-spot Kubtel
+                        {editorialCopy.a_132}
                       </a>
                       <a class="business-link" href={getSitePath("/business/hotspot/")}>
-                        Как работает Hotspot и какой тариф выбрать
+                        {editorialCopy.a_133}
                       </a>
                     </section>
                   ) : item.slug === "vdi" ? (
-                    <section
-                      class="hotspot-plan-panel"
-                      aria-label="Пакеты виртуальных рабочих мест"
-                    >
+                    <section class="hotspot-plan-panel" aria-label={editorialCopy.aria_label_134}>
                       <div class="section-heading is-tight">
-                        <p class="eyebrow">Подтверждённый пакет</p>
-                        <h3>Виртуальные рабочие места</h3>
-                        <p>
-                          Стоимость зависит от количества мест, ОС, приложений и лицензий и
-                          рассчитывается индивидуально.
-                        </p>
+                        <p class="eyebrow">{editorialCopy.p_135}</p>
+                        <h3>{editorialCopy.h3_136}</h3>
+                        <p>{editorialCopy.p_137}</p>
                       </div>
                       <div class="hotspot-plan-grid is-single">
                         {vdiPackages.map((pack) => (
@@ -503,10 +502,10 @@ const pageSchema: JsonLdObject = {
                             <a
                               class="card-action"
                               href={getSitePath(
-                                `${requestPath}?segment=legal&service=vdi&configurationSummary=${encodeURIComponent(`${pack.title}: ${pack.resources}. Индивидуальный расчёт.`)}`
+                                `${requestPath}?segment=legal&service=vdi&configurationSummary=${encodeURIComponent(`${pack.title}: ${pack.resources}${editorialCopy.vdiRequestSuffix}`)}`
                               )}
                             >
-                              Оставить заявку
+                              {editorialCopy.a_138}
                             </a>
                           </article>
                         ))}
@@ -517,10 +516,10 @@ const pageSchema: JsonLdObject = {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Официальное описание VDI Kubtel
+                        {editorialCopy.a_139}
                       </a>
                       <a class="business-link" href={getSitePath("/business/virtualization/")}>
-                        Виртуализация: серверы VPS и рабочие места VDI
+                        {editorialCopy.a_140}
                       </a>
                     </section>
                   ) : (
@@ -536,35 +535,34 @@ const pageSchema: JsonLdObject = {
 
     <section class="section-pad business-ops-section">
       <div class="section-heading">
-        <p class="eyebrow">Заявки и оплата</p>
-        <h2>Операционные действия</h2>
+        <p class="eyebrow">{editorialCopy.p_141}</p>
+        <h2>{editorialCopy.h2_142}</h2>
       </div>
       <div class="business-ops-grid">
         <a class="business-ops-card" href="#organization-routes">
-          <span>Юрлица</span>
-          <strong>Оплата, документы и акт сверки</strong>
-          <p>Выберите тип организации, чтобы обратиться по правильному адресу без переадресаций.</p>
+          <span>{editorialCopy.span_143}</span>
+          <strong>{editorialCopy.strong_144}</strong>
+          <p>{editorialCopy.p_145}</p>
         </a>
         <a class="business-ops-card" href={getSitePath("/business/datacenter-access/")}>
-          <span>ЦОД</span>
-          <strong>Заявка на посещение ЦОД</strong>
-          <p>Для планового доступа к оборудованию укажите площадку, дату, время и состав работ.</p>
+          <span>{editorialCopy.span_146}</span>
+          <strong>{editorialCopy.strong_147}</strong>
+          <p>{editorialCopy.p_148}</p>
         </a>
         <a class="business-ops-card" href={getSitePath(budgetRequestPath)}>
-          <span>B2G</span>
-          <strong>Бюджетные организации</strong>
-          <p>Отдельное обращение в сектор государственных заказчиков без смешения с B2B.</p>
+          <span>{editorialCopy.span_149}</span>
+          <strong>{editorialCopy.strong_150}</strong>
+          <p>{editorialCopy.p_151}</p>
         </a>
       </div>
     </section>
 
     <section class="section-pad business-faq-section">
       <div class="section-heading">
-        <p class="eyebrow">FAQ</p>
-        <h2>Ответы, которые нужны до звонка</h2>
+        <p class="eyebrow">{editorialCopy.p_152}</p>
+        <h2>{editorialCopy.h2_153}</h2>
         <p>
-          На сайте не даём безусловных обещаний: сроки, цены и техническая возможность
-          подтверждаются после проверки адреса и действующих условий.
+          {editorialCopy.p_154}
         </p>
       </div>
       <div class="business-faq-grid">
@@ -581,12 +579,10 @@ const pageSchema: JsonLdObject = {
 
     <section class="section-pad business-service-inventory" id="business-services">
       <div class="section-heading">
-        <p class="eyebrow">Все направления</p>
-        <h2>Сохранённый реестр бизнес-услуг</h2>
+        <p class="eyebrow">{editorialCopy.p_155}</p>
+        <h2>{editorialCopy.h2_156}</h2>
         <p>
-          Помимо услуг с быстрым расчётом, в разделе остаются действующие B2B-направления, которые
-          уже были описаны в структуре сайта: статические IP-адреса, заявки по ЦОД и сегментные
-          решения для разных типов клиентов.
+          {editorialCopy.p_157}
         </p>
       </div>
       <div class="business-service-rail">
@@ -605,11 +601,10 @@ const pageSchema: JsonLdObject = {
 
     <section class="section-pad business-segments-vip">
       <div class="section-heading">
-        <p class="eyebrow">Сегменты</p>
-        <h2>Решения для разных типов клиентов</h2>
+        <p class="eyebrow">{editorialCopy.p_158}</p>
+        <h2>{editorialCopy.h2_159}</h2>
         <p>
-          Сегментные страницы остаются доступными: малому и среднему бизнесу, операторам связи и B2G
-          для государственных заказчиков.
+          {editorialCopy.p_160}
         </p>
       </div>
       <div class="business-segment-grid">

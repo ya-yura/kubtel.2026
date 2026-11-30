@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/individual/configurator/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ServiceConfigurator from "@components/sections/ServiceConfigurator.astro";
 import PageIntro from "@components/ui/PageIntro.astro";
@@ -27,16 +28,16 @@ const pageSchema = [
 ---
 
 <BaseLayout
-  title="Конфигуратор услуг для физических лиц"
-  description="Выберите домашний интернет с ТВ или видеонаблюдение, посмотрите стоимость услуг и оборудования, а затем оставьте заявку."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/individual/configurator/"
   schema={pageSchema}
 >
   <PageIntro
     class="compact-intro"
-    eyebrow="Частным лицам"
-    title="Соберите свои услуги"
-    description="Конфигуратор учитывает домашний интернет с ТВ, видеонаблюдение, роутеры, приставки, камеры, архив и дополнительные услуги. Новое поле добавляется в каталог услуги — интерфейс и расчёт остаются общими."
+    eyebrow={editorialCopy.eyebrow_3}
+    title={editorialCopy.title_4}
+    description={editorialCopy.description_5}
   />
   <ServiceConfigurator
     catalog={catalog}

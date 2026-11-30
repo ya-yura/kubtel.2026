@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/careers/resume.json";
+
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 
@@ -36,7 +38,7 @@ export async function validateCareerResumeFile(
   }
 
   if (value.size > MAX_RESUME_FILE_SIZE) {
-    throw new CareerResumeError("Файл резюме должен быть не больше 5 МБ.");
+    throw new CareerResumeError(editorialCopy.data_1);
   }
 
   const originalName = path.basename(value.name).normalize("NFC").slice(0, 180);
@@ -44,7 +46,7 @@ export async function validateCareerResumeFile(
   const allowedExtensions = allowedResumeTypes.get(value.type.toLowerCase());
 
   if (!allowedExtensions || !allowedExtensions.has(extension)) {
-    throw new CareerResumeError("Разрешены PDF, DOC, DOCX, RTF и TXT с корректным MIME-типом.");
+    throw new CareerResumeError(editorialCopy.data_2);
   }
 
   const nonce = randomUUID().replace(/-/g, "").slice(0, 12);

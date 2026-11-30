@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/search.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getSitePath } from "@config/site";
 import { sitemapRoutes } from "@config/routes";
@@ -21,7 +22,7 @@ const faqItems = await getFaqItems();
 const routeItems: SearchItem[] = sitemapRoutes.map((route) => ({
   title: route.title,
   href: route.path,
-  category: "Раздел",
+  category: editorialCopy.data_1,
   summary: route.description,
   keywords: [route.label, route.title, route.description]
 }));
@@ -29,12 +30,12 @@ const routeItems: SearchItem[] = sitemapRoutes.map((route) => ({
 const tariffItems: SearchItem[] = tariffs.map((tariff) => ({
   title: tariff.title,
   href: "/individual/configurator/?service=internet#configurator",
-  category: "Тариф",
+  category: editorialCopy.data_2,
   summary:
     tariff.commercialReview.priceStatus === "confirmed" &&
     tariff.commercialReview.speedStatus === "confirmed"
-      ? `${tariff.speedDownload} Мбит/с, ${formatRubles(tariff.priceMonth)} в месяц. ${tariff.benefitDescription}`
-      : `${tariff.benefitDescription} Параметры уточняются по адресу подключения.`,
+      ? `${tariff.speedDownload}${editorialCopy.data_39}${formatRubles(tariff.priceMonth)}${editorialCopy.data_40}${tariff.benefitDescription}`
+      : `${tariff.benefitDescription}${editorialCopy.data_41}`,
   keywords: [
     tariff.title,
     tariff.slug,
@@ -47,7 +48,7 @@ const tariffItems: SearchItem[] = tariffs.map((tariff) => ({
 const serviceItems: SearchItem[] = services.map((service) => ({
   title: service.title,
   href: `/individual/configurator/?service=${service.slug}#configurator`,
-  category: "Домашняя услуга",
+  category: editorialCopy.data_3,
   summary: service.shortDescription,
   keywords: [
     service.title,
@@ -69,7 +70,7 @@ const faqSearchItems: SearchItem[] = faqItems.map((item) => ({
 const businessServiceItems: SearchItem[] = businessServices.map((service) => ({
   title: service.title,
   href: getBusinessServiceHref(service.slug),
-  category: "Бизнес-услуга",
+  category: editorialCopy.data_4,
   summary: service.summary,
   keywords: [
     service.title,
@@ -87,10 +88,10 @@ const businessSegmentItems: SearchItem[] = businessSegments.map((segment) => ({
   href: getBusinessSegmentPath(segment.slug),
   category:
     segment.slug === "b2g"
-      ? "Для государства"
+      ? editorialCopy.data_5
       : segment.slug === "operators"
-        ? "Для операторов"
-        : "Для бизнеса",
+        ? editorialCopy.data_6
+        : editorialCopy.data_7,
   summary: segment.summary,
   keywords: [segment.title, segment.summary, segment.pain, segment.trigger, ...segment.fields]
 }));
@@ -103,12 +104,18 @@ const rawSearchItems = [
   ...businessServiceItems,
   ...businessSegmentItems,
   {
-    title: "SIP-порты, городские номера и внешние разговоры",
+    title: editorialCopy.data_8,
     href: "/business/?calculator=telephony#business-calculators",
-    category: "Подсказка",
-    summary:
-      "Расшифровка терминов и индивидуальный расчёт SIP-портов, номеров и одновременных линий.",
-    keywords: ["sip", "sip-порт", "внешняя линия", "внешние линии", "городской номер", "телефония"]
+    category: editorialCopy.data_9,
+    summary: editorialCopy.data_10,
+    keywords: [
+      "sip",
+      editorialCopy.data_11,
+      editorialCopy.data_12,
+      editorialCopy.data_13,
+      editorialCopy.data_14,
+      editorialCopy.data_15
+    ]
   }
 ] satisfies SearchItem[];
 
@@ -135,48 +142,52 @@ function getBusinessServiceHref(slug: string) {
 ---
 
 <BaseLayout
-  title="Поиск по сайту"
-  description="Поиск по разделам Kubtel: тарифы, оплата, поддержка, документы, устройства и услуги для бизнеса."
+  title={editorialCopy.title_16}
+  description={editorialCopy.description_17}
   canonicalPath="/search/"
 >
   <section class="section-pad compact-intro search-page">
-    <p class="eyebrow">Поиск</p>
-    <h1>Найти раздел, тариф или ответ</h1>
+    <p class="eyebrow">{editorialCopy.p_18}</p>
+    <h1>{editorialCopy.h1_19}</h1>
     <p>
-      Введите вопрос обычными словами: поиск подберёт ссылки по страницам, тарифам, FAQ и
-      бизнес-услугам Kubtel.
+      {editorialCopy.p_20}
     </p>
 
     <div class="search-shell" data-site-search data-contacts-path={getSitePath("/contacts/")}>
       <script is:inline type="application/json" data-search-index set:html={searchPayload} />
       <label class="search-box">
-        <span>Ваш вопрос</span>
+        <span>{editorialCopy.span_21}</span>
         <input
           type="search"
           autocomplete="off"
-          placeholder="Например: оплатить, роутер, SIP-порт, тариф для дома"
+          placeholder={editorialCopy.placeholder_22}
           data-search-input
         />
       </label>
 
-      <aside class="assistant-panel" aria-label="Навигационный помощник Kubtel">
-        <strong>Помощник Kubtel</strong>
-        <p>Можно искать по словам, услугам и бытовым вопросам. Ниже — быстрые темы.</p>
-        <div class="search-suggestions" aria-label="Быстрые темы поиска">
+      <aside class="assistant-panel" aria-label={editorialCopy.aria_label_23}>
+        <strong>{editorialCopy.strong_24}</strong>
+        <p>{editorialCopy.p_25}</p>
+        <div class="search-suggestions" aria-label={editorialCopy.aria_label_26}>
           {
-            ["оплата", "поддержка", "устройства", "SIP-порт", "статический IP", "бизнес"].map(
-              (item) => (
-                <button type="button" data-search-suggestion={item}>
-                  {item}
-                </button>
-              )
-            )
+            [
+              editorialCopy.label_27,
+              editorialCopy.label_28,
+              editorialCopy.label_29,
+              editorialCopy.label_30,
+              editorialCopy.label_31,
+              editorialCopy.label_32
+            ].map((item) => (
+              <button type="button" data-search-suggestion={item}>
+                {item}
+              </button>
+            ))
           }
         </div>
       </aside>
 
       <div class="search-result-head">
-        <h2 data-search-title>Популярные разделы</h2>
+        <h2 data-search-title>{editorialCopy.h2_33}</h2>
         <span data-search-count>{initialItems.length}</span>
       </div>
 
@@ -196,6 +207,8 @@ function getBusinessServiceHref(slug: string) {
 </BaseLayout>
 
 <script>
+  import editorialCopy from "@content/copy/pages/search.json";
+
   const searchRoots = document.querySelectorAll<HTMLElement>("[data-site-search]");
 
   searchRoots.forEach((root) => {
@@ -243,19 +256,18 @@ function getBusinessServiceHref(slug: string) {
             .map((entry) => entry.item)
         : items.slice(0, 8);
 
-      searchTitle.textContent = query ? "Найденные ссылки" : "Популярные разделы";
+      searchTitle.textContent = query ? editorialCopy.message_34 : editorialCopy.message_35;
       searchCount.textContent = String(selected.length);
       searchResults.replaceChildren(...selected.map(createResultCard));
 
       if (selected.length === 0) {
         const empty = document.createElement("p");
         empty.className = "search-empty";
-        empty.textContent =
-          "Ничего не найдено. Попробуйте другое слово или перейдите в контакты, если вопрос требует обращения к специалисту.";
+        empty.textContent = editorialCopy.message_36;
         const link = document.createElement("a");
         link.className = "card-action";
         link.href = contactsPath;
-        link.textContent = "Контакты";
+        link.textContent = editorialCopy.message_37;
         searchResults.append(empty, link);
       }
     }

@@ -1,46 +1,47 @@
 ---
+import editorialCopy from "@content/copy/pages/individual/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PageIntro from "@components/ui/PageIntro.astro";
 import { getSitePath } from "@config/site";
 
 const services = [
   {
-    eyebrow: "Интернет",
-    title: "Домашний интернет",
-    text: "Скорость для квартиры или частного дома, роутер, статический IP и разовые работы — с расчётом до заявки.",
+    eyebrow: editorialCopy.data_1,
+    title: editorialCopy.data_2,
+    text: editorialCopy.data_3,
     href: "/individual/internet/"
   },
   {
-    eyebrow: "Телевидение",
-    title: "Кубтел ТВ",
-    text: "177 каналов в одном пакете, поиск по списку, приложения для Smart TV и Android TV, приставка и оферты. ТВ подключается вместе с интернетом.",
+    eyebrow: editorialCopy.data_4,
+    title: editorialCopy.data_5,
+    text: editorialCopy.data_6,
     href: "/individual/tv/"
   },
   {
-    eyebrow: "Видеонаблюдение",
+    eyebrow: editorialCopy.data_7,
     title: "Kubtel Watcher",
-    text: "Онлайн-просмотр, архив 3/7/14/30 дней, камеры Dome и Bullet, приложения и публичная оферта.",
+    text: editorialCopy.data_8,
     href: "/individual/cctv/"
   }
 ];
 ---
 
 <BaseLayout
-  title="Услуги для физических лиц"
-  description="Интернет, телевидение и облачное видеонаблюдение Kubtel для физических лиц: описание, конфигуратор, приложения и документы."
+  title={editorialCopy.title_9}
+  description={editorialCopy.description_10}
   canonicalPath="/individual/"
 >
   <PageIntro
     class="compact-intro individual-hero"
-    eyebrow="Частным лицам"
-    title="Услуги и расчёт до заявки"
-    description="Выберите домашний интернет с ТВ или видеонаблюдение, соберите нужный вариант и только после этого оставьте телефон. Цена и состав решения видны заранее."
+    eyebrow={editorialCopy.eyebrow_11}
+    title={editorialCopy.title_12}
+    description={editorialCopy.description_13}
   >
     <a class="card-action" href={getSitePath("/individual/configurator/#configurator")}
-      >Открыть конфигуратор</a
+      >{editorialCopy.a_14}</a
     >
   </PageIntro>
-  <section class="section-pad individual-service-grid" aria-label="Услуги для физических лиц">
+  <section class="section-pad individual-service-grid" aria-label={editorialCopy.aria_label_15}>
     {
       services.map((service) => (
         <a class="individual-service-card" href={getSitePath(service.href)}>
@@ -48,7 +49,7 @@ const services = [
           <h2>{service.title}</h2>
           <p>{service.text}</p>
           <strong>
-            Смотреть услугу <span aria-hidden="true">→</span>
+            {editorialCopy.strong_16} <span aria-hidden="true">→</span>
           </strong>
         </a>
       ))
@@ -56,13 +57,13 @@ const services = [
   </section>
   <section class="section-pad individual-principles">
     <div>
-      <p class="eyebrow">Как это работает</p>
-      <h2>Сначала решение — потом контакты</h2>
+      <p class="eyebrow">{editorialCopy.p_17}</p>
+      <h2>{editorialCopy.h2_18}</h2>
     </div>
     <ol>
-      <li><strong>Выбираете</strong><span>услугу и параметры</span></li>
-      <li><strong>Видите</strong><span>абонентскую плату и разовые платежи</span></li>
-      <li><strong>Оставляете</strong><span>телефон только в финале</span></li>
+      <li><strong>{editorialCopy.strong_19}</strong><span>{editorialCopy.span_20}</span></li>
+      <li><strong>{editorialCopy.strong_21}</strong><span>{editorialCopy.span_22}</span></li>
+      <li><strong>{editorialCopy.strong_23}</strong><span>{editorialCopy.span_24}</span></li>
     </ol>
   </section>
 </BaseLayout>

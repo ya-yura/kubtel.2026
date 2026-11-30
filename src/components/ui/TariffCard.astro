@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/ui/TariffCard.json";
 import { formatRubles } from "@lib/format";
 import { calculateMonthlyPrice } from "@lib/pricing";
 import { getSitePath } from "@config/site";
@@ -18,20 +19,24 @@ const hasConfirmedSpeed = tariff.commercialReview.speedStatus === "confirmed";
 <article id={tariff.slug} class:list={["tariff-card", { "is-featured": tariff.isFeatured }]}>
   <div class="tariff-card-head">
     <div>
-      <p class="eyebrow">{tariff.isFeatured ? "Рекомендуем" : "Тариф"}</p>
+      <p class="eyebrow">{tariff.isFeatured ? editorialCopy.label_1 : editorialCopy.label_2}</p>
       <h3>{tariff.title}</h3>
     </div>
     <span class="speed">
-      {hasConfirmedSpeed ? `${tariff.speedDownload}\u00a0Мбит/с` : "По адресу"}
+      {
+        hasConfirmedSpeed
+          ? `${tariff.speedDownload}${editorialCopy.label_8}`
+          : editorialCopy.label_9
+      }
     </span>
   </div>
   <p>{tariff.benefitDescription}</p>
-  <ul class="tag-list" aria-label="Кому подходит">
+  <ul class="tag-list" aria-label={editorialCopy.aria_label_3}>
     {tariff.bestFor.map((item) => <li>{item}</li>)}
   </ul>
   <div class="tariff-price">
-    <strong>{hasConfirmedPrice ? formatRubles(price.total) : "Уточняется"}</strong>
-    <span>{hasConfirmedPrice ? "в\u00a0месяц" : "для вашего адреса"}</span>
+    <strong>{hasConfirmedPrice ? formatRubles(price.total) : editorialCopy.label_4}</strong>
+    <span>{hasConfirmedPrice ? editorialCopy.label_5 : editorialCopy.label_6}</span>
   </div>
   {
     tariff.proof.status === "confirmed" && (
@@ -42,6 +47,6 @@ const hasConfirmedSpeed = tariff.commercialReview.speedStatus === "confirmed";
     )
   }
   <ActionLink href={getSitePath(`/individual/configurator/?service=internet#configurator`)}>
-    Настроить подключение
+    {editorialCopy.ActionLink_7}
   </ActionLink>
 </article>

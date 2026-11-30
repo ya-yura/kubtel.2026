@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/individual/internet/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import OfferLinks from "@components/sections/OfferLinks.astro";
 import ServiceConfigurator from "@components/sections/ServiceConfigurator.astro";
@@ -17,27 +18,28 @@ const selectedTab = Astro.url.searchParams.get("tab") ?? "about";
 ---
 
 <BaseLayout
-  title="Домашний интернет Kubtel"
-  description="Домашний интернет Kubtel для квартиры и частного дома: тарифы, роутер, статический IP, условия и конфигуратор."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/individual/internet/"
 >
   <section class="service-hero section-pad">
     <div>
-      <p class="eyebrow">Интернет для дома</p>
-      <h1>Интернет, который можно собрать под себя</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1>{editorialCopy.h1_4}</h1>
       <p>
-        Скорость, подключение в частный дом, роутер, статический IP и выездные работы — в одном
-        расчёте.
+        {editorialCopy.p_5}
       </p>
-      <a class="card-action" href="#internet-connect">Подобрать подключение</a>
+      <a class="card-action" href="#internet-connect">{editorialCopy.a_6}</a>
     </div>
-    <div class="service-hero-stat"><strong>100–300</strong><span>Мбит/с в тарифах</span></div>
+    <div class="service-hero-stat">
+      <strong>{editorialCopy.strong_7}</strong><span>{editorialCopy.span_8}</span>
+    </div>
   </section>
   <ServiceTabs
     items={[
-      { id: "about", label: "Об услуге" },
-      { id: "connect", label: "Подключение" },
-      { id: "documents", label: "Документы" }
+      { id: "about", label: editorialCopy.aboutTab },
+      { id: "connect", label: editorialCopy.connectTab },
+      { id: "documents", label: editorialCopy.documentsTab }
     ]}
     group="internet"
     selected={selectedTab}
@@ -49,8 +51,8 @@ const selectedTab = Astro.url.searchParams.get("tab") ?? "about";
       class="section-pad service-content-panel"
     >
       <div class="section-heading">
-        <p class="eyebrow">Об услуге</p><h2>Подходит для квартиры и частного дома</h2><p>
-          Выберите тариф по скорости, а дополнительные поля добавьте только при необходимости.
+        <p class="eyebrow">{editorialCopy.p_9}</p><h2>{editorialCopy.h2_10}</h2><p>
+          {editorialCopy.p_11}
         </p>
       </div>
       <div class="service-benefit-grid">
@@ -78,7 +80,7 @@ const selectedTab = Astro.url.searchParams.get("tab") ?? "about";
       data-tab-panel-id="documents"
       class="section-pad service-content-panel"
     >
-      <OfferLinks links={catalog.internet.offers} title="Условия оказания услуг связи" />
+      <OfferLinks links={catalog.internet.offers} title={editorialCopy.title_12} />
     </section>
   </div>
 </BaseLayout>

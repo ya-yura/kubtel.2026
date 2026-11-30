@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/configurator-submission.json";
+
 import { createHash } from "node:crypto";
 import type {
   ConfiguratorCatalog,
@@ -60,7 +62,7 @@ export function buildConfiguratorSubmission({
   const configuration = parseConfiguration(input.configuration);
 
   if (configuration.serviceId !== input.service) {
-    throw new ConfiguratorValidationError("Услуга в заявке не совпадает с конфигурацией");
+    throw new ConfiguratorValidationError(editorialCopy.data_1);
   }
 
   const pricing = calculateConfiguratorPrice(catalog, input.service, configuration.fields);
@@ -111,7 +113,7 @@ function parseConfiguration(value: string): {
 
     return parsed as { serviceId: string; fields: Record<string, unknown> };
   } catch {
-    throw new ConfiguratorValidationError("Не удалось прочитать выбранные услуги");
+    throw new ConfiguratorValidationError(editorialCopy.data_2);
   }
 }
 

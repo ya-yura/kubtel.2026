@@ -1,6 +1,8 @@
+import editorialCopy from "@content/copy/lib/integrations/email.json";
+
 import nodemailer from "nodemailer";
 import { getBusinessInquiryTitle } from "@lib/business/inquiry-topics";
-import { SITE } from "@config/site";
+import { getSalesLeadEmail } from "@lib/integrations/lead-recipients";
 import type { CareerResumeAttachment } from "@lib/careers/resume";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
 import type { DeliveryResult } from "@lib/integrations/types";
@@ -15,24 +17,24 @@ export async function sendLeadToEmail(
   if (isConfiguratorLead(lead)) {
     return sendEmail(
       {
-        to: env.SALES_EMAIL?.trim() || SITE.email,
+        to: getSalesLeadEmail(env),
         replyTo: lead.customer.email ?? undefined,
-        subject: `[${lead.id}] Конфигуратор: ${lead.service.title}`,
+        subject: `[${lead.id}${editorialCopy.data_13}${lead.service.title}`,
         text: [
-          "Новая заявка из конфигуратора Kubtel",
-          `Номер: ${lead.id}`,
-          `Имя: ${lead.customer.name}`,
-          `Телефон: ${lead.customer.phone}`,
+          editorialCopy.data_1,
+          `${editorialCopy.data_14}${lead.id}`,
+          `${editorialCopy.data_15}${lead.customer.name}`,
+          `${editorialCopy.data_16}${lead.customer.phone}`,
           lead.customer.email ? `Email: ${lead.customer.email}` : null,
-          `Адрес: ${lead.address || "уточнить на звонке"}`,
-          `Услуга: ${lead.service.title}`,
+          `${editorialCopy.data_17}${lead.address || editorialCopy.data_2}`,
+          `${editorialCopy.data_18}${lead.service.title}`,
           ...lead.configuration.lines.map(
             (line) =>
-              `${line.label}: ${line.priceNote ?? `${line.valueLabel} — ${line.monthlyPrice} руб./мес., ${line.oneTimePrice} руб. разово`}`
+              `${line.label}: ${line.priceNote ?? `${line.valueLabel} — ${line.monthlyPrice}${editorialCopy.data_19}${line.oneTimePrice}${editorialCopy.data_20}`}`
           ),
-          `Итого в месяц: ${lead.configuration.monthlyTotal} руб.`,
-          `Разовый платёж: ${lead.configuration.oneTimeTotal} руб.`,
-          `Источник: ${lead.sourcePath}`
+          `${editorialCopy.data_21}${lead.configuration.monthlyTotal}${editorialCopy.data_22}`,
+          `${editorialCopy.data_23}${lead.configuration.oneTimeTotal}${editorialCopy.data_24}`,
+          `${editorialCopy.data_25}${lead.sourcePath}`
         ]
           .filter((line): line is string => Boolean(line))
           .join("\n")
@@ -43,17 +45,17 @@ export async function sendLeadToEmail(
 
   return sendEmail(
     {
-      to: env.SALES_EMAIL?.trim() || SITE.email,
-      subject: `[${lead.id}] Домашнее подключение: ${lead.tariff.title}`,
+      to: getSalesLeadEmail(env),
+      subject: `[${lead.id}${editorialCopy.data_26}${lead.tariff.title}`,
       text: [
-        "Новая заявка с сайта Kubtel",
-        `Номер: ${lead.id}`,
-        `Имя: ${lead.customer.name}`,
-        `Телефон: ${lead.customer.phone}`,
-        `Адрес: ${lead.address}`,
-        `Тариф: ${lead.tariff.title}`,
-        `Опции: ${lead.options.join(", ") || "без дополнительных опций"}`,
-        `Источник: ${lead.sourcePath}`
+        editorialCopy.data_3,
+        `${editorialCopy.data_27}${lead.id}`,
+        `${editorialCopy.data_28}${lead.customer.name}`,
+        `${editorialCopy.data_29}${lead.customer.phone}`,
+        `${editorialCopy.data_30}${lead.address}`,
+        `${editorialCopy.data_31}${lead.tariff.title}`,
+        `${editorialCopy.data_32}${lead.options.join(", ") || editorialCopy.data_4}`,
+        `${editorialCopy.data_33}${lead.sourcePath}`
       ].join("\n")
     },
     env
@@ -73,19 +75,19 @@ export async function sendCareerApplicationToEmail(
 ): Promise<DeliveryResult> {
   return sendEmail(
     {
-      to: env.HR_EMAIL ?? SITE.email,
+      to: env.HR_EMAIL?.trim() || getSalesLeadEmail(env),
       replyTo: application.applicant.email,
-      subject: `[${application.id}] Отклик: ${application.vacancy.title}`,
+      subject: `[${application.id}${editorialCopy.data_34}${application.vacancy.title}`,
       text: [
-        "Новый отклик с сайта Kubtel",
-        `Номер: ${application.id}`,
-        `Вакансия: ${application.vacancy.title}`,
-        `Имя: ${application.applicant.name}`,
-        `Телефон: ${application.applicant.phone}`,
+        editorialCopy.data_5,
+        `${editorialCopy.data_35}${application.id}`,
+        `${editorialCopy.data_36}${application.vacancy.title}`,
+        `${editorialCopy.data_37}${application.applicant.name}`,
+        `${editorialCopy.data_38}${application.applicant.phone}`,
         `Email: ${application.applicant.email}`,
-        application.resume.url ? `Ссылка на резюме: ${application.resume.url}` : null,
-        application.message ? `Комментарий: ${application.message}` : null,
-        `Источник: ${application.sourcePath}`
+        application.resume.url ? `${editorialCopy.data_39}${application.resume.url}` : null,
+        application.message ? `${editorialCopy.data_40}${application.message}` : null,
+        `${editorialCopy.data_41}${application.sourcePath}`
       ]
         .filter((line): line is string => Boolean(line))
         .join("\n"),
@@ -130,24 +132,24 @@ export function resolveBusinessLeadEmailRecipient(
 }
 
 export function buildBusinessLeadEmailSubject(lead: BusinessLeadSubmission): string {
-  const audience = lead.routing.pipeline === "b2g" ? "Бюджетная организация" : "Юридическое лицо";
+  const audience = lead.routing.pipeline === "b2g" ? editorialCopy.data_6 : editorialCopy.data_7;
   return `[${lead.id}] ${audience}: ${getBusinessInquiryTitle(lead.qualification.serviceInterest)}`;
 }
 
 export function buildBusinessLeadEmailText(lead: BusinessLeadSubmission): string {
   return [
-    `Новая заявка с сайта Kubtel`,
-    `Номер: ${lead.id}`,
-    `Тип обращения: ${lead.routing.pipeline === "b2g" ? "бюджетная организация" : "юридическое лицо"}`,
-    `Получатель: ${lead.routing.recipientEmail}`,
-    `Компания / учреждение: ${lead.contact.companyName}`,
-    `Контактное лицо: ${lead.contact.contactPerson}`,
-    `Телефон: ${lead.contact.phone}`,
+    editorialCopy.data_8,
+    `${editorialCopy.data_42}${lead.id}`,
+    `${editorialCopy.data_43}${lead.routing.pipeline === "b2g" ? editorialCopy.data_9 : editorialCopy.data_10}`,
+    `${editorialCopy.data_44}${lead.routing.recipientEmail}`,
+    `${editorialCopy.data_45}${lead.contact.companyName}`,
+    `${editorialCopy.data_46}${lead.contact.contactPerson}`,
+    `${editorialCopy.data_47}${lead.contact.phone}`,
     lead.contact.email ? `Email: ${lead.contact.email}` : null,
-    lead.contact.address ? `Город или адрес: ${lead.contact.address}` : null,
-    `Тема: ${getBusinessInquiryTitle(lead.qualification.serviceInterest)}`,
-    `Комментарий: ${lead.configuration.summary}`,
-    `Источник: ${lead.sourcePath}`
+    lead.contact.address ? `${editorialCopy.data_48}${lead.contact.address}` : null,
+    `${editorialCopy.data_49}${getBusinessInquiryTitle(lead.qualification.serviceInterest)}`,
+    `${editorialCopy.data_50}${lead.configuration.summary}`,
+    `${editorialCopy.data_51}${lead.sourcePath}`
   ]
     .filter((line): line is string => Boolean(line))
     .join("\n");
@@ -178,7 +180,7 @@ async function sendEmail(message: EmailMessage, env: NodeJS.ProcessEnv): Promise
     return {
       channel: "email",
       status: "skipped",
-      message: "SMTP host или адрес отправителя не настроены"
+      message: editorialCopy.data_11
     };
   }
 
@@ -193,13 +195,13 @@ async function sendEmail(message: EmailMessage, env: NodeJS.ProcessEnv): Promise
     return {
       channel: "email",
       status: "sent",
-      message: `Сообщение отправлено на ${message.to}`
+      message: `${editorialCopy.data_52}${message.to}`
     };
   } catch (error) {
     return {
       channel: "email",
       status: "failed",
-      message: error instanceof Error ? error.message : "Не удалось отправить сообщение по email"
+      message: error instanceof Error ? error.message : editorialCopy.data_12
     };
   }
 }

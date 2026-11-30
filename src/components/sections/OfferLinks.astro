@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/OfferLinks.json";
 import type { OfferLink } from "@models/configurator";
 
 type Props = {
@@ -6,16 +7,15 @@ type Props = {
   title?: string;
 };
 
-const { links, title = "Оферты и документы" } = Astro.props;
+const { links, title = editorialCopy.data_1 } = Astro.props;
 ---
 
 <section class="resource-panel offer-links-panel" aria-label={title}>
   <div class="resource-panel-head">
-    <p class="eyebrow">Документы</p>
+    <p class="eyebrow">{editorialCopy.p_2}</p>
     <h2>{title}</h2>
     <p>
-      Откройте документы до оформления заявки: в них описаны условия доступа к цифровому контенту и
-      оказания услуги.
+      {editorialCopy.p_3}
     </p>
   </div>
   <ul class="resource-link-list">

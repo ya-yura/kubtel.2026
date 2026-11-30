@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/visuals.json";
+
 export type PromoVisual = {
   src: string;
   alt: string;
@@ -7,64 +9,64 @@ export type PromoVisual = {
 
 export const promoVisuals = {
   home: {
-    src: "/visuals/home-fiber-living.png",
-    alt: "Современная квартира с роутером, ноутбуком и работающим домашним интернетом",
-    label: "Домашний интернет",
-    caption: "Домашний Wi‑Fi, понятные условия и живой разговор со специалистом."
+    src: editorialCopy.data_1,
+    alt: editorialCopy.data_2,
+    label: editorialCopy.data_3,
+    caption: editorialCopy.data_4
   },
   business: {
-    src: "/visuals/business-vip-network.png",
-    alt: "Собственник бизнеса и инженер смотрят на сетевой мониторинг в современном офисе",
-    label: "B2B-сервис",
-    caption: "Персональный менеджер, инженеры и инфраструктура вокруг задач бизнеса."
+    src: editorialCopy.data_5,
+    alt: editorialCopy.data_6,
+    label: editorialCopy.data_7,
+    caption: editorialCopy.data_8
   },
   connection: {
-    src: "/visuals/connection-technician.png",
-    alt: "Инженер аккуратно подключает оптический интернет в подъездном шкафу",
-    label: "Подключение",
-    caption: "Аккуратный монтаж и понятный следующий шаг после звонка."
+    src: editorialCopy.data_9,
+    alt: editorialCopy.data_10,
+    label: editorialCopy.data_11,
+    caption: editorialCopy.data_12
   },
   support: {
-    src: "/visuals/support-engineer.png",
-    alt: "Инженер поддержки с гарнитурой следит за сетевым мониторингом",
-    label: "Живая поддержка",
-    caption: "Вопрос попадает к человеку, который понимает сеть и ситуацию клиента."
+    src: editorialCopy.data_13,
+    alt: editorialCopy.data_14,
+    label: editorialCopy.data_15,
+    caption: editorialCopy.data_16
   },
   entertainment: {
-    src: "/visuals/home-entertainment.png",
-    alt: "Семья смотрит кино, играет и общается дома через стабильный Wi‑Fi",
-    label: "Сценарии дома",
-    caption: "Фильмы, игры, учёба и видеозвонки без борьбы за канал."
+    src: editorialCopy.data_17,
+    alt: editorialCopy.data_18,
+    label: editorialCopy.data_19,
+    caption: editorialCopy.data_20
   },
   datacenter: {
-    src: "/visuals/datacenter-colocation.png",
-    alt: "Инженер проверяет оборудование в современном дата-центре",
-    label: "Инфраструктура",
-    caption: "Серверы, каналы и резервирование в управляемом контуре."
+    src: editorialCopy.data_21,
+    alt: editorialCopy.data_22,
+    label: editorialCopy.data_23,
+    caption: editorialCopy.data_24
   },
   documents: {
-    src: "/visuals/documents-review.png",
-    alt: "Специалист внимательно изучает документы за рабочим столом",
-    label: "Понятные документы",
-    caption: "Условия и реквизиты собраны в одном месте."
+    src: editorialCopy.data_25,
+    alt: editorialCopy.data_26,
+    label: editorialCopy.data_27,
+    caption: editorialCopy.data_28
   },
   news: {
-    src: "/visuals/news-journalist-typing.png",
-    alt: "Журналистка увлечённо набирает текст новости за ноутбуком",
-    label: "Официальные сообщения",
-    caption: "Важные изменения собраны в одном месте."
+    src: editorialCopy.data_29,
+    alt: editorialCopy.data_30,
+    label: editorialCopy.data_31,
+    caption: editorialCopy.data_32
   },
   cafeWifi: {
-    src: "/visuals/cafe-wifi.png",
-    alt: "Современное кафе с гостевым Wi‑Fi, кассой и посетителями со смартфонами",
-    label: "Гостевой Wi‑Fi",
-    caption: "Публичный доступ для гостей, кассы и сервисы бизнеса на связи."
+    src: editorialCopy.data_33,
+    alt: editorialCopy.data_34,
+    label: editorialCopy.data_35,
+    caption: editorialCopy.data_36
   },
   localTeam: {
-    src: "/visuals/local-team-network.png",
-    alt: "Локальная команда провайдера обсуждает карту городской сети",
-    label: "Локальная команда",
-    caption: "Люди, которые знают город, районы и реальные задачи клиентов."
+    src: editorialCopy.data_37,
+    alt: editorialCopy.data_38,
+    label: editorialCopy.data_39,
+    caption: editorialCopy.data_40
   }
 } satisfies Record<string, PromoVisual>;
 

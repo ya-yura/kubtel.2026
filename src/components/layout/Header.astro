@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/layout/Header.json";
 import { mainNavItems } from "@config/routes";
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
 
@@ -35,7 +36,11 @@ function isCurrentPath(href: string) {
 ---
 
 <header class="site-header">
-  <a class="brand" href={getSitePath("/")} aria-label={`${SITE.name}, на главную`}>
+  <a
+    class="brand"
+    href={getSitePath("/")}
+    aria-label={`${SITE.name}${editorialCopy.aria_label_12}`}
+  >
     <img
       class="brand-logo"
       src={getSitePath("/logo-wordmark.svg")}
@@ -44,7 +49,7 @@ function isCurrentPath(href: string) {
       height="58"
     />
   </a>
-  <nav class="site-nav" aria-label="Основная навигация">
+  <nav class="site-nav" aria-label={editorialCopy.aria_label_1}>
     {
       mainNavItems.map((item) => (
         <a
@@ -63,13 +68,13 @@ function isCurrentPath(href: string) {
       <summary>
         <span class="header-location-mark" aria-hidden="true"></span>
         <span class="header-location-copy">
-          <small>Зона подключения</small>
+          <small>{editorialCopy.small_2}</small>
           <strong data-location-current>{SITE.serviceLocations[0]}</strong>
         </span>
         <span class="header-location-caret" aria-hidden="true"></span>
       </summary>
       <div class="header-location-popover">
-        <strong>Зона подключения</strong>
+        <strong>{editorialCopy.strong_3}</strong>
         <ul>
           {
             SITE.serviceLocations.map((location) => (
@@ -92,11 +97,11 @@ function isCurrentPath(href: string) {
       {headerPhone}
     </a>
     <details class="mobile-nav">
-      <summary aria-label="Открыть основное меню">
+      <summary aria-label={editorialCopy.aria_label_4}>
         <span class="nav-toggle-lines" aria-hidden="true"></span>
-        <span class="visually-hidden">Открыть основное меню</span>
+        <span class="visually-hidden">{editorialCopy.span_5}</span>
       </summary>
-      <nav aria-label="Мобильная навигация" id="mobile-nav-panel">
+      <nav aria-label={editorialCopy.aria_label_6} id="mobile-nav-panel">
         {
           mainNavItems.map((item) => (
             <a
@@ -111,7 +116,8 @@ function isCurrentPath(href: string) {
         }
         <details class="mobile-nav-location">
           <summary>
-            Зона подключения: <span data-location-current>{SITE.serviceLocations[0]}</span>
+            {editorialCopy.summary_7}
+            <span data-location-current>{SITE.serviceLocations[0]}</span>
           </summary>
           <ul>
             {
@@ -136,7 +142,7 @@ function isCurrentPath(href: string) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Личный кабинет
+          {editorialCopy.a_8}
         </a>
         <a class="mobile-nav-phone" href={getPhoneHref(headerPhone)} data-header-phone>
           {headerPhone}
@@ -147,7 +153,7 @@ function isCurrentPath(href: string) {
           data-readability-toggle
           aria-pressed="false"
         >
-          Версия для слабовидящих
+          {editorialCopy.button_9}
         </button>
       </nav>
     </details>
@@ -157,10 +163,10 @@ function isCurrentPath(href: string) {
       data-readability-toggle
       aria-pressed="false"
     >
-      A+
+      {editorialCopy.button_10}
     </button>
     <a class="header-account" href={SITE.accountUrl} target="_blank" rel="noopener noreferrer">
-      Личный кабинет
+      {editorialCopy.a_11}
     </a>
   </div>
   <script is:inline type="application/json" data-header-phone-config set:html={phoneContext} />

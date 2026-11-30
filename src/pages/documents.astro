@@ -1,64 +1,64 @@
 ---
+import editorialCopy from "@content/copy/pages/documents.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getSitePath, SITE } from "@config/site";
 
 const documents = [
   {
-    category: "Лицензии",
-    title: "Лицензии и сертификаты",
-    text: "Официальная страница Kubtel содержит действующие виды лицензий и сканы документов.",
+    category: editorialCopy.data_1,
+    title: editorialCopy.data_2,
+    text: editorialCopy.data_3,
     href: SITE.licensesUrl,
-    label: "Открыть лицензии Kubtel"
+    label: editorialCopy.data_4
   },
   {
-    category: "Персональные данные",
-    title: "Политика обработки персональных данных",
-    text: "Официальная страница оператора и опубликованный документ политики обработки персональных данных.",
+    category: editorialCopy.data_5,
+    title: editorialCopy.data_6,
+    text: editorialCopy.data_7,
     href: SITE.privacyUrl,
-    label: "Открыть политику ПД"
+    label: editorialCopy.data_8
   },
   {
-    category: "Физические лица",
-    title: "Условия предоставления услуг связи",
-    text: "Пользовательское соглашение Kubtel: состав услуг, права и обязанности, расчёты и порядок расторжения.",
+    category: editorialCopy.data_9,
+    title: editorialCopy.data_10,
+    text: editorialCopy.data_11,
     href: SITE.individualTermsUrl,
-    label: "Открыть условия"
+    label: editorialCopy.data_12
   },
   {
-    category: "Оплата и возврат",
-    title: "Квитанция, реквизиты и возврат средств",
-    text: "Официальная платёжная страница содержит способы оплаты, банковские реквизиты, условия возврата и заявление абонента.",
+    category: editorialCopy.data_13,
+    title: editorialCopy.data_14,
+    text: editorialCopy.data_15,
     href: SITE.paymentDocumentsUrl,
-    label: "Открыть платёжные документы"
+    label: editorialCopy.data_16
   },
   {
-    category: "Договор",
-    title: "Документы для заключения договора",
-    text: "Перечни документов для физических и юридических лиц опубликованы Kubtel отдельно.",
+    category: editorialCopy.data_17,
+    title: editorialCopy.data_18,
+    text: editorialCopy.data_19,
     href: SITE.officialDocumentsUrl,
-    label: "Открыть перечни"
+    label: editorialCopy.data_20
   },
   {
-    category: "Юридические лица",
-    title: "Условия и договорные документы",
-    text: "Актуальные условия для конкретной услуги и договор направляет отдел по работе с юридическими лицами.",
+    category: editorialCopy.data_21,
+    title: editorialCopy.data_22,
+    text: editorialCopy.data_23,
     href: getSitePath("/business/request/?segment=legal&service=documents-payment"),
-    label: "Запросить документы"
+    label: editorialCopy.data_24
   }
 ];
 ---
 
 <BaseLayout
-  title="Документы, реквизиты и условия"
-  description="Официальные лицензии, политика персональных данных, условия услуг, реквизиты, оплата и возвраты Kubtel."
+  title={editorialCopy.title_25}
+  description={editorialCopy.description_26}
   canonicalPath="/documents/"
 >
   <section class="section-pad compact-intro documents-page">
-    <p class="eyebrow">Документы</p>
-    <h1>Официальные документы и реквизиты</h1>
+    <p class="eyebrow">{editorialCopy.p_27}</p>
+    <h1>{editorialCopy.h1_28}</h1>
     <p>
-      Ссылки ведут на действующие материалы Kubtel. Для договорных документов юридического лица
-      предусмотрен прямой запрос в профильный отдел.
+      {editorialCopy.p_29}
     </p>
 
     <div class="document-grid">
@@ -83,14 +83,14 @@ const documents = [
   </section>
 
   <section class="section-pad document-card" id="requisites">
-    <span class="service-category">Реквизиты</span>
+    <span class="service-category">{editorialCopy.span_30}</span>
     <h2>{SITE.legalName}</h2>
     <dl class="requisite-list">
-      <div><dt>ИНН</dt><dd>{SITE.inn}</dd></div>
-      <div><dt>КПП</dt><dd>{SITE.kpp}</dd></div>
-      <div><dt>ОГРН</dt><dd>{SITE.ogrn}</dd></div>
-      <div><dt>Юридический адрес</dt><dd>{SITE.legalAddress}</dd></div>
-      <div><dt>Электронная почта</dt><dd>{SITE.email}</dd></div>
+      <div><dt>{editorialCopy.dt_31}</dt><dd>{SITE.inn}</dd></div>
+      <div><dt>{editorialCopy.dt_32}</dt><dd>{SITE.kpp}</dd></div>
+      <div><dt>{editorialCopy.dt_33}</dt><dd>{SITE.ogrn}</dd></div>
+      <div><dt>{editorialCopy.dt_34}</dt><dd>{SITE.legalAddress}</dd></div>
+      <div><dt>{editorialCopy.dt_35}</dt><dd>{SITE.email}</dd></div>
     </dl>
     <a
       class="business-link"
@@ -98,7 +98,7 @@ const documents = [
       target="_blank"
       rel="noopener noreferrer"
     >
-      Сверить банковские реквизиты на официальном сайте
+      {editorialCopy.a_36}
     </a>
   </section>
 </BaseLayout>

@@ -1,0 +1,5 @@
+{
+  "routerRent": { "label": "Аренда роутера", "monthly": 150 },
+  "staticIp": { "label": "Статический IP", "monthly": 150 },
+  "tvPack": { "label": "ТВ-пакет", "monthly": 200 }
+}

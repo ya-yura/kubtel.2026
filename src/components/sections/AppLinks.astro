@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/AppLinks.json";
 import type { AppLink } from "@models/configurator";
 
 type Props = {
@@ -7,16 +8,16 @@ type Props = {
   variant?: "default" | "compact";
 };
 
-const { links, title = "Скачать приложение", variant = "default" } = Astro.props;
+const { links, title = editorialCopy.data_1, variant = "default" } = Astro.props;
 ---
 
 {
   variant === "compact" ? (
     <section class="app-links-inline" aria-label={title}>
       <div class="app-links-inline__copy">
-        <p class="eyebrow">Приложение</p>
+        <p class="eyebrow">{editorialCopy.p_2}</p>
         <h3>{title}</h3>
-        <p>Откройте камеры с телефона, планшета или телевизора.</p>
+        <p>{editorialCopy.p_3}</p>
       </div>
       <div class="app-links-inline__links">
         {links.map((link) => (
@@ -36,7 +37,7 @@ const { links, title = "Скачать приложение", variant = "default
   ) : (
     <section class="resource-panel app-links-panel" aria-label={title}>
       <div class="resource-panel-head">
-        <p class="eyebrow">Приложения</p>
+        <p class="eyebrow">{editorialCopy.p_4}</p>
         <h2>{title}</h2>
       </div>
       <div class="resource-link-grid">

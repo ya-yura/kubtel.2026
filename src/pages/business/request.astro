@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/business/request.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import FormField from "@components/ui/FormField.astro";
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
@@ -25,25 +26,26 @@ const selectedOneTimeEstimate = Astro.url.searchParams.get("oneTimeEstimate") ??
 const service = selectedService ? getBusinessService(selectedService) : undefined;
 const segment = selectedSegment ? getBusinessSegment(selectedSegment) : undefined;
 const selectedInquiry = businessInquiryTopics.find((option) => option.slug === selectedService);
-const contextTitle = service?.title ?? selectedInquiry?.title ?? segment?.title ?? "Ваше обращение";
+const contextTitle =
+  service?.title ?? selectedInquiry?.title ?? segment?.title ?? editorialCopy.data_1;
 const isBudgetRequest = selectedSegment === "b2g" || selectedService === "b2g-consultation";
 const isOperatorRequest =
   selectedSegment === "b2o" || selectedSegment === "operators" || selectedService === "operators";
 const pageTitle = isBudgetRequest
-  ? "Обращение для бюджетной организации"
+  ? editorialCopy.data_2
   : isOperatorRequest
-    ? "Обращение для оператора связи"
-    : "Обращение для юридического лица";
+    ? editorialCopy.data_3
+    : editorialCopy.data_4;
 const introText = isBudgetRequest
-  ? "Оставьте заявку на подключение, запрос документов, обратный звонок или задайте любой другой вопрос. Обращение получит сектор по работе с бюджетными организациями."
+  ? editorialCopy.data_5
   : isOperatorRequest
-    ? "Опишите площадку, требуемую ёмкость, связность или партнёрскую задачу. Обращение получит команда по работе с операторами и инфраструктурными партнёрами."
-    : "Юридические лица оплачивают услуги по безналичному расчёту. Здесь можно оставить заявку на подключение, запросить документы, оплату или акт сверки, заказать звонок и задать любой другой вопрос.";
+    ? editorialCopy.data_6
+    : editorialCopy.data_7;
 const summaryText = isBudgetRequest
-  ? `Заявка будет направлена на ${SITE.budgetEmail}. Для прямой связи используйте только контакты бюджетного сектора.`
+  ? `${editorialCopy.data_76}${SITE.budgetEmail}${editorialCopy.data_77}`
   : isOperatorRequest
-    ? `Заявка будет направлена на ${SITE.businessEmail}. Для прямой связи используйте контакты команды по работе с операторами.`
-    : `Заявка будет направлена на ${SITE.businessEmail}. Для прямой связи используйте контакты отдела по работе с юридическими лицами.`;
+    ? `${editorialCopy.data_76}${SITE.businessEmail}${editorialCopy.data_79}`
+    : `${editorialCopy.data_76}${SITE.businessEmail}${editorialCopy.data_81}`;
 const formStartedAt = Date.now().toString();
 const recipientEmail = isBudgetRequest ? SITE.budgetEmail : SITE.businessEmail;
 const phoneDisplay = isBudgetRequest ? SITE.budgetPhone : SITE.businessPhone;
@@ -59,7 +61,7 @@ const actionError = actionResult?.error;
 
 <BaseLayout
   title={pageTitle}
-  description="Короткая B2B/B2G-заявка Kubtel: контакт, услуга, адрес или учреждение, предпочтительный канал связи и комментарий."
+  description={editorialCopy.description_8}
   canonicalPath="/business/request/"
   pageType="ContactPage"
 >
@@ -74,7 +76,7 @@ const actionError = actionResult?.error;
     <section class="business-request-hero section-pad">
       <div>
         <p class="eyebrow" data-request-eyebrow>
-          {isBudgetRequest ? "Бюджетный сектор" : isOperatorRequest ? "B2O" : "B2B"}
+          {isBudgetRequest ? editorialCopy.label_9 : isOperatorRequest ? "B2O" : "B2B"}
         </p>
         <h1 data-request-title>{pageTitle}</h1>
         <p data-request-intro>{introText}</p>
@@ -83,10 +85,10 @@ const actionError = actionResult?.error;
         <span data-request-contact-label>
           {
             isBudgetRequest
-              ? "Контакты бюджетного сектора"
+              ? editorialCopy.label_10
               : isOperatorRequest
-                ? "Контакты для операторов"
-                : "Контакты для бизнеса"
+                ? editorialCopy.label_11
+                : editorialCopy.label_12
           }
         </span>
         <a href={phoneHref} data-request-phone>{phoneDisplay}</a>
@@ -111,15 +113,17 @@ const actionError = actionResult?.error;
               tabindex="-1"
             >
               <strong>{actionData.message}</strong>
-              <span>Номер заявки: {actionData.leadId}</span>
+              <span>
+                {editorialCopy.span_13} {actionData.leadId}
+              </span>
             </div>
           )
         }
         {
           actionError && (
             <div class="form-status is-error" id="business-form-status" role="alert" tabindex="-1">
-              <strong>Заявка не отправлена</strong>
-              <span>{actionError.message ?? "Проверьте поля и попробуйте ещё раз."}</span>
+              <strong>{editorialCopy.strong_14}</strong>
+              <span>{actionError.message ?? editorialCopy.label_15}</span>
             </div>
           )
         }
@@ -132,44 +136,40 @@ const actionError = actionResult?.error;
         <input name="officeProfile" type="hidden" value={selectedOfficeProfile} />
         <input name="urgency" type="hidden" value={isBudgetRequest ? "asap" : "planning"} />
         <label class="visually-hidden">
-          <span>Оставьте это поле пустым</span>
+          <span>{editorialCopy.span_16}</span>
           <input name="website" type="text" tabindex="-1" autocomplete="off" />
         </label>
 
         <fieldset class="form-group">
-          <legend>Контакт</legend>
+          <legend>{editorialCopy.legend_17}</legend>
           <div class="contact-grid compact-business-grid">
             <label class="form-field">
-              <span>{isBudgetRequest ? "Рабочий телефон *" : "Телефон *"}</span>
+              <span>{isBudgetRequest ? editorialCopy.label_18 : editorialCopy.label_19}</span>
               <input
                 name="phone"
                 type="tel"
                 autocomplete="tel"
                 inputmode="tel"
                 maxlength="32"
-                placeholder={isBudgetRequest
-                  ? "+7 861 ... добавочный можно указать в комментарии"
-                  : undefined}
+                placeholder={isBudgetRequest ? editorialCopy.placeholder_20 : undefined}
                 required
               />
             </label>
             <label class="form-field">
-              <span>{isBudgetRequest ? "Учреждение" : "Компания"}</span>
+              <span>{isBudgetRequest ? editorialCopy.label_21 : editorialCopy.label_22}</span>
               <input
                 name="companyName"
                 type="text"
                 autocomplete="organization"
                 maxlength="160"
-                placeholder={isBudgetRequest
-                  ? "Название учреждения, если удобно указать"
-                  : undefined}
+                placeholder={isBudgetRequest ? editorialCopy.placeholder_23 : undefined}
               />
             </label>
           </div>
           <FormField
             id="business-contact-person"
             name="contactPerson"
-            label="Контактное лицо"
+            label={editorialCopy.label_24}
             autocomplete="name"
             maxlength={120}
           />
@@ -179,22 +179,22 @@ const actionError = actionResult?.error;
             open={isBudgetRequest}
             hidden={!isBudgetRequest}
           >
-            <summary>Дополнительно для B2G</summary>
+            <summary>{editorialCopy.summary_25}</summary>
             <div class="contact-grid compact-business-grid">
               <label class="form-field">
-                <span>Мобильный телефон</span>
+                <span>{editorialCopy.span_26}</span>
                 <input
                   name="mobilePhone"
                   type="tel"
                   autocomplete="tel"
                   inputmode="tel"
                   maxlength="32"
-                  placeholder="+7 ..."
+                  placeholder={editorialCopy.placeholder_27}
                 />
               </label>
             </div>
-            <div class="preferred-contact-group" aria-label="Предпочтительный канал связи">
-              <span>Связаться удобнее</span>
+            <div class="preferred-contact-group" aria-label={editorialCopy.aria_label_28}>
+              <span>{editorialCopy.span_29}</span>
               <label>
                 <input
                   type="radio"
@@ -202,28 +202,28 @@ const actionError = actionResult?.error;
                   value="рабочий телефон"
                   checked={isBudgetRequest}
                 />
-                по рабочему телефону
+                {editorialCopy.label_30}
               </label>
               <label>
                 <input type="radio" name="preferredContact" value="мобильный телефон" />
-                по мобильному телефону
+                {editorialCopy.label_31}
               </label>
               <label>
                 <input type="radio" name="preferredContact" value="e-mail" />
-                написать на e-mail
+                {editorialCopy.label_32}
               </label>
             </div>
           </details>
         </fieldset>
 
         <fieldset class="form-group">
-          <legend>Заявка</legend>
+          <legend>{editorialCopy.legend_33}</legend>
           <div class="contact-grid compact-business-grid">
             <label class="form-field">
-              <span>Тема обращения *</span>
+              <span>{editorialCopy.span_34}</span>
               <select name="service" required>
-                <option value="">Выберите тему</option>
-                <optgroup label="Тип обращения">
+                <option value="">{editorialCopy.option_35}</option>
+                <optgroup label={editorialCopy.label_36}>
                   {
                     businessInquiryTopics.map((item) => (
                       <option value={item.slug} selected={item.slug === selectedService}>
@@ -232,7 +232,7 @@ const actionError = actionResult?.error;
                     ))
                   }
                 </optgroup>
-                <optgroup label="Конкретная услуга">
+                <optgroup label={editorialCopy.label_37}>
                   {
                     businessServices.map((item) => (
                       <option value={item.slug} selected={item.slug === selectedService}>
@@ -244,34 +244,31 @@ const actionError = actionResult?.error;
               </select>
             </label>
             <label class="form-field">
-              <span>Город или адрес объекта</span>
+              <span>{editorialCopy.span_38}</span>
               <input
                 name="address"
                 type="text"
                 autocomplete="street-address"
                 maxlength="240"
                 placeholder={isBudgetRequest
-                  ? "Например: Краснодар, учреждение или адрес объекта"
-                  : "Обязательно для заявки на подключение услуги"}
+                  ? editorialCopy.placeholder_39
+                  : editorialCopy.placeholder_40}
                 data-request-address
               />
-              <small data-request-address-hint
-                >Для документов, обратного звонка и других вопросов можно не указывать.</small
-              >
+              <small data-request-address-hint>{editorialCopy.small_41}</small>
             </label>
           </div>
         </fieldset>
 
         <label class="message-field">
-          <span>Что нужно описать (необязательно)</span>
+          <span>{editorialCopy.span_42}</span>
           <textarea
             name="configurationSummary"
             rows="4"
             maxlength="1200"
             placeholder={isBudgetRequest
-              ? "Например: нужна телефония, интернет, резервирование или консультация по документации"
-              : "Например: нужен интернет в офис, телефония, доступ в ЦОД или удобное время звонка"}
-            >{selectedConfiguration}</textarea
+              ? editorialCopy.placeholder_43
+              : editorialCopy.placeholder_44}>{selectedConfiguration}</textarea
           >
         </label>
         <input name="message" type="hidden" value="" />
@@ -281,29 +278,36 @@ const actionError = actionResult?.error;
         <label class="consent-line">
           <input type="checkbox" name="consent" required />
           <span>
-            Согласен на обработку персональных данных для связи по заявке и ознакомлен с
-            <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">политикой ПД</a>.
+            {editorialCopy.span_45}
+            <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer"
+              >{editorialCopy.a_46}</a
+            >.
           </span>
         </label>
 
-        <button type="submit">Отправить заявку</button>
+        <button type="submit">{editorialCopy.button_47}</button>
       </form>
 
-      <aside class="business-request-summary compact-request-summary" aria-label="Контекст заявки">
-        <span class="service-category">Контекст</span>
+      <aside
+        class="business-request-summary compact-request-summary"
+        aria-label={editorialCopy.aria_label_48}
+      >
+        <span class="service-category">{editorialCopy.span_49}</span>
         <h2 data-request-context-title>{contextTitle}</h2>
         <p data-request-summary>{summaryText}</p>
         <a class="business-phone-card" href={phoneHref} data-request-phone>{phoneDisplay}</a>
         <a class="business-link" href={`mailto:${recipientEmail}`} data-request-email>
           {recipientEmail}
         </a>
-        <a class="business-link" href={getSitePath("/business/")}>Вернуться к услугам</a>
+        <a class="business-link" href={getSitePath("/business/")}>{editorialCopy.a_50}</a>
       </aside>
     </section>
   </div>
 </BaseLayout>
 
 <script>
+  import editorialCopy from "@content/copy/pages/business/request.json";
+
   const businessForm = document.querySelector<HTMLFormElement>("[data-business-request-form]");
   const businessPage = document.querySelector<HTMLElement>("[data-business-page]");
   const businessContacts = {
@@ -402,18 +406,13 @@ const actionError = actionResult?.error;
         preferredWorkPhone.checked = true;
       }
 
-      setText("[data-request-eyebrow]", "Бюджетный сектор");
-      setText("[data-request-title]", "Обращение для бюджетной организации");
-      setText(
-        "[data-request-intro]",
-        "Оставьте заявку на подключение, запрос документов, обратный звонок или задайте любой другой вопрос. Обращение получит сектор по работе с бюджетными организациями."
-      );
-      setText("[data-request-contact-label]", "Контакты бюджетного сектора");
+      setText("[data-request-eyebrow]", editorialCopy.label_9);
+      setText("[data-request-title]", editorialCopy.data_2);
+      setText("[data-request-intro]", editorialCopy.data_5);
+      setText("[data-request-contact-label]", editorialCopy.label_10);
       setText(
         "[data-request-summary]",
-        "Заявка будет направлена на " +
-          businessContacts.budgetEmail +
-          ". Для прямой связи используйте только контакты бюджетного сектора."
+        editorialCopy.data_76 + businessContacts.budgetEmail + editorialCopy.data_77
       );
       setContactLinks(businessContacts.budgetPhone, businessContacts.budgetEmail);
       return;
@@ -430,17 +429,12 @@ const actionError = actionResult?.error;
       }
 
       setText("[data-request-eyebrow]", "B2O");
-      setText("[data-request-title]", "Обращение для оператора связи");
-      setText(
-        "[data-request-intro]",
-        "Опишите площадку, требуемую ёмкость, связность или партнёрскую задачу. Обращение получит команда по работе с операторами и инфраструктурными партнёрами."
-      );
-      setText("[data-request-contact-label]", "Контакты для операторов");
+      setText("[data-request-title]", editorialCopy.data_3);
+      setText("[data-request-intro]", editorialCopy.data_6);
+      setText("[data-request-contact-label]", editorialCopy.label_11);
       setText(
         "[data-request-summary]",
-        "Заявка будет направлена на " +
-          businessContacts.businessEmail +
-          ". Для прямой связи используйте контакты команды по работе с операторами."
+        editorialCopy.data_76 + businessContacts.businessEmail + editorialCopy.data_79
       );
       setContactLinks(businessContacts.businessPhone, businessContacts.businessEmail);
       return;
@@ -451,17 +445,12 @@ const actionError = actionResult?.error;
       b2gExtra.hidden = true;
       b2gExtra.open = false;
     }
-    setText("[data-request-title]", "Обращение для юридического лица");
-    setText(
-      "[data-request-intro]",
-      "Юридические лица оплачивают услуги по безналичному расчёту. Здесь можно оставить заявку на подключение, запросить документы, оплату или акт сверки, заказать звонок и задать любой другой вопрос."
-    );
-    setText("[data-request-contact-label]", "Контакты для бизнеса");
+    setText("[data-request-title]", editorialCopy.data_4);
+    setText("[data-request-intro]", editorialCopy.data_7);
+    setText("[data-request-contact-label]", editorialCopy.label_12);
     setText(
       "[data-request-summary]",
-      "Заявка будет направлена на " +
-        businessContacts.businessEmail +
-        ". Для прямой связи используйте контакты отдела по работе с юридическими лицами."
+      editorialCopy.data_76 + businessContacts.businessEmail + editorialCopy.data_81
     );
     setContactLinks(businessContacts.businessPhone, businessContacts.businessEmail);
   }
@@ -481,9 +470,7 @@ const actionError = actionResult?.error;
     addressInput.setAttribute("aria-required", String(isRequired));
     setText(
       "[data-request-address-hint]",
-      isRequired
-        ? "Укажите город или адрес, чтобы проверить возможность подключения."
-        : "Для документов, обратного звонка и других вопросов можно не указывать."
+      isRequired ? editorialCopy.message_68 : editorialCopy.small_41
     );
   }
 
@@ -513,26 +500,27 @@ const actionError = actionResult?.error;
     const existingStatus = form.querySelector<HTMLElement>("#business-form-status");
     const status = existingStatus ?? document.createElement("div");
     const service = form.querySelector<HTMLSelectElement>('select[name="service"]');
-    const serviceTitle = service?.selectedOptions[0]?.textContent?.trim() || "выбранная услуга";
+    const serviceTitle =
+      service?.selectedOptions[0]?.textContent?.trim() || editorialCopy.message_70;
 
     status.className = "form-status is-error";
     status.id = "business-form-status";
     status.setAttribute("role", "alert");
     status.setAttribute("tabindex", "-1");
     status.replaceChildren(
-      createBusinessStatusLine("strong", "Заявка не отправлена с этого адреса."),
+      createBusinessStatusLine("strong", editorialCopy.message_71),
       createBusinessStatusLine("span", serviceTitle),
       createBusinessStatusLine(
         "span",
         isB2GRequest
-          ? "Напишите на " +
+          ? editorialCopy.message_72 +
               businessContacts.budgetEmail +
-              " или позвоните " +
+              editorialCopy.message_73 +
               businessContacts.budgetPhone +
               "."
-          : "Напишите на " +
+          : editorialCopy.message_72 +
               businessContacts.businessEmail +
-              " или позвоните " +
+              editorialCopy.message_73 +
               businessContacts.businessPhone +
               "."
       )

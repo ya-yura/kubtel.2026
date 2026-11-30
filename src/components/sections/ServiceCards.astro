@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/ServiceCards.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { getSitePath } from "@config/site";
 import { getResidentialServiceVisual } from "@lib/visuals";
@@ -16,21 +17,21 @@ type Props = {
 const {
   services,
   tariffs = [],
-  title = "Домашние сценарии без технического тумана",
-  lead = "Видео, игры, учёба, ТВ, статический IP или роутер\u00a0— всё это можно выбрать без обязательной анкеты до звонка."
+  title = editorialCopy.data_1,
+  lead = editorialCopy.data_2
 } = Astro.props;
 
 const categoryLabels: Record<string, string> = {
-  connectivity: "Связь",
-  media: "Медиа",
-  options: "Опции"
+  connectivity: editorialCopy.data_3,
+  media: editorialCopy.data_4,
+  options: editorialCopy.data_5
 };
 
 const tariffTitleBySlug = new Map(tariffs.map((tariff) => [tariff.slug, tariff.title]));
 ---
 
 <section class="section-pad services-section" id="services">
-  <SectionHeading eyebrow="Услуги" title={title} description={lead} />
+  <SectionHeading eyebrow={editorialCopy.eyebrow_6} title={title} description={lead} />
   <div class="service-grid">
     {
       services.map((service) => {
@@ -47,13 +48,16 @@ const tariffTitleBySlug = new Map(tariffs.map((tariff) => [tariff.slug, tariff.t
                 {categoryLabels[service.category] ?? service.category}
               </span>
               {service.contentSource.status === "confirmed" && (
-                <StatusBadge status="confirmed" label="Официальная услуга" />
+                <StatusBadge status="confirmed" label={editorialCopy.label_7} />
               )}
             </div>
             <PromoImage visual={visual} class="is-card service-card-media" showMeta={false} />
             <h3>{service.title}</h3>
             <p>{service.shortDescription}</p>
-            <ul class="service-benefits" aria-label={`Польза услуги ${service.title}`}>
+            <ul
+              class="service-benefits"
+              aria-label={`${editorialCopy.aria_label_10}${service.title}`}
+            >
               {service.benefits.map((benefit) => (
                 <li>{benefit}</li>
               ))}
@@ -66,7 +70,7 @@ const tariffTitleBySlug = new Map(tariffs.map((tariff) => [tariff.slug, tariff.t
             )}
             {relatedTariffs.length > 0 && (
               <div class="related-tariffs">
-                <span>Связанные тарифы</span>
+                <span>{editorialCopy.span_8}</span>
                 <ul>
                   {relatedTariffs.map((title) => (
                     <li>{title}</li>
@@ -78,7 +82,7 @@ const tariffTitleBySlug = new Map(tariffs.map((tariff) => [tariff.slug, tariff.t
               class="card-action"
               href={getSitePath(`/individual/configurator/?service=${service.slug}#configurator`)}
             >
-              Уточнить условия
+              {editorialCopy.a_9}
             </a>
           </article>
         );

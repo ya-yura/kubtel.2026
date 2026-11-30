@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/individual/cctv/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import AppLinks from "@components/sections/AppLinks.astro";
 import OfferLinks from "@components/sections/OfferLinks.astro";
@@ -20,30 +21,29 @@ const selectedTab = requestedTab && availableTabs.includes(requestedTab) ? reque
 ---
 
 <BaseLayout
-  title="Облачное видеонаблюдение Kubtel Watcher"
-  description="Kubtel Watcher для дома и ТСЖ: онлайн-просмотр, архив, камеры Dome и Bullet, приложения, конфигуратор и публичная оферта."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/individual/cctv/"
 >
   <section class="service-hero section-pad cctv-service-hero">
     <div>
-      <p class="eyebrow">Видеонаблюдение</p>
-      <h1>Облачное видеонаблюдение без локального сервера</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1>{editorialCopy.h1_4}</h1>
       <p>
-        Онлайн-просмотр, архив на нужный срок, камеры и приложения Kubtel Watcher — с расчётом перед
-        заявкой.
+        {editorialCopy.p_5}
       </p>
-      <a class="card-action" href="#cctv-connect">Подобрать видеонаблюдение</a>
+      <a class="card-action" href="#cctv-connect">{editorialCopy.a_6}</a>
     </div>
     <div class="service-hero-stat">
-      <strong>от 150 ₽</strong><span>в месяц за онлайн-просмотр</span>
+      <strong>{editorialCopy.strong_7}</strong><span>{editorialCopy.span_8}</span>
     </div>
   </section>
   <ServiceTabs
     items={[
-      { id: "about", label: "Об услуге" },
-      { id: "connect", label: "Подключение" },
-      { id: "equipment", label: "Камеры" },
-      { id: "documents", label: "Приложения и оферта" }
+      { id: "about", label: editorialCopy.aboutTab },
+      { id: "connect", label: editorialCopy.connectTab },
+      { id: "equipment", label: editorialCopy.equipmentTab },
+      { id: "documents", label: editorialCopy.documentsTab }
     ]}
     group="cctv"
     selected={selectedTab}
@@ -51,11 +51,10 @@ const selectedTab = requestedTab && availableTabs.includes(requestedTab) ? reque
   <div class="service-tab-panels" data-tab-panel-group="cctv">
     <section id="cctv-about" data-tab-panel-id="about" class="section-pad service-content-panel">
       <div class="section-heading">
-        <p class="eyebrow">Об услуге</p><h2>
-          Kubtel Watcher закрывает весь путь от камеры до архива
+        <p class="eyebrow">{editorialCopy.p_9}</p><h2>
+          {editorialCopy.h2_10}
         </h2><p>
-          Система доступна из любой точки с интернетом. Для хранения не нужен собственный
-          видеорегистратор, жёсткий диск или статический IP.
+          {editorialCopy.p_11}
         </p>
       </div>
       <div class="service-benefit-grid">
@@ -78,7 +77,7 @@ const selectedTab = requestedTab && availableTabs.includes(requestedTab) ? reque
       />
       <section class="section-pad setup-steps">
         <div class="section-heading">
-          <p class="eyebrow">Как подключить</p><h2>От выбора архива до работающей камеры</h2>
+          <p class="eyebrow">{editorialCopy.p_12}</p><h2>{editorialCopy.h2_13}</h2>
         </div><ol>{catalog.cctv.setupSteps.map((step) => <li>{step}</li>)}</ol>
       </section>
     </section>
@@ -88,14 +87,18 @@ const selectedTab = requestedTab && availableTabs.includes(requestedTab) ? reque
       class="section-pad service-content-panel"
     >
       <div class="section-heading">
-        <p class="eyebrow">Оборудование</p><h2>Камеры для разных точек наблюдения</h2>
+        <p class="eyebrow">{editorialCopy.p_14}</p><h2>{editorialCopy.h2_15}</h2>
       </div><div class="camera-model-grid">
         {
           catalog.cctv.cameraModels.map((camera) => (
             <article class="camera-model-card" id={`camera-${camera.id}`}>
               {camera.image && (
                 <div class="camera-model-card__media">
-                  <img src={camera.image} alt={`Камера ${camera.title}`} loading="lazy" />
+                  <img
+                    src={camera.image}
+                    alt={`${editorialCopy.alt_18}${camera.title}`}
+                    loading="lazy"
+                  />
                 </div>
               )}
               <div>
@@ -113,9 +116,9 @@ const selectedTab = requestedTab && availableTabs.includes(requestedTab) ? reque
       </div>
     </section>
     <section id="cctv-documents" data-tab-panel-id="documents" class="section-pad resource-grid">
-      <AppLinks links={catalog.cctv.appLinks} title="Скачать Kubtel Watcher" /><OfferLinks
+      <AppLinks links={catalog.cctv.appLinks} title={editorialCopy.title_16} /><OfferLinks
         links={catalog.cctv.offers}
-        title="Публичная оферта Kubtel Watcher"
+        title={editorialCopy.title_17}
       />
     </section>
   </div>

@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/business/datacenter-access.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getSitePath, SITE } from "@config/site";
 import { handleBusinessLeadFormPost } from "@lib/leads/form-handlers";
@@ -8,8 +9,13 @@ const isStaticPreview = import.meta.env.PUBLIC_STATIC_PREVIEW === "true";
 export const prerender = false;
 
 const formStartedAt = Date.now().toString();
-const datacenterOptions = ["ул. им. Володи Головатого, 585/1"];
-const durationOptions = ["1 час", "2 часа", "3 часа", "более 3 часов"];
+const datacenterOptions = [editorialCopy.data_1];
+const durationOptions = [
+  editorialCopy.data_2,
+  editorialCopy.data_3,
+  editorialCopy.data_4,
+  editorialCopy.data_5
+];
 const actionResult = isStaticPreview
   ? undefined
   : Astro.request.method === "POST"
@@ -20,8 +26,8 @@ const actionError = actionResult?.error;
 ---
 
 <BaseLayout
-  title="Заявка на доступ в ЦОД"
-  description="Заявка на доступ в ЦОД Kubtel: ФИО, лицевой счёт, телефон, площадка, дата, длительность посещения и планируемые работы."
+  title={editorialCopy.title_6}
+  description={editorialCopy.description_7}
   canonicalPath="/business/datacenter-access/"
   pageType="ContactPage"
 >
@@ -33,16 +39,15 @@ const actionError = actionResult?.error;
   >
     <section class="business-request-hero datacenter-access-hero section-pad">
       <div>
-        <p class="eyebrow">ЦОД</p>
-        <h1>Заявка на доступ в ЦОД</h1>
+        <p class="eyebrow">{editorialCopy.p_8}</p>
+        <h1>{editorialCopy.h1_9}</h1>
         <p>
-          Для планового посещения укажите ФИО, лицевой счёт, телефон, площадку, дату, длительность и
-          планируемые работы.
+          {editorialCopy.p_10}
         </p>
       </div>
       <aside class="business-callout">
-        <span>Плановая заявка</span>
-        <strong>не менее чем за 24 часа</strong>
+        <span>{editorialCopy.span_11}</span>
+        <strong>{editorialCopy.strong_12}</strong>
       </aside>
     </section>
 
@@ -63,7 +68,9 @@ const actionError = actionResult?.error;
               tabindex="-1"
             >
               <strong>{actionData.message}</strong>
-              <span>Номер заявки: {actionData.leadId}</span>
+              <span>
+                {editorialCopy.span_13} {actionData.leadId}
+              </span>
             </div>
           )
         }
@@ -75,8 +82,8 @@ const actionError = actionResult?.error;
               role="alert"
               tabindex="-1"
             >
-              <strong>Заявка не отправлена</strong>
-              <span>{actionError.message ?? "Проверьте поля и попробуйте ещё раз."}</span>
+              <strong>{editorialCopy.strong_14}</strong>
+              <span>{actionError.message ?? editorialCopy.label_15}</span>
             </div>
           )
         }
@@ -84,10 +91,15 @@ const actionError = actionResult?.error;
         <input name="sourcePath" type="hidden" value="/business/datacenter-access/" />
         <input name="formStartedAt" type="hidden" value={formStartedAt} />
         <input name="service" type="hidden" value="datacenter-access" />
-        <input name="companyName" type="hidden" value="Клиент ЦОД" data-dc-company />
+        <input
+          name="companyName"
+          type="hidden"
+          value={editorialCopy.defaultCompany}
+          data-dc-company
+        />
         <input name="segment" type="hidden" value="" />
         <input name="urgency" type="hidden" value="planning" />
-        <input name="city" type="hidden" value="Краснодар" />
+        <input name="city" type="hidden" value={editorialCopy.defaultCity} />
         <input name="monthlyEstimate" type="hidden" value="" />
         <input name="oneTimeEstimate" type="hidden" value="" />
         <input name="configurationSummary" type="hidden" value="" data-dc-summary />
@@ -95,21 +107,21 @@ const actionError = actionResult?.error;
         <input name="inn" type="hidden" value="" />
         <input name="employeesOrSites" type="hidden" value="" />
         <label class="visually-hidden">
-          <span>Оставьте это поле пустым</span>
+          <span>{editorialCopy.span_16}</span>
           <input name="website" type="text" tabindex="-1" autocomplete="off" />
         </label>
 
         <div class="datacenter-access-grid">
           <label class="form-field">
-            <span>ФИО *</span>
+            <span>{editorialCopy.span_17}</span>
             <input name="contactPerson" type="text" autocomplete="name" maxlength="120" required />
           </label>
           <label class="form-field">
-            <span>Лицевой счёт *</span>
+            <span>{editorialCopy.span_18}</span>
             <input name="accountNumber" type="text" inputmode="numeric" maxlength="40" required />
           </label>
           <label class="form-field">
-            <span>Телефон *</span>
+            <span>{editorialCopy.span_19}</span>
             <input
               name="phone"
               type="tel"
@@ -120,17 +132,17 @@ const actionError = actionResult?.error;
             />
           </label>
           <label class="form-field">
-            <span>Выберите ЦОД *</span>
+            <span>{editorialCopy.span_20}</span>
             <select name="address" required>
               {datacenterOptions.map((option) => <option value={option}>{option}</option>)}
             </select>
           </label>
           <label class="form-field">
-            <span>Дата, время посещения *</span>
+            <span>{editorialCopy.span_21}</span>
             <input name="visitAt" type="datetime-local" required />
           </label>
           <label class="form-field">
-            <span>Продолжительность посещения *</span>
+            <span>{editorialCopy.span_22}</span>
             <select name="visitDuration" required>
               {durationOptions.map((option) => <option value={option}>{option}</option>)}
             </select>
@@ -138,21 +150,23 @@ const actionError = actionResult?.error;
         </div>
 
         <label class="message-field datacenter-access-works">
-          <span>Планируемые работы</span>
+          <span>{editorialCopy.span_23}</span>
           <textarea name="plannedWorks" rows="5" maxlength="800"></textarea>
         </label>
 
         <label class="consent-line">
           <input type="checkbox" name="consent" required />
           <span>
-            Согласен на обработку персональных данных для связи по заявке и ознакомлен с
-            <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">политикой ПД</a>.
+            {editorialCopy.span_24}
+            <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer"
+              >{editorialCopy.a_25}</a
+            >.
           </span>
         </label>
 
         <div class="datacenter-access-submit-row">
-          <a class="business-link" href={getSitePath("/business/")}>Вернуться к услугам</a>
-          <button type="submit">Заказать</button>
+          <a class="business-link" href={getSitePath("/business/")}>{editorialCopy.a_26}</a>
+          <button type="submit">{editorialCopy.button_27}</button>
         </div>
       </form>
     </section>
@@ -160,6 +174,8 @@ const actionError = actionResult?.error;
 </BaseLayout>
 
 <script>
+  import editorialCopy from "@content/copy/pages/business/datacenter-access.json";
+
   const dcForm = document.querySelector<HTMLFormElement>("[data-datacenter-access-form]");
   const datacenterPage = document.querySelector<HTMLElement>("[data-datacenter-page]");
   const datacenterContacts = {
@@ -188,21 +204,21 @@ const actionError = actionResult?.error;
     );
     const summary = form.querySelector<HTMLInputElement>("[data-dc-summary]");
     const company = form.querySelector<HTMLInputElement>("[data-dc-company]");
-    const plannedWorks = plannedWorksField?.value.trim() || "не указаны";
+    const plannedWorks = plannedWorksField?.value.trim() || editorialCopy.message_28;
 
     if (company) {
       company.value = accountNumber?.value.trim()
-        ? `Лицевой счет ${accountNumber.value.trim()}`
-        : "Клиент ЦОД";
+        ? `${editorialCopy.message_37}${accountNumber.value.trim()}`
+        : editorialCopy.message_29;
     }
 
     if (summary) {
       const details = [
-        `Лицевой счет: ${accountNumber?.value.trim() || "не указан"}`,
-        `ЦОД: ${datacenter?.value || "не выбран"}`,
-        `Дата и время посещения: ${visitAt?.value || "не указаны"}`,
-        `Продолжительность посещения: ${duration?.value || "не указана"}`,
-        `Планируемые работы: ${plannedWorks}`
+        `${editorialCopy.message_38}${accountNumber?.value.trim() || editorialCopy.message_30}`,
+        `${editorialCopy.message_39}${datacenter?.value || editorialCopy.message_31}`,
+        `${editorialCopy.message_40}${visitAt?.value || editorialCopy.message_32}`,
+        `${editorialCopy.message_41}${duration?.value || editorialCopy.message_33}`,
+        `${editorialCopy.message_42}${plannedWorks}`
       ].join("\n");
 
       summary.value = details.slice(0, 1200);
@@ -218,12 +234,12 @@ const actionError = actionResult?.error;
     status.setAttribute("role", "alert");
     status.setAttribute("tabindex", "-1");
     status.replaceChildren(
-      createDatacenterStatusLine("strong", "Заявка не отправлена с этого адреса."),
+      createDatacenterStatusLine("strong", editorialCopy.message_34),
       createDatacenterStatusLine(
         "span",
-        "Отправьте данные на " +
+        editorialCopy.message_35 +
           datacenterContacts.email +
-          " или позвоните " +
+          editorialCopy.message_36 +
           datacenterContacts.phone +
           "."
       )

@@ -25,7 +25,7 @@ const contentSourceSchema = z.object({
   status: verificationStatus,
   type: sourceType,
   label: z.string(),
-  checkedAt: z.string().nullable(),
+  checkedAt: z.string().nullable().default(null),
   responsible: responsibleRole,
   note: z.string()
 });
@@ -101,7 +101,7 @@ const coverageCollection = defineCollection({
     slug: z.string(),
     type: z.enum(["city", "district", "street", "housing_complex", "private_sector"]),
     city: z.string(),
-    district: z.string().nullable(),
+    district: z.string().nullable().default(null),
     streets: z.array(z.string()),
     houses: z.array(z.string()),
     connectionStatus: z.enum(["available", "manual_check", "unavailable", "draft"]),
@@ -117,11 +117,11 @@ const promoCollection = defineCollection({
     title: z.string(),
     slug: z.string(),
     startDate: z.string(),
-    endDate: z.string().nullable(),
+    endDate: z.string().nullable().default(null),
     description: z.string(),
     conditions: z.array(z.string()),
     relatedTariffs: z.array(z.string()),
-    targetArea: z.string().nullable(),
+    targetArea: z.string().nullable().default(null),
     ctaLabel: z.string(),
     proof: proofSchema,
     contentSource: contentSourceSchema

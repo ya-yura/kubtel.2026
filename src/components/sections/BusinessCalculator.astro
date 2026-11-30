@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/BusinessCalculator.json";
 import { getSitePath } from "@config/site";
 import {
   businessCalculatorPricing,
@@ -32,7 +33,7 @@ const formatTrafficPrice = (value: number) =>
   `${new Intl.NumberFormat("ru-RU", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  }).format(value)} ₽/мин.`;
+  }).format(value)}${editorialCopy.data_80}`;
 const getChoiceDescription = (fieldName: string, optionValue: string) => {
   if (config.telephonyVariant !== "basic") {
     return undefined;
@@ -43,14 +44,14 @@ const getChoiceDescription = (fieldName: string, optionValue: string) => {
       telephonyPricing.ordinary.connectionOneTime[
         optionValue as keyof typeof telephonyPricing.ordinary.connectionOneTime
       ];
-    return `${formatTelephonyPrice(price)} разово`;
+    return `${formatTelephonyPrice(price)}${editorialCopy.data_81}`;
   }
 
   if (optionValue === "timed") {
-    return `${formatTelephonyPrice(telephonyPricing.ordinary.monthly.timed)}/мес. + ${formatTrafficPrice(telephonyPricing.ordinary.trafficPerMinute)}`;
+    return `${formatTelephonyPrice(telephonyPricing.ordinary.monthly.timed)}${editorialCopy.data_82}${formatTrafficPrice(telephonyPricing.ordinary.trafficPerMinute)}`;
   }
 
-  return `${formatTelephonyPrice(telephonyPricing.ordinary.monthly.unlimited)}/мес., местные звонки включены`;
+  return `${formatTelephonyPrice(telephonyPricing.ordinary.monthly.unlimited)}${editorialCopy.data_83}`;
 };
 const virtualPbxDigitalSetup = telephonyPricing.virtualPbx.setup.digital;
 const virtualPbxAnalogSetup = telephonyPricing.virtualPbx.setup.analog;
@@ -58,25 +59,30 @@ const virtualPbxDigitalBase = virtualPbxDigitalSetup.base;
 const virtualPbxAnalogBase = virtualPbxAnalogSetup.base;
 const virtualPbxDigitalAdditional = virtualPbxDigitalSetup.additional;
 const formatAdditionalDigitalPorts = (quantity: number) => {
-  const amount = quantity === 1 ? "один" : quantity === 4 ? "четыре" : String(quantity);
+  const amount =
+    quantity === 1
+      ? editorialCopy.data_1
+      : quantity === 4
+        ? editorialCopy.data_2
+        : String(quantity);
   const lastTwoDigits = quantity % 100;
   const lastDigit = quantity % 10;
   const noun =
     lastTwoDigits >= 11 && lastTwoDigits <= 14
-      ? "портов"
+      ? editorialCopy.data_3
       : lastDigit === 1
-        ? "порт"
+        ? editorialCopy.data_4
         : lastDigit >= 2 && lastDigit <= 4
-          ? "порта"
-          : "портов";
+          ? editorialCopy.data_5
+          : editorialCopy.data_6;
 
-  return `${amount} дополнительн${quantity === 1 ? "ый" : "ых"} цифров${quantity === 1 ? "ой" : "ых"} ${noun}`;
+  return `${amount}${editorialCopy.data_84}${quantity === 1 ? editorialCopy.data_7 : editorialCopy.data_8}${editorialCopy.data_85}${quantity === 1 ? editorialCopy.data_9 : editorialCopy.data_10} ${noun}`;
 };
 ---
 
 <section class="section-pad business-calculator-section" id={calculatorId}>
   <div class="section-heading">
-    <p class="eyebrow">Калькулятор</p>
+    <p class="eyebrow">{editorialCopy.p_11}</p>
     <h2>{config.title}</h2>
     <p>{config.lead}</p>
   </div>
@@ -149,7 +155,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
                   type="button"
                   class="calculator-step-button"
                   data-step-button="-1"
-                  aria-label={`Уменьшить ${field.label}`}
+                  aria-label={`${editorialCopy.aria_label_86}${field.label}`}
                 >
                   -
                 </button>
@@ -167,7 +173,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
                   type="button"
                   class="calculator-step-button"
                   data-step-button="1"
-                  aria-label={`Увеличить ${field.label}`}
+                  aria-label={`${editorialCopy.aria_label_87}${field.label}`}
                 >
                   +
                 </button>
@@ -181,28 +187,28 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     </form>
 
     <aside class="business-calculator-result" aria-live="polite">
-      <span class="service-category">Итого</span>
-      <h3 data-calculator-summary>Конфигурация</h3>
+      <span class="service-category">{editorialCopy.span_12}</span>
+      <h3 data-calculator-summary>{editorialCopy.h3_13}</h3>
       <div class="calculator-total-grid">
         <div>
-          <span>В месяц</span>
-          <strong data-calculator-monthly>По запросу</strong>
+          <span>{editorialCopy.span_14}</span>
+          <strong data-calculator-monthly>{editorialCopy.strong_15}</strong>
         </div>
         <div>
-          <span>Разово</span>
-          <strong data-calculator-onetime>По запросу</strong>
+          <span>{editorialCopy.span_16}</span>
+          <strong data-calculator-onetime>{editorialCopy.strong_17}</strong>
         </div>
       </div>
       <ul class="calculator-lines" data-calculator-lines hidden={isSimpleChoiceFlow}></ul>
       <p class="calculator-note" data-calculator-note>
-        Финальная цена фиксируется после проверки площадки и&nbsp;коммерческих условий.
+        {editorialCopy.p_18}
       </p>
       <a class="card-action" href={requestPath} data-calculator-cta>{config.submitLabel}</a>
       {
         sourceNotes.length > 0 &&
           (config.telephonyVariant ? (
             <details class="calculator-glossary calculator-conditions">
-              <summary>Условия расчёта</summary>
+              <summary>{editorialCopy.summary_19}</summary>
               <ul class="calculator-note calculator-note-list">
                 {sourceNotes.map((note) => (
                   <li>{note}</li>
@@ -221,7 +227,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
         config.sourceUrl && (
           <p class="calculator-note">
             <a href={config.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {config.sourceLabel ?? "Официальный источник"}
+              {config.sourceLabel ?? editorialCopy.label_20}
             </a>
           </p>
         )
@@ -229,7 +235,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
       {
         config.glossary && (
           <details class="calculator-glossary">
-            <summary>Расшифровка терминов</summary>
+            <summary>{editorialCopy.summary_21}</summary>
             <dl>
               {config.glossary.map((item) => (
                 <>
@@ -244,27 +250,30 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
       {
         config.telephonyVariant === "virtual-pbx" && (
           <details class="calculator-glossary">
-            <summary>Расшифровка калькулятора</summary>
+            <summary>{editorialCopy.summary_22}</summary>
             <p>
-              Предоставление внутреннего цифрового порта в рамках виртуальной АТС —{" "}
-              {formatTelephonyPrice(telephonyPricing.virtualPbx.portMonthly.digital)}/мес.;
-              аналогового внутреннего порта —{" "}
-              {formatTelephonyPrice(telephonyPricing.virtualPbx.portMonthly.analog)}/мес.
+              {editorialCopy.p_23}{" "}
+              {formatTelephonyPrice(telephonyPricing.virtualPbx.portMonthly.digital)}
+              {editorialCopy.p_24}{" "}
+              {formatTelephonyPrice(telephonyPricing.virtualPbx.portMonthly.analog)}
+              {editorialCopy.p_25}
             </p>
-            <p>Организация виртуальной АТС, одного номера ТФОП, одной внешней линии и:</p>
+            <p>{editorialCopy.p_26}</p>
             <ul>
               {virtualPbxDigitalBase.map((option) => (
                 <li>
-                  до {option.ports} цифровых портов — {formatTelephonyPrice(option.price)}
+                  {editorialCopy.li_27} {option.ports} {editorialCopy.li_28}{" "}
+                  {formatTelephonyPrice(option.price)}
                 </li>
               ))}
               {virtualPbxAnalogBase.map((option) => (
                 <li>
-                  до {option.ports} аналоговых портов — {formatTelephonyPrice(option.price)}
+                  {editorialCopy.li_29} {option.ports} {editorialCopy.li_30}{" "}
+                  {formatTelephonyPrice(option.price)}
                 </li>
               ))}
             </ul>
-            <p>Выделение дополнительных цифровых портов в рамках существующей виртуальной АТС:</p>
+            <p>{editorialCopy.p_31}</p>
             <ul>
               {virtualPbxDigitalAdditional.map((option) => (
                 <li>
@@ -274,18 +283,14 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
               ))}
             </ul>
             <p>
-              Выделение дополнительного номера ТФОП без возможности выбора номера в рамках
-              виртуальной АТС —{" "}
+              {editorialCopy.p_32}{" "}
               {formatTelephonyPrice(telephonyPricing.virtualPbx.extraNumberOneTime)}.
             </p>
             <p>
-              Выделение дополнительной внешней линии в рамках виртуальной АТС —{" "}
+              {editorialCopy.p_33}{" "}
               {formatTelephonyPrice(telephonyPricing.virtualPbx.extraExternalLineOneTime)}.
             </p>
-            <p>
-              Услуга «Выбор номера» рассчитывается индивидуально в зависимости от категории
-              выбранного номера.
-            </p>
+            <p>{editorialCopy.p_34}</p>
           </details>
         )
       }
@@ -294,6 +299,9 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
 </section>
 
 <script>
+  import editorialCopy from "@content/copy/components/sections/BusinessCalculator.json";
+  import { formatTelephonyRate } from "@lib/business/telephony-pricing";
+
   document.querySelectorAll<HTMLElement>("[data-business-calculator]").forEach((calculator) => {
     const configNode = calculator.querySelector<HTMLScriptElement>("[data-calculator-config]");
     const form = calculator.querySelector<HTMLFormElement>("[data-calculator-form]");
@@ -362,15 +370,15 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
 
       summaryValue.textContent = summary;
       monthlyValue.textContent = isIndividual
-        ? "Индивидуальный расчёт"
+        ? editorialCopy.message_35
         : result.hasMonthly
-          ? `${formatRubles(result.monthly)}/мес.`
-          : "По запросу";
+          ? `${formatRubles(result.monthly)}${editorialCopy.message_88}`
+          : editorialCopy.message_36;
       oneTimeValue.textContent = isIndividual
-        ? "Индивидуальный расчёт"
+        ? editorialCopy.message_37
         : result.hasOneTime
           ? formatRubles(result.oneTime)
-          : "По запросу";
+          : editorialCopy.message_38;
       lineItems.replaceChildren(
         ...result.lines.map((line) => {
           const item = document.createElement("li");
@@ -393,9 +401,9 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
       if (noteNode) {
         noteNode.hidden = !result.forceIndividual && !hasQuoteItems;
         noteNode.textContent = result.forceIndividual
-          ? `Персональный расчёт: ${result.unknownItems.join(", ")}.`
+          ? `${editorialCopy.message_89}${result.unknownItems.join(", ")}.`
           : hasQuoteItems
-            ? `${showKnownTotals ? "По запросу" : "Индивидуальный расчёт"}: ${result.unknownItems.join(", ")}.`
+            ? `${showKnownTotals ? editorialCopy.message_39 : editorialCopy.message_40}: ${result.unknownItems.join(", ")}.`
             : "";
       }
 
@@ -541,6 +549,10 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
   ) {
     const connectionType = values.connectionType === "analog" ? "analog" : "digital";
     const tariff = values.tariff === "timed" ? "timed" : "unlimited";
+    const describeTraffic = (rate: number) =>
+      tariff === "timed"
+        ? formatTelephonyRate(editorialCopy.timedTrafficNotice, rate)
+        : editorialCopy.unlimitedTrafficNotice;
 
     if (variant === "basic") {
       const monthly = pricing.ordinary.monthly[tariff];
@@ -550,7 +562,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
         label,
         monthly,
         oneTime,
-        tariff === "timed" ? "местный трафик: 0,60 ₽/мин." : "местный трафик включён"
+        describeTraffic(pricing.ordinary.trafficPerMinute)
       );
       return;
     }
@@ -567,7 +579,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
         `${label}: ${formatPortCount(ports)}`,
         monthly,
         oneTime,
-        tariff === "timed" ? "местный трафик: 0,60 ₽/мин." : "местный трафик включён"
+        describeTraffic(pricing.multichannel.trafficPerMinute)
       );
       return;
     }
@@ -586,7 +598,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
         `${label}: ${formatNumberCount(phoneNumbers, true)}, ${formatLineCount(externalLines, true)}`,
         monthly,
         oneTime,
-        tariff === "timed" ? "местный трафик: 0,60 ₽/мин." : "местный трафик включён"
+        describeTraffic(pricing.pro.trafficPerMinute)
       );
       return;
     }
@@ -608,7 +620,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
       `${label}: ${formatPortCount(ports, true)}, ${formatNumberCount(phoneNumbers)}, ${formatLineCount(externalLines)}`,
       monthly,
       oneTime,
-      tariff === "timed" ? "местный трафик: 0,60 ₽/мин." : "местный трафик включён"
+      describeTraffic(pricing.virtualPbx.trafficPerMinute)
     );
   }
 
@@ -647,7 +659,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     result.hasOneTime = true;
     result.lines.push({
       label,
-      value: `${formatRubles(monthly)}/мес. + ${formatRubles(oneTime)}`,
+      value: `${formatRubles(monthly)}${editorialCopy.message_90}${formatRubles(oneTime)}`,
       unit
     });
   }
@@ -670,10 +682,10 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
   ) {
     result.requiredConsultation = true;
     result.forceIndividual = true;
-    pushUnknown(result, `${label}: более ${limit} шт.`);
+    pushUnknown(result, `${label}${editorialCopy.message_91}${limit}${editorialCopy.message_92}`);
     result.lines.push({
       label: `${label} × ${rawQuantity}`,
-      value: "персональный расчёт"
+      value: editorialCopy.message_49
     });
   }
 
@@ -685,7 +697,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     if (!price || price.status !== "confirmed") {
       result.requiredConsultation = true;
       pushUnknown(result, label);
-      result.lines.push({ label: `${label} × ${rawQuantity}`, value: "по запросу" });
+      result.lines.push({ label: `${label} × ${rawQuantity}`, value: editorialCopy.message_50 });
       return;
     }
 
@@ -705,7 +717,7 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     result.lines.push({
       label: `${label} × ${rawQuantity}`,
       value: [
-        monthly !== null ? `${formatRubles(monthly)}/мес.` : "",
+        monthly !== null ? `${formatRubles(monthly)}${editorialCopy.message_93}` : "",
         oneTime !== null ? formatRubles(oneTime) : ""
       ]
         .filter(Boolean)
@@ -725,41 +737,43 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
 
     if (type === "cctv") {
       const summaryParts = [
-        `${values.camerasCount} камер`,
-        `архив ${values.archiveDays}\u00a0дней`,
-        Number(values.hardwareCount || 0) > 0 ? `камер к поставке: ${values.hardwareCount}` : "",
-        values.installNeed ? "нужен монтаж" : ""
+        `${values.camerasCount}${editorialCopy.message_94}`,
+        `${editorialCopy.message_95}${values.archiveDays}${editorialCopy.message_96}`,
+        Number(values.hardwareCount || 0) > 0
+          ? `${editorialCopy.message_97}${values.hardwareCount}`
+          : "",
+        values.installNeed ? editorialCopy.message_51 : ""
       ].filter(Boolean);
-      return `Видеонаблюдение: ${summaryParts.join(", ")}`;
+      return `${editorialCopy.message_98}${summaryParts.join(", ")}`;
     }
 
     if (type === "telephony") {
       if (config.telephonyVariant === "basic") {
-        return `Обычное подключение: ${values.connectionType === "analog" ? "аналоговое" : "цифровое"}, ${values.tariff === "timed" ? "повременный тариф" : "безлимитный тариф"}`;
+        return `${editorialCopy.message_99}${values.connectionType === "analog" ? editorialCopy.message_52 : editorialCopy.message_53}, ${values.tariff === "timed" ? editorialCopy.message_54 : editorialCopy.message_55}`;
       }
 
       if (config.telephonyVariant === "multichannel") {
-        return `Многоканальный телефон: ${formatPortCount(Number(values.ports))}`;
+        return `${editorialCopy.message_100}${formatPortCount(Number(values.ports))}`;
       }
 
       if (config.telephonyVariant === "pro") {
-        return `Серия ПРО: ${formatNumberCount(Number(values.phoneNumbers), true)}, ${formatLineCount(Number(values.externalLines), true)}`;
+        return `${editorialCopy.message_101}${formatNumberCount(Number(values.phoneNumbers), true)}, ${formatLineCount(Number(values.externalLines), true)}`;
       }
 
-      return `Виртуальная АТС: ${formatPortCount(Number(values.ports), true)}, ${formatNumberCount(Number(values.phoneNumbers))}, ${formatLineCount(Number(values.externalLines))}`;
+      return `${editorialCopy.message_102}${formatPortCount(Number(values.ports), true)}, ${formatNumberCount(Number(values.phoneNumbers))}, ${formatLineCount(Number(values.externalLines))}`;
     }
 
     if (type === "vps") {
-      return `VPS: ${values.vCpu} CPU, ${values.ramGb}\u00a0ГБ RAM`;
+      return `VPS: ${values.vCpu} CPU, ${values.ramGb}${editorialCopy.message_103}`;
     }
 
     const internetLabels: Record<string, string> = {
-      "100m": "100 Мбит/с",
-      "1g-50tb": "1 Гбит/с (50 ТБ)",
-      "1g-unlimited": "1 Гбит/с (безлимит)"
+      "100m": editorialCopy.message_56,
+      "1g-50tb": editorialCopy.message_57,
+      "1g-unlimited": editorialCopy.message_58
     };
     const internetPlan = internetLabels[String(values.internetPlan)] ?? values.internetPlan;
-    return `Размещение: ${values.rackUnits}U, ${values.powerWatts}\u00a0Вт, интернет ${internetPlan}`;
+    return `${editorialCopy.message_104}${values.rackUnits}U, ${values.powerWatts}${editorialCopy.message_105}${internetPlan}`;
   }
 
   function buildConfigurationText(summary: string, result: any, showKnownTotals: boolean) {
@@ -767,15 +781,19 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     const canPublishEstimate = !result.forceIndividual && (!hasQuoteItems || showKnownTotals);
     const totals = [
       result.forceIndividual
-        ? "персональный расчёт"
+        ? editorialCopy.message_59
         : hasQuoteItems
           ? showKnownTotals
-            ? "часть позиций по запросу"
-            : "индивидуальный расчёт"
+            ? editorialCopy.message_60
+            : editorialCopy.message_61
           : "",
-      canPublishEstimate && result.hasMonthly ? `ежемесячно ${formatRubles(result.monthly)}` : "",
-      canPublishEstimate && result.hasOneTime ? `разово ${formatRubles(result.oneTime)}` : "",
-      hasQuoteItems ? `по запросу: ${result.unknownItems.join(", ")}` : ""
+      canPublishEstimate && result.hasMonthly
+        ? `${editorialCopy.message_106}${formatRubles(result.monthly)}`
+        : "",
+      canPublishEstimate && result.hasOneTime
+        ? `${editorialCopy.message_107}${formatRubles(result.oneTime)}`
+        : "",
+      hasQuoteItems ? `${editorialCopy.message_108}${result.unknownItems.join(", ")}` : ""
     ].filter(Boolean);
 
     return `${summary}. ${totals.join("; ")}.`;
@@ -793,15 +811,17 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     return formatRussianQuantity(
       quantity,
       internal
-        ? ["внутренний порт", "внутренних порта", "внутренних портов"]
-        : ["порт", "порта", "портов"]
+        ? [editorialCopy.message_62, editorialCopy.message_63, editorialCopy.message_64]
+        : [editorialCopy.message_65, editorialCopy.message_66, editorialCopy.message_67]
     );
   }
 
   function formatNumberCount(quantity: number, tfop = false) {
     return formatRussianQuantity(
       quantity,
-      tfop ? ["номер ТФОП", "номера ТФОП", "номеров ТФОП"] : ["номер", "номера", "номеров"]
+      tfop
+        ? [editorialCopy.message_68, editorialCopy.message_69, editorialCopy.message_70]
+        : [editorialCopy.message_71, editorialCopy.message_72, editorialCopy.message_73]
     );
   }
 
@@ -809,8 +829,8 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
     return formatRussianQuantity(
       quantity,
       connection
-        ? ["соединительная линия", "соединительные линии", "соединительных линий"]
-        : ["внешняя линия", "внешние линии", "внешних линий"]
+        ? [editorialCopy.message_74, editorialCopy.message_75, editorialCopy.message_76]
+        : [editorialCopy.message_77, editorialCopy.message_78, editorialCopy.message_79]
     );
   }
 

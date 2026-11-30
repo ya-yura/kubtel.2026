@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/address.json";
+
 import type { CoverageArea } from "@models/domain";
 
 export type AddressCheckStatus = "available" | "manual_check" | "unavailable" | "uncertain";
@@ -13,10 +15,10 @@ export type AddressCheckResult = {
 };
 
 const statusLabels: Record<AddressCheckStatus, string> = {
-  available: "Подключение доступно",
-  manual_check: "Нужна ручная проверка",
-  unavailable: "Пока вне зоны подключения",
-  uncertain: "Адрес распознан неуверенно"
+  available: editorialCopy.data_1,
+  manual_check: editorialCopy.data_2,
+  unavailable: editorialCopy.data_3,
+  uncertain: editorialCopy.data_4
 };
 
 export function checkAddressCoverage(
@@ -26,20 +28,11 @@ export function checkAddressCoverage(
   const address = normalizeAddress(rawAddress);
 
   if (address.length === 0) {
-    return createFallbackResult(
-      "manual_check",
-      "low",
-      "Адрес и возможность подключения оператор уточнит на звонке.",
-      "Адрес уточнит оператор"
-    );
+    return createFallbackResult("manual_check", "low", editorialCopy.data_5, editorialCopy.data_6);
   }
 
   if (!hasStreetLikeInput(address)) {
-    return createFallbackResult(
-      "uncertain",
-      "low",
-      "Добавьте улицу и дом, чтобы команда Kubtel могла проверить подключение точнее."
-    );
+    return createFallbackResult("uncertain", "low", editorialCopy.data_7);
   }
 
   const streetMatch = coverageAreas.find((area) =>
@@ -65,11 +58,7 @@ export function checkAddressCoverage(
     return createAreaResult(draftCity, "low");
   }
 
-  return createFallbackResult(
-    "manual_check",
-    "low",
-    "Адрес отправлен на ручную проверку: подтверждённая база покрытия пока не подключена."
-  );
+  return createFallbackResult("manual_check", "low", editorialCopy.data_8);
 }
 
 export function normalizeAddress(value: string): string {

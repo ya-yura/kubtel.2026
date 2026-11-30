@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/HumanScenarios.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { getSitePath } from "@config/site";
 import { promoVisuals } from "@lib/visuals";
@@ -6,39 +7,39 @@ import { promoVisuals } from "@lib/visuals";
 const scenarios = [
   {
     number: "01",
-    title: "После большой тройки",
-    text: "Люди приходят после сложных меню и поддержки «для галочки». Здесь важны быстрый отклик, понятный статус обращения и уважительный разговор.",
+    title: editorialCopy.data_1,
+    text: editorialCopy.data_2,
     href: "/individual/configurator/#configurator",
-    action: "Проверить подключение"
+    action: editorialCopy.data_3
   },
   {
     number: "02",
-    title: "По рекомендации",
-    text: "Типичный амбассадор - технически подкованный сосед, коллега или друг. Он советует тех, кто отвечает за слова.",
+    title: editorialCopy.data_4,
+    text: editorialCopy.data_5,
     href: "/about/",
-    action: "Узнать о компании"
+    action: editorialCopy.data_6
   },
   {
     number: "03",
-    title: "Когда нужна помощь",
-    text: "Ценность Kubtel особенно видна при обращении в сервис: просьба или проблема не тонет в бюрократии, а попадает к живой команде.",
+    title: editorialCopy.data_7,
+    text: editorialCopy.data_8,
     href: "/contacts/",
-    action: "Перейти в контакты"
+    action: editorialCopy.data_9
   },
   {
     number: "04",
-    title: "Когда возвращаются",
-    text: "Часть клиентов уходит к громкому бренду или акции, разочаровывается и возвращается туда, где обещанное правда происходит.",
+    title: editorialCopy.data_10,
+    text: editorialCopy.data_11,
     href: "/individual/configurator/?service=internet#configurator",
-    action: "Сравнить тарифы"
+    action: editorialCopy.data_12
   }
 ];
 ---
 
 <section class="section-pad scenarios-section">
   <div class="section-heading">
-    <p class="eyebrow">Почему приходят</p>
-    <h2>Kubtel выбирают не&nbsp;из-за громкой акции, а&nbsp;из-за внимательного сервиса</h2>
+    <p class="eyebrow">{editorialCopy.p_13}</p>
+    <h2>{editorialCopy.h2_14}</h2>
   </div>
   <PromoImage visual={promoVisuals.localTeam} class="is-banner scenarios-visual" />
   <div class="bento-grid">

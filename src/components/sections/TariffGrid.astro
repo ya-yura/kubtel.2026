@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/TariffGrid.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import TariffCard from "@components/ui/TariffCard.astro";
 import { promoVisuals } from "@lib/visuals";
@@ -11,16 +12,12 @@ type Props = {
   lead?: string;
 };
 
-const {
-  tariffs,
-  title = "Тарифы для домашнего подключения",
-  lead = "Скорость, цена и состав услуг должны быть видны до заявки. Коммерческое использование связи оформляется отдельными B2B-условиями."
-} = Astro.props;
+const { tariffs, title = editorialCopy.data_1, lead = editorialCopy.data_2 } = Astro.props;
 ---
 
 <section class="section-pad tariffs-section">
   <div class="visual-section-head">
-    <SectionHeading eyebrow="Тарифная сетка" title={title} description={lead} />
+    <SectionHeading eyebrow={editorialCopy.eyebrow_3} title={title} description={lead} />
     <PromoImage visual={promoVisuals.entertainment} class="is-inline" />
   </div>
   <div class="tariff-grid">

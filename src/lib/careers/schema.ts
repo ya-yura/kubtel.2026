@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/careers/schema.json";
+
 import { z } from "astro/zod";
 import { hasHoneypotValue, isSuspiciousSubmitSpeed, normalizePhone } from "@lib/leads/schema";
 
@@ -29,27 +31,27 @@ const optionalText = (maxLength: number) =>
 
 export const careerApplicationFormSchema = z.object({
   name: z
-    .string("Укажите имя")
+    .string(editorialCopy.data_1)
     .trim()
-    .min(2, "Укажите имя полностью")
-    .max(100, "Имя слишком длинное"),
+    .min(2, editorialCopy.data_2)
+    .max(100, editorialCopy.data_3),
   phone: z
-    .string("Укажите телефон")
+    .string(editorialCopy.data_4)
     .trim()
-    .min(5, "Укажите телефон")
-    .max(32, "Телефон слишком длинный")
+    .min(5, editorialCopy.data_5)
+    .max(32, editorialCopy.data_6)
     .transform(normalizePhone)
-    .refine((phone) => phonePattern.test(phone), "Укажите телефон в международном формате"),
+    .refine((phone) => phonePattern.test(phone), editorialCopy.data_7),
   email: z
-    .string("Укажите e-mail")
+    .string(editorialCopy.data_8)
     .trim()
-    .max(120, "E-mail слишком длинный")
-    .refine((value) => emailPattern.test(value), "Укажите корректный e-mail")
+    .max(120, editorialCopy.data_9)
+    .refine((value) => emailPattern.test(value), editorialCopy.data_10)
     .transform((value) => value.toLowerCase()),
-  vacancySlug: z.string("Выберите вакансию").trim().min(1, "Выберите вакансию").max(120),
+  vacancySlug: z.string(editorialCopy.data_11).trim().min(1, editorialCopy.data_12).max(120),
   resumeUrl: optionalText(300).refine(
     (value) => value.length === 0 || /^https?:\/\/\S+$/i.test(value),
-    "Укажите ссылку на резюме, начинающуюся с http:// или https://"
+    editorialCopy.data_13
   ),
   resumeFile: optionalText(180),
   message: optionalText(1200),

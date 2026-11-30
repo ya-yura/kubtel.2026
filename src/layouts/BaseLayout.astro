@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/layouts/BaseLayout.json";
 import Header from "@components/layout/Header.astro";
 import Footer from "@components/layout/Footer.astro";
 import StickyCta from "@components/layout/StickyCta.astro";
@@ -106,13 +107,15 @@ const hasStickyCta =
     <title>{pageTitle}</title>
   </head>
   <body
+    data-readable-enable={editorialCopy.readableEnable}
+    data-readable-disable={editorialCopy.readableDisable}
     class:list={{
       "has-sticky-cta": hasStickyCta,
       "is-homepage": normalizedCanonicalPath === "/"
     }}
   >
     <YandexMetrika />
-    <a class="skip-link" href="#main-content">К основному содержимому</a>
+    <a class="skip-link" href="#main-content">{editorialCopy.a_1}</a>
     <Header />
     <main id="main-content" tabindex="-1">
       <slot />
@@ -165,7 +168,9 @@ const hasStickyCta =
               toggle.textContent = enabled ? "A-" : "A+";
               toggle.setAttribute(
                 "aria-label",
-                enabled ? "Отключить версию для слабовидящих" : "Включить версию для слабовидящих"
+                (enabled
+                  ? document.body.dataset.readableDisable
+                  : document.body.dataset.readableEnable) ?? ""
               );
             }
           });

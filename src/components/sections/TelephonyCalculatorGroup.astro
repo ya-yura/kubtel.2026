@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/TelephonyCalculatorGroup.json";
 import BusinessCalculator from "@components/sections/BusinessCalculator.astro";
 import { telephonyCalculatorConfigs, type TelephonyVariant } from "@lib/business/calculator-ui";
 
@@ -8,38 +9,37 @@ type Props = {
 
 const { requestPath = "/business/request/?segment=legal" } = Astro.props;
 const variants: Array<{ id: TelephonyVariant; label: string }> = [
-  { id: "basic", label: "Обычное подключение" },
-  { id: "multichannel", label: "Многоканальный телефон" },
-  { id: "pro", label: "Серия ПРО" },
-  { id: "virtual-pbx", label: "Виртуальная АТС" }
+  { id: "basic", label: editorialCopy.data_1 },
+  { id: "multichannel", label: editorialCopy.data_2 },
+  { id: "pro", label: editorialCopy.data_3 },
+  { id: "virtual-pbx", label: editorialCopy.data_4 }
 ];
 const telephonyTariffFiles = [
   {
     href: "https://kubtel.ru/files/file/tariffs-megafon.pdf",
-    label:
-      "Тарифы на услуги внутризоновой, междугородней и международной связи ОАО «Мегафон» для абонентов Краснодарского края"
+    label: editorialCopy.data_5
   },
   {
     href: "https://kubtel.ru/files/file/tariffs-iptel.pdf",
-    label: "Звонок через набор индивидуального пин-кода доступа (7)"
+    label: editorialCopy.data_6
   },
   {
     href: "https://kubtel.ru/legal/smallbusiness/tel/#service",
-    label: "Сервисные услуги"
+    label: editorialCopy.data_7
   }
 ];
 ---
 
 <section class="section-pad telephony-calculator-group" data-telephony-calculator-group>
   <div class="section-heading">
-    <p class="eyebrow">Калькуляторы телефонии</p>
-    <h2>Выберите сценарий подключения</h2>
+    <p class="eyebrow">{editorialCopy.p_8}</p>
+    <h2>{editorialCopy.h2_9}</h2>
     <p>
-      В каждом сценарии свои параметры и формула: тип подключения, тариф, порты, номера и линии.
+      {editorialCopy.p_10}
     </p>
   </div>
 
-  <div class="telephony-calculator-tabs" role="tablist" aria-label="Сценарий телефонии">
+  <div class="telephony-calculator-tabs" role="tablist" aria-label={editorialCopy.aria_label_11}>
     {
       variants.map((variant, index) => (
         <button
@@ -67,7 +67,7 @@ const telephonyTariffFiles = [
     }
   </div>
 
-  <nav class="telephony-tariff-links" aria-label="Тарифные файлы и сервисные услуги">
+  <nav class="telephony-tariff-links" aria-label={editorialCopy.aria_label_12}>
     {
       telephonyTariffFiles.map((file) => (
         <a class="business-link" href={file.href} target="_blank" rel="noopener noreferrer">

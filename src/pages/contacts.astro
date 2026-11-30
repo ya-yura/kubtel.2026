@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/contacts.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import FaqList from "@components/sections/FaqList.astro";
 import SupportPathways from "@components/sections/SupportPathways.astro";
@@ -9,16 +10,16 @@ const faqItems = await getFaqItems();
 ---
 
 <BaseLayout
-  title="Контакты Kubtel"
-  description={"Телефоны, почта, адрес, чаты и ответы на частые вопросы Kubtel в одном разделе."}
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/contacts/"
   pageType="ContactPage"
 >
   <PageIntro
     class="compact-intro"
-    eyebrow="Контакты"
-    title="Как связаться с Kubtel"
-    description="Все способы связаться с Kubtel и получить помощь собраны здесь: подключение, техническая поддержка, чаты и ответы на частые вопросы."
+    eyebrow={editorialCopy.eyebrow_3}
+    title={editorialCopy.title_4}
+    description={editorialCopy.description_5}
   />
   <SupportPathways />
   <FaqList items={faqItems} />

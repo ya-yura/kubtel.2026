@@ -1,24 +1,24 @@
 ---
+import editorialCopy from "@content/copy/pages/payment.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
 ---
 
 <BaseLayout
-  title="Оплата и платёжные документы"
-  description="Оплата Kubtel для физических лиц и ИП, безналичный расчёт для юридических лиц и отдельный контакт бюджетного сектора."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/payment/"
 >
   <section class="section-pad payment-hero" aria-labelledby="payment-title">
     <div class="payment-hero__copy">
-      <p class="eyebrow">Оплата без лишних шагов</p>
-      <h1 id="payment-title">Оплачивайте услуги так, как удобно</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1 id="payment-title">{editorialCopy.h1_4}</h1>
       <p class="payment-hero__lead">
-        Для&nbsp;физлиц и&nbsp;ИП — онлайн. Для&nbsp;организаций — счёт и&nbsp;документы. Если
-        что-то не&nbsp;получится, подключится человек и&nbsp;поможет разобраться.
+        {editorialCopy.p_5}
       </p>
       <div class="button-row payment-hero__actions">
         <a class="card-action" href={SITE.paymentUrl} target="_blank" rel="noopener noreferrer">
-          Перейти к онлайн-оплате
+          {editorialCopy.a_6}
         </a>
         <a
           class="business-link"
@@ -26,26 +26,26 @@ import { getPhoneHref, getSitePath, SITE } from "@config/site";
           target="_blank"
           rel="noopener noreferrer"
         >
-          Квитанция, реквизиты и возврат
+          {editorialCopy.a_7}
         </a>
       </div>
       <p class="payment-hero__note">
         <span aria-hidden="true"></span>
-        Платёж проходит на официальной странице Kubtel.
+        {editorialCopy.p_8}
       </p>
     </div>
 
-    <aside class="payment-hero__panel" aria-label="Что доступно для онлайн-оплаты">
-      <p class="eyebrow">Физлица и ИП</p>
-      <h2>СБП, карты и ЮMoney</h2>
-      <p>Выберите удобный способ на защищённой странице оплаты Kubtel.</p>
+    <aside class="payment-hero__panel" aria-label={editorialCopy.aria_label_9}>
+      <p class="eyebrow">{editorialCopy.p_10}</p>
+      <h2>{editorialCopy.h2_11}</h2>
+      <p>{editorialCopy.p_12}</p>
       <dl class="payment-method-list">
         <div>
-          <dt>Нужны под рукой</dt>
-          <dd>Лицевой счёт</dd>
+          <dt>{editorialCopy.dt_13}</dt>
+          <dd>{editorialCopy.dd_14}</dd>
         </div>
         <div>
-          <dt>Если возник вопрос</dt>
+          <dt>{editorialCopy.dt_15}</dt>
           <dd>{SITE.supportPhone}</dd>
         </div>
       </dl>
@@ -54,49 +54,51 @@ import { getPhoneHref, getSitePath, SITE } from "@config/site";
 
   <section class="section-pad payment-routes" aria-labelledby="payment-routes-title">
     <div class="section-heading">
-      <p class="eyebrow">Другие сценарии</p>
-      <h2 id="payment-routes-title">Для организаций и вопросов по платежу</h2>
+      <p class="eyebrow">{editorialCopy.p_16}</p>
+      <h2 id="payment-routes-title">{editorialCopy.h2_17}</h2>
       <p>
-        Выберите свой маршрут — нужный сотрудник получит обращение сразу, без лишних переадресаций.
+        {editorialCopy.p_18}
       </p>
     </div>
 
     <div class="payment-route-grid">
       <article class="payment-route-card">
-        <p class="eyebrow">Юридическим лицам</p>
-        <h3>Счёт, акт сверки и платёжные документы</h3>
-        <p>Запросите документы у отдела по работе с юридическими лицами.</p>
+        <p class="eyebrow">{editorialCopy.p_19}</p>
+        <h3>{editorialCopy.h3_20}</h3>
+        <p>{editorialCopy.p_21}</p>
         <div class="payment-route-card__actions">
           <a
             class="card-action"
             href={getSitePath("/business/request/?segment=legal&service=documents-payment")}
           >
-            Запросить документы
+            {editorialCopy.a_22}
           </a>
           <a class="business-link" href={`mailto:${SITE.businessEmail}`}>{SITE.businessEmail}</a>
         </div>
       </article>
 
       <article class="payment-route-card">
-        <p class="eyebrow">Бюджетным организациям</p>
-        <h3>Закупка и документы — в секторе B2G</h3>
-        <p>Задачи по закупкам, договорам и документам сразу попадут специалистам B2G.</p>
+        <p class="eyebrow">{editorialCopy.p_23}</p>
+        <h3>{editorialCopy.h3_24}</h3>
+        <p>{editorialCopy.p_25}</p>
         <div class="payment-route-card__actions">
           <a class="card-action" href={getSitePath("/business/request/?segment=b2g")}>
-            Обратиться в B2G
+            {editorialCopy.a_26}
           </a>
           <a class="business-link" href={getPhoneHref(SITE.budgetPhone)}>{SITE.budgetPhone}</a>
         </div>
       </article>
 
       <article class="payment-route-card payment-route-card--support">
-        <p class="eyebrow">Платёж уже прошёл?</p>
-        <h3>Поможем разобраться по операции</h3>
+        <p class="eyebrow">{editorialCopy.p_27}</p>
+        <h3>{editorialCopy.h3_28}</h3>
         <p>
-          Подготовьте лицевой счёт и данные платежа — сотрудник быстро найдёт нужную информацию.
+          {editorialCopy.p_29}
         </p>
         <div class="payment-route-card__actions">
-          <a class="card-action" href={getPhoneHref(SITE.supportDirectPhone)}>Позвонить</a>
+          <a class="card-action" href={getPhoneHref(SITE.supportDirectPhone)}
+            >{editorialCopy.a_30}</a
+          >
           <a class="business-link" href={getPhoneHref(SITE.supportDirectPhone)}>
             {SITE.supportDirectPhone}
           </a>

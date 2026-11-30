@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/careers/submission.json";
+
 import { createHash } from "node:crypto";
 import type { CareerApplicationFormInput } from "@lib/careers/schema";
 import type { JobVacancy } from "@models/domain";
@@ -62,7 +64,7 @@ export function buildCareerApplicationSubmission({
   );
 
   if (!vacancy) {
-    throw new CareerApplicationError("Выберите актуальную вакансию из списка.");
+    throw new CareerApplicationError(editorialCopy.data_1);
   }
 
   return {

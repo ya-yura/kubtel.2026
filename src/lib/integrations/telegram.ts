@@ -1,9 +1,15 @@
+import copy from "@content/copy/lib/integrations/telegram.json";
+
 import { getBusinessInquiryTitle } from "@lib/business/inquiry-topics";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
 import type { DeliveryResult } from "@lib/integrations/types";
 import type { BusinessLeadSubmission } from "@lib/leads/business-submission";
 import type { ConfiguratorLeadSubmission } from "@lib/leads/configurator-submission";
 import type { LeadSubmission } from "@lib/leads/submission";
+
+const editorialCopy = Object.fromEntries(
+  Object.entries(copy).map(([key, value]) => [key, escapeHtml(value)])
+) as typeof copy;
 
 export async function sendLeadToTelegram(
   lead:
@@ -22,7 +28,7 @@ export async function sendLeadToTelegram(
     return {
       channel: "telegram",
       status: "skipped",
-      message: "Telegram bot token или sales chat id не настроены"
+      message: editorialCopy.data_1
     };
   }
 
@@ -39,7 +45,7 @@ export async function sendLeadToTelegram(
         channel: "telegram",
         status: "failed",
         statusCode: response.status,
-        message: `Telegram API вернул ${response.status}`
+        message: `${editorialCopy.data_11}${response.status}`
       };
     }
 
@@ -47,13 +53,13 @@ export async function sendLeadToTelegram(
       channel: "telegram",
       status: "sent",
       statusCode: response.status,
-      message: "Уведомление отправлено в Telegram"
+      message: editorialCopy.data_2
     };
   } catch (error) {
     return {
       channel: "telegram",
       status: "failed",
-      message: error instanceof Error ? error.message : "Telegram API недоступен"
+      message: error instanceof Error ? error.message : editorialCopy.data_3
     };
   }
 }
@@ -77,18 +83,18 @@ function formatTelegramLead(
     return formatTelegramConfiguratorLead(lead);
   }
 
-  const optionList = lead.options.length > 0 ? lead.options.join(", ") : "без доп. опций";
+  const optionList = lead.options.length > 0 ? lead.options.join(", ") : editorialCopy.data_4;
 
   return [
-    `<b>Новая заявка Kubtel</b>`,
+    `<b>${editorialCopy.data_5}</b>`,
     `ID: <code>${escapeHtml(lead.id)}</code>`,
-    `Имя: ${escapeHtml(lead.customer.name)}`,
-    `Телефон: ${escapeHtml(lead.customer.phone)}`,
-    `Адрес: ${lead.address ? escapeHtml(lead.address) : "уточнить на звонке"}`,
-    `Тариф: ${escapeHtml(lead.tariff.title)}`,
-    `Опции: ${escapeHtml(optionList)}`,
-    `Стоимость: ${lead.pricing.total} руб./мес.`,
-    `Следующий шаг: ${escapeHtml(lead.coverage.message)}`
+    `${editorialCopy.data_12}${escapeHtml(lead.customer.name)}`,
+    `${editorialCopy.data_13}${escapeHtml(lead.customer.phone)}`,
+    `${editorialCopy.data_14}${lead.address ? escapeHtml(lead.address) : editorialCopy.data_6}`,
+    `${editorialCopy.data_15}${escapeHtml(lead.tariff.title)}`,
+    `${editorialCopy.data_16}${escapeHtml(optionList)}`,
+    `${editorialCopy.data_17}${lead.pricing.total}${editorialCopy.data_18}`,
+    `${editorialCopy.data_19}${escapeHtml(lead.coverage.message)}`
   ].join("\n");
 }
 
@@ -124,19 +130,19 @@ function isConfiguratorLead(
 
 function formatTelegramConfiguratorLead(lead: ConfiguratorLeadSubmission): string {
   return [
-    `<b>Новая заявка из конфигуратора Kubtel</b>`,
+    `<b>${editorialCopy.data_7}</b>`,
     `ID: <code>${escapeHtml(lead.id)}</code>`,
-    `Имя: ${escapeHtml(lead.customer.name)}`,
-    `Телефон: ${escapeHtml(lead.customer.phone)}`,
+    `${editorialCopy.data_20}${escapeHtml(lead.customer.name)}`,
+    `${editorialCopy.data_21}${escapeHtml(lead.customer.phone)}`,
     lead.customer.email ? `Email: ${escapeHtml(lead.customer.email)}` : null,
-    `Адрес: ${lead.address ? escapeHtml(lead.address) : "уточнить на звонке"}`,
-    `Услуга: ${escapeHtml(lead.service.title)}`,
-    `Конфигурация: ${escapeHtml(
+    `${editorialCopy.data_22}${lead.address ? escapeHtml(lead.address) : editorialCopy.data_8}`,
+    `${editorialCopy.data_23}${escapeHtml(lead.service.title)}`,
+    `${editorialCopy.data_24}${escapeHtml(
       lead.configuration.lines
         .map((line) => `${line.label}: ${line.priceNote ?? line.valueLabel}`)
         .join("; ")
     )}`,
-    `Стоимость: ${lead.configuration.monthlyTotal} руб./мес. + ${lead.configuration.oneTimeTotal} руб. разово`
+    `${editorialCopy.data_25}${lead.configuration.monthlyTotal}${editorialCopy.data_26}${lead.configuration.oneTimeTotal}${editorialCopy.data_27}`
   ]
     .filter((line): line is string => Boolean(line))
     .join("\n");
@@ -144,25 +150,25 @@ function formatTelegramConfiguratorLead(lead: ConfiguratorLeadSubmission): strin
 
 function formatTelegramBusinessLead(lead: BusinessLeadSubmission): string {
   return [
-    `<b>Новая B2B-заявка Kubtel</b>`,
+    `<b>${editorialCopy.data_9}</b>`,
     `ID: <code>${escapeHtml(lead.id)}</code>`,
-    `Компания: ${escapeHtml(lead.contact.companyName)}`,
-    lead.contact.inn ? `ИНН: ${escapeHtml(lead.contact.inn)}` : null,
-    `Контакт: ${escapeHtml(lead.contact.contactPerson)}`,
-    `Телефон: ${escapeHtml(lead.contact.phone)}`,
+    `${editorialCopy.data_28}${escapeHtml(lead.contact.companyName)}`,
+    lead.contact.inn ? `${editorialCopy.data_29}${escapeHtml(lead.contact.inn)}` : null,
+    `${editorialCopy.data_30}${escapeHtml(lead.contact.contactPerson)}`,
+    `${editorialCopy.data_31}${escapeHtml(lead.contact.phone)}`,
     lead.contact.email ? `Email: ${escapeHtml(lead.contact.email)}` : null,
-    lead.contact.address ? `Адрес: ${escapeHtml(lead.contact.address)}` : null,
-    `Тема: ${escapeHtml(getBusinessInquiryTitle(lead.qualification.serviceInterest))}`,
+    lead.contact.address ? `${editorialCopy.data_32}${escapeHtml(lead.contact.address)}` : null,
+    `${editorialCopy.data_33}${escapeHtml(getBusinessInquiryTitle(lead.qualification.serviceInterest))}`,
     lead.qualification.businessSegment
-      ? `Сегмент: ${escapeHtml(lead.qualification.businessSegment)}`
+      ? `${editorialCopy.data_34}${escapeHtml(lead.qualification.businessSegment)}`
       : null,
-    `Срочность: ${escapeHtml(lead.qualification.urgency)}`,
-    `Квалификация: ${escapeHtml(lead.qualification.qualification)} / ${lead.qualification.leadScore}`,
-    `Приоритет: ${escapeHtml(lead.routing.priority)}`,
+    `${editorialCopy.data_35}${escapeHtml(lead.qualification.urgency)}`,
+    `${editorialCopy.data_36}${escapeHtml(lead.qualification.qualification)} / ${lead.qualification.leadScore}`,
+    `${editorialCopy.data_37}${escapeHtml(lead.routing.priority)}`,
     `Pipeline: ${escapeHtml(lead.routing.pipeline)}`,
-    `Получатель: ${escapeHtml(lead.routing.recipientEmail)}`,
-    `Конфигурация: ${escapeHtml(lead.configuration.summary)}`,
-    `Неизвестные позиции: ${escapeHtml(lead.configuration.unknownItems.join(", "))}`
+    `${editorialCopy.data_38}${escapeHtml(lead.routing.recipientEmail)}`,
+    `${editorialCopy.data_39}${escapeHtml(lead.configuration.summary)}`,
+    `${editorialCopy.data_40}${escapeHtml(lead.configuration.unknownItems.join(", "))}`
   ]
     .filter((line): line is string => Boolean(line))
     .join("\n");
@@ -170,17 +176,17 @@ function formatTelegramBusinessLead(lead: BusinessLeadSubmission): string {
 
 function formatTelegramCareerApplication(lead: CareerApplicationSubmission): string {
   return [
-    `<b>Новый отклик Kubtel</b>`,
+    `<b>${editorialCopy.data_10}</b>`,
     `ID: <code>${escapeHtml(lead.id)}</code>`,
-    `Вакансия: ${escapeHtml(lead.vacancy.title)}`,
-    `Отдел: ${escapeHtml(lead.vacancy.department)}`,
-    `Имя: ${escapeHtml(lead.applicant.name)}`,
-    `Телефон: ${escapeHtml(lead.applicant.phone)}`,
+    `${editorialCopy.data_41}${escapeHtml(lead.vacancy.title)}`,
+    `${editorialCopy.data_42}${escapeHtml(lead.vacancy.department)}`,
+    `${editorialCopy.data_43}${escapeHtml(lead.applicant.name)}`,
+    `${editorialCopy.data_44}${escapeHtml(lead.applicant.phone)}`,
     `Email: ${escapeHtml(lead.applicant.email)}`,
-    lead.resume.url ? `Резюме: ${escapeHtml(lead.resume.url)}` : null,
-    lead.resume.fileName ? `Файл резюме: ${escapeHtml(lead.resume.fileName)}` : null,
-    lead.message ? `Комментарий: ${escapeHtml(lead.message)}` : null,
-    `Источник: ${escapeHtml(lead.sourcePath)}`
+    lead.resume.url ? `${editorialCopy.data_45}${escapeHtml(lead.resume.url)}` : null,
+    lead.resume.fileName ? `${editorialCopy.data_46}${escapeHtml(lead.resume.fileName)}` : null,
+    lead.message ? `${editorialCopy.data_47}${escapeHtml(lead.message)}` : null,
+    `${editorialCopy.data_48}${escapeHtml(lead.sourcePath)}`
   ]
     .filter((line): line is string => Boolean(line))
     .join("\n");

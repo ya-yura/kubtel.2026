@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/ui/DeviceProductCard.json";
 import { formatRubles } from "@lib/format";
 import { getSitePath } from "@config/site";
 import type { DeviceProduct } from "@lib/device-catalog";
@@ -9,13 +10,7 @@ const { id, category, title, summary, image, alt = title, price, specs, detailHr
 
 <article class="device-product-card" id={`device-${id}`}>
   <div class:list={["device-product-card__media", { "is-placeholder": !image }]}>
-    {
-      image ? (
-        <img src={image} alt={alt} loading="lazy" />
-      ) : (
-        <span>Модель подбирается под схему телефонии</span>
-      )
-    }
+    {image ? <img src={image} alt={alt} loading="lazy" /> : <span>{editorialCopy.span_1}</span>}
   </div>
   <div class="device-product-card__body">
     <div class="device-product-card__meta">
@@ -35,8 +30,7 @@ const { id, category, title, summary, image, alt = title, price, specs, detailHr
           target={detailHref.startsWith("http") ? "_blank" : undefined}
           rel={detailHref.startsWith("http") ? "noopener noreferrer" : undefined}
         >
-          {detailHref.startsWith("http") ? "Подробные характеристики" : "Открыть раздел телефонии"}{" "}
-          →
+          {detailHref.startsWith("http") ? editorialCopy.label_2 : editorialCopy.label_3} →
         </a>
       )
     }

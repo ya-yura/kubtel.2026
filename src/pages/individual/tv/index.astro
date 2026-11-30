@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/individual/tv/index.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import TelevisionContent from "@components/sections/TelevisionContent.astro";
 import { getConfiguratorCatalog, getTariffs } from "@lib/content";
@@ -16,21 +17,22 @@ const selectedTab = requestedTab === "connect" ? "about" : requestedTab;
 ---
 
 <BaseLayout
-  title="Интернет + ТВ Kubtel — 177 каналов в одном пакете"
-  description="Подключите домашний интернет Kubtel с ТВ: 177 каналов в одном пакете, приложения для телевизора и приставка. Сначала увидьте цену, потом оставьте заявку."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/individual/tv/"
 >
   <section class="service-hero section-pad tv-service-hero">
     <div>
-      <p class="eyebrow">ТВ для абонентов Kubtel</p>
-      <h1>177 каналов — вместе с домашним интернетом</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1>{editorialCopy.h1_4}</h1>
       <p>
-        Выберите тариф интернета с ТВ и способ просмотра — ежемесячная стоимость появится сразу.
-        Телефон попросим только после расчёта.
+        {editorialCopy.p_5}
       </p>
-      <a class="card-action" href="?tab=about#tv-connect">Рассчитать интернет + ТВ</a>
+      <a class="card-action" href="?tab=about#tv-connect">{editorialCopy.a_6}</a>
     </div>
-    <div class="service-hero-stat"><strong>177</strong><span>каналов в едином пакете</span></div>
+    <div class="service-hero-stat">
+      <strong>{editorialCopy.strong_7}</strong><span>{editorialCopy.span_8}</span>
+    </div>
   </section>
   <TelevisionContent
     catalog={catalog}

@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/Hero.json";
 import PromoImage from "@components/ui/PromoImage.astro";
 import SeasonalDecorations from "@components/layout/SeasonalDecorations.astro";
 import { HOMEPAGE_CONFIG, isFeatureEnabled } from "@config/homepage";
@@ -82,7 +83,7 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
 
   {
     showHeroVisual && (
-      <div class="homepage-hero__visual" aria-label="Графический hero-блок">
+      <div class="homepage-hero__visual" aria-label={editorialCopy.aria_label_1}>
         <PromoImage
           visual={promoVisuals.home}
           class="is-hero"
@@ -92,9 +93,9 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
         <section class="homepage-news-preview" aria-labelledby="homepage-news-title">
           <div class="homepage-news-preview__head">
             <p class="eyebrow" id="homepage-news-title">
-              Новости
+              {editorialCopy.p_2}
             </p>
-            <a href={getSitePath("/news/")}>Все новости</a>
+            <a href={getSitePath("/news/")}>{editorialCopy.a_3}</a>
           </div>
           <div class="homepage-news-preview__list">
             {officialNews.slice(0, 1).map((item) => (
@@ -114,11 +115,11 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
           <div class="homepage-social-links__head">
             <div>
               <p class="eyebrow" id="homepage-social-title">
-                Социальные ресурсы
+                {editorialCopy.p_4}
               </p>
-              <h2>Kubtel на связи онлайн</h2>
+              <h2>{editorialCopy.h2_5}</h2>
             </div>
-            <span>Новости и общение</span>
+            <span>{editorialCopy.span_6}</span>
           </div>
           <div class="homepage-social-links__grid">
             {SOCIAL_LINKS.map((social) => (

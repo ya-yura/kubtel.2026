@@ -70,7 +70,7 @@ npm run design:verify
 
 ### Decap CMS
 
-`/admin/` редактирует JSON в GitHub через `public/admin/config.yml`. Коллекции: тарифы, услуги, FAQ и вакансии. После сохранения создаётся commit/PR, а deploy запускается только после CI и review.
+`/admin/` редактирует JSON в GitHub через `public/admin/config.yml`. Тексты страниц, общих блоков, справочников и уведомлений хранятся в `src/content/copy/`. Каталоги, цены, меню и SEO находятся в соответствующих записях `src/content/`. После согласования редакторской правки GitHub запускает сборку сайта.
 
 Открывать CMS нужно по HTTP(S):
 

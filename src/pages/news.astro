@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/news.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PromoImage from "@components/ui/PromoImage.astro";
 import { SITE } from "@config/site";
@@ -7,17 +8,16 @@ import { promoVisuals } from "@lib/visuals";
 ---
 
 <BaseLayout
-  title="Новости и изменения тарифов"
-  description="Официальные публикации Kubtel: новости компании, материалы для бизнеса и сообщения об изменениях тарифов."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/news/"
 >
   <section class="section-pad news-hero" aria-labelledby="news-title">
     <div class="news-hero__copy">
-      <p class="eyebrow">Новости Kubtel</p>
-      <h1 id="news-title">Важное — в одном месте</h1>
+      <p class="eyebrow">{editorialCopy.p_3}</p>
+      <h1 id="news-title">{editorialCopy.h1_4}</h1>
       <p>
-        Изменения услуг, тарифов и новости компании без лишнего шума. Здесь собраны официальные
-        публикации, к которым можно вернуться в любой момент.
+        {editorialCopy.p_5}
       </p>
     </div>
     <PromoImage
@@ -31,10 +31,10 @@ import { promoVisuals } from "@lib/visuals";
   <section class="section-pad news-feed" aria-labelledby="news-feed-title">
     <div class="news-feed__heading">
       <div>
-        <p class="eyebrow">Публикации</p>
-        <h2 id="news-feed-title">Что важно знать абонентам</h2>
+        <p class="eyebrow">{editorialCopy.p_6}</p>
+        <h2 id="news-feed-title">{editorialCopy.h2_7}</h2>
       </div>
-      <span class="news-feed__source">Официальные материалы Kubtel</span>
+      <span class="news-feed__source">{editorialCopy.span_8}</span>
     </div>
 
     <div class="news-grid">
@@ -60,21 +60,21 @@ import { promoVisuals } from "@lib/visuals";
             {item.effectiveDate && (
               <dl class="news-card__details">
                 <div>
-                  <dt>Вступление изменений</dt>
+                  <dt>{editorialCopy.dt_9}</dt>
                   <dd>{item.effectiveDate}</dd>
                 </div>
                 <div>
-                  <dt>Затронутые услуги</dt>
+                  <dt>{editorialCopy.dt_10}</dt>
                   <dd>{item.affectedTariffs}</dd>
                 </div>
                 <div>
-                  <dt>Основание</dt>
+                  <dt>{editorialCopy.dt_11}</dt>
                   <dd>{item.basis}</dd>
                 </div>
               </dl>
             )}
             <a class="news-card__link" href={item.href} target="_blank" rel="noopener noreferrer">
-              <span>Читать публикацию</span>
+              <span>{editorialCopy.span_12}</span>
               <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -85,12 +85,13 @@ import { promoVisuals } from "@lib/visuals";
 
   <section class="section-pad news-archive-callout" aria-labelledby="news-archive-title">
     <div>
-      <p class="eyebrow">Официальный архив</p>
-      <h2 id="news-archive-title">Все публикации — на kubtel.ru</h2>
-      <p>Если нужен полный архив сообщений, откройте официальный раздел новостей Kubtel.</p>
+      <p class="eyebrow">{editorialCopy.p_13}</p>
+      <h2 id="news-archive-title">{editorialCopy.h2_14}</h2>
+      <p>{editorialCopy.p_15}</p>
     </div>
     <a class="card-action" href={SITE.officialNewsUrl} target="_blank" rel="noopener noreferrer">
-      Открыть архив <span aria-hidden="true">↗</span>
+      {editorialCopy.a_16}
+      <span aria-hidden="true">↗</span>
     </a>
   </section>
 </BaseLayout>

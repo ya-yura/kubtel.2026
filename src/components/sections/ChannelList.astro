@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/ChannelList.json";
 import type { ChannelGroup } from "@models/configurator";
 import { getSitePath } from "@config/site";
 
@@ -26,29 +27,30 @@ function getChannelLogoSrc(path: string): string {
 
 <section class="channel-panel" id="channels" data-channel-list>
   <div class="section-heading">
-    <p class="eyebrow">Телевидение</p>
-    <h2>Каналы единого пакета ({channelCount})</h2>
+    <p class="eyebrow">{editorialCopy.p_1}</p>
+    <h2>{editorialCopy.h2_2}{channelCount})</h2>
     <p>
-      Все доступные каналы собраны в одном пакете. Найдите канал по названию или категории, нажмите
-      на карточку и откройте его описание.
+      {editorialCopy.p_3}
     </p>
   </div>
   <div class="channel-tools">
     <label class="channel-search">
-      <span>Поиск по каналам</span>
+      <span>{editorialCopy.span_4}</span>
       <input
         type="search"
         name="channel-search"
         autocomplete="off"
         spellcheck="false"
-        placeholder="Например, «Матч» или «кино»…"
+        placeholder={editorialCopy.placeholder_5}
         data-channel-search
       />
     </label>
     <div class="channel-filter-group">
-      <span class="channel-filter-label">Категория канала</span>
-      <div class="channel-filters" role="group" aria-label="Фильтр каналов">
-        <button type="button" class="is-active" data-channel-filter="all">Все каналы</button>
+      <span class="channel-filter-label">{editorialCopy.span_6}</span>
+      <div class="channel-filters" role="group" aria-label={editorialCopy.aria_label_7}>
+        <button type="button" class="is-active" data-channel-filter="all"
+          >{editorialCopy.button_8}</button
+        >
         {
           groups.map((group) => (
             <button type="button" data-channel-filter={group.id}>
@@ -58,7 +60,7 @@ function getChannelLogoSrc(path: string): string {
         }
       </div>
     </div>
-    <p class="channel-result" data-channel-result aria-live="polite">Показаны все каналы</p>
+    <p class="channel-result" data-channel-result aria-live="polite">{editorialCopy.p_9}</p>
   </div>
   <div class="channel-groups">
     {
@@ -101,14 +103,14 @@ function getChannelLogoSrc(path: string): string {
                     </span>
                     <span class="channel-card-copy">
                       <strong>{channel.name}</strong>
-                      <small>Открыть описание</small>
+                      <small>{editorialCopy.small_10}</small>
                     </span>
                     <span class="channel-card-chevron" aria-hidden="true">
                       ⌄
                     </span>
                   </summary>
                   <div class="channel-card-description">
-                    <p>{channel.description || "Описание канала пока не опубликовано."}</p>
+                    <p>{channel.description || editorialCopy.label_11}</p>
                   </div>
                 </details>
               </li>
@@ -119,11 +121,13 @@ function getChannelLogoSrc(path: string): string {
     }
   </div>
   <p class="channel-empty" data-channel-empty hidden>
-    Ничего не найдено. Попробуйте другой запрос.
+    {editorialCopy.p_12}
   </p>
 </section>
 
 <script>
+  import editorialCopy from "@content/copy/components/sections/ChannelList.json";
+
   document.querySelectorAll<HTMLElement>("[data-channel-list]").forEach((root) => {
     const search = root.querySelector<HTMLInputElement>("[data-channel-search]");
     const result = root.querySelector<HTMLElement>("[data-channel-result]");
@@ -157,10 +161,10 @@ function getChannelLogoSrc(path: string): string {
 
       if (result) {
         result.textContent = query
-          ? `Найдено каналов: ${visibleCount}`
+          ? `${editorialCopy.message_15}${visibleCount}`
           : activeCategory === "all"
-            ? "Показаны все каналы"
-            : `Категория: ${root.querySelector(`[data-channel-filter="${activeCategory}"]`)?.textContent ?? "выбрана"}`;
+            ? editorialCopy.message_13
+            : `${editorialCopy.message_16}${root.querySelector(`[data-channel-filter="${activeCategory}"]`)?.textContent ?? editorialCopy.message_14}`;
       }
 
       if (empty) {

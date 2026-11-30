@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/configurator/calculator.json";
+
 import type {
   ConfiguratorCatalog,
   ConfiguratorField,
@@ -21,7 +23,7 @@ export function getConfiguratorService(
   const service = catalog.services.find((item) => item.id === serviceId);
 
   if (!service) {
-    throw new ConfiguratorValidationError("Выберите услугу для расчёта");
+    throw new ConfiguratorValidationError(editorialCopy.data_1);
   }
 
   return service;
@@ -171,7 +173,7 @@ function calculateFieldLine(
 
     if (!checked) {
       if (field.required) {
-        throw new ConfiguratorValidationError(`Заполните поле «${field.label}»`);
+        throw new ConfiguratorValidationError(`${editorialCopy.data_2}${field.label}»`);
       }
 
       return null;
@@ -181,7 +183,7 @@ function calculateFieldLine(
       fieldId: field.id,
       label: field.label,
       value: true,
-      valueLabel: "Да",
+      valueLabel: editorialCopy.data_3,
       monthlyPrice: getFieldPrice(field, "monthlyPrice", values),
       oneTimePrice: getFieldPrice(field, "oneTimePrice", values),
       includeInTotal: field.includeInTotal !== false,
@@ -194,7 +196,7 @@ function calculateFieldLine(
 
   if (selectedIds.length === 0) {
     if (field.required) {
-      throw new ConfiguratorValidationError(`Заполните поле «${field.label}»`);
+      throw new ConfiguratorValidationError(`${editorialCopy.data_4}${field.label}»`);
     }
 
     return null;
@@ -204,7 +206,7 @@ function calculateFieldLine(
     const choice = choices.find((item) => item.id === id);
 
     if (!choice) {
-      throw new ConfiguratorValidationError(`Недопустимое значение поля «${field.label}»`);
+      throw new ConfiguratorValidationError(`${editorialCopy.data_5}${field.label}»`);
     }
 
     return choice;
@@ -252,15 +254,15 @@ function parseCount(field: ConfiguratorField, value: ConfiguratorFieldValue | un
   const count = Number(value ?? field.defaultValue ?? 0);
 
   if (!Number.isInteger(count) || count < 0) {
-    throw new ConfiguratorValidationError(`Укажите целое количество в поле «${field.label}»`);
+    throw new ConfiguratorValidationError(`${editorialCopy.data_6}${field.label}»`);
   }
 
   if (typeof field.min === "number" && count < field.min) {
-    throw new ConfiguratorValidationError(`Минимум для поля «${field.label}» — ${field.min}`);
+    throw new ConfiguratorValidationError(`${editorialCopy.data_7}${field.label}» — ${field.min}`);
   }
 
   if (typeof field.max === "number" && count > field.max) {
-    throw new ConfiguratorValidationError(`Максимум для поля «${field.label}» — ${field.max}`);
+    throw new ConfiguratorValidationError(`${editorialCopy.data_8}${field.label}» — ${field.max}`);
   }
 
   return count;
@@ -290,7 +292,7 @@ function getSelectedChoiceIds(
 
 function asValueRecord(value: unknown): Record<string, ConfiguratorFieldValue | undefined> {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
-    throw new ConfiguratorValidationError("Конфигурация услуги повреждена");
+    throw new ConfiguratorValidationError(editorialCopy.data_9);
   }
 
   return value as Record<string, ConfiguratorFieldValue | undefined>;

@@ -1,4 +1,8 @@
+import editorialCopy from "@content/copy/lib/business/calculator-ui.json";
+import pricing from "@content/business/calculator-pricing.json";
+
 import type { BusinessPricingCatalog } from "@lib/business/calculators";
+import { formatTelephonyRate, telephonyPricing } from "@lib/business/telephony-pricing";
 
 export type TelephonyVariant = "basic" | "multichannel" | "pro" | "virtual-pbx";
 
@@ -94,166 +98,88 @@ export type BusinessCalculatorConfig = {
   glossary?: CalculatorGlossaryItem[];
 };
 
-const individualPrice = (unitLabel: string) => ({
-  monthly: null,
-  oneTime: null,
-  status: "unknown" as const,
-  unitLabel
-});
-
-/**
- * Public calculator prices are intentionally restricted to commercially confirmed values.
- * Telephony e-mail detailing and the approved colocation matrix are published below; options
- * without an approved price remain an individual calculation.
- */
-export const businessCalculatorPricing: BusinessPricingCatalog = {
-  "telephony.port": individualPrice("за SIP-порт"),
-  "telephony.phone_number": individualPrice("за городской номер"),
-  "telephony.external_line": individualPrice("за одновременную внешнюю линию"),
-  "telephony.virtual_pbx": individualPrice("за виртуальную АТС"),
-  "telephony.auto_attendant": individualPrice("за автооператор"),
-  "telephony.monthly_detail_email": {
-    monthly: 0,
-    status: "confirmed",
-    unitLabel: "ежемесячная детализация по электронной почте"
-  },
-
-  "cctv.archive.7": {
-    monthly: 600,
-    status: "confirmed",
-    unitLabel: "за камеру с архивом 7 дней"
-  },
-  "cctv.archive.14": {
-    monthly: 800,
-    status: "confirmed",
-    unitLabel: "за камеру с архивом 14 дней"
-  },
-  "cctv.archive.30": {
-    monthly: 1000,
-    status: "confirmed",
-    unitLabel: "за камеру с архивом 30 дней"
-  },
-  "cctv.camera": individualPrice("камеры к поставке"),
-  "cctv.install": individualPrice("монтаж камер"),
-
-  "vps.cpu": individualPrice("за vCPU"),
-  "vps.ram_gb": individualPrice("за 1 ГБ RAM"),
-  "vps.ssd_gb": individualPrice("за 1 ГБ SSD"),
-  "vps.ip": individualPrice("за IPv4-адрес"),
-  "vps.backup": individualPrice("за резервное копирование"),
-
-  "colocation.unit": { monthly: 600, status: "confirmed", unitLabel: "за 1U" },
-  "colocation.power_100w": {
-    monthly: 1000,
-    status: "confirmed",
-    unitLabel: "за каждые 100 Вт"
-  },
-  "colocation.ipv4": { monthly: 530, status: "confirmed", unitLabel: "за IPv4-адрес" },
-  "colocation.internet.100m": {
-    monthly: 3000,
-    status: "confirmed",
-    unitLabel: "100 Мбит/с"
-  },
-  "colocation.internet.1g-50tb": {
-    monthly: 5000,
-    status: "confirmed",
-    unitLabel: "1 Гбит/с, 50 ТБ"
-  },
-  "colocation.internet.1g-unlimited": {
-    monthly: 25000,
-    status: "confirmed",
-    unitLabel: "1 Гбит/с, безлимит"
-  },
-  "colocation.ipmi": {
-    monthly: 530,
-    status: "confirmed",
-    unitLabel: "удалённый доступ"
-  },
-  "colocation.initial_placement": {
-    oneTime: 1200,
-    status: "confirmed",
-    unitLabel: "размещение оборудования"
-  }
-};
+export const businessCalculatorPricing: BusinessPricingCatalog = Object.fromEntries(
+  pricing.items.map(({ id, ...value }) => [id, value as BusinessPricingCatalog[string]])
+);
 
 export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculatorConfig> = {
   telephony: {
     type: "telephony",
     serviceSlug: "telephony",
-    title: "Телефония Kubtel",
-    lead: "Укажите SIP-порты, номера, одновременные линии и собственные сервисы Kubtel. Неподтверждённые позиции передаются менеджеру для индивидуального расчёта.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_25,
+    lead: editorialCopy.data_26,
+    submitLabel: editorialCopy.data_27,
     sourceNote: [
-      "Все суммы в калькуляторах телефонии указаны с учётом НДС.",
-      "Платежи за местный трафик при повременной тарификации вызовов оплачиваются отдельно и не входят в фиксированную абонентскую плату.",
-      "Платежи за внутризоновый, междугородный и международный трафик оплачиваются отдельно по тарифам операторов дальней связи и не входят в фиксированную абонентскую плату.",
-      "Доступна услуга «Выбор номера», она рассчитывается индивидуально в зависимости от категории номера."
+      editorialCopy.data_28,
+      editorialCopy.data_29,
+      editorialCopy.data_30,
+      editorialCopy.data_31
     ],
     sourceUrl: "https://kubtel.ru/legal/smallbusiness/tel/",
-    sourceLabel: "Официальная страница телефонии Kubtel",
+    sourceLabel: editorialCopy.data_32,
     fields: [
       {
         kind: "select",
         name: "location",
-        label: "Населённый пункт",
+        label: editorialCopy.data_33,
         value: "krasnodar",
         options: [
-          { value: "krasnodar", label: "Краснодар" },
-          { value: "takhtamukay", label: "Тахтамукайский район" },
-          { value: "manual", label: "Другой — проверить возможность" }
+          { value: "krasnodar", label: editorialCopy.data_34 },
+          { value: "takhtamukay", label: editorialCopy.data_35 },
+          { value: "manual", label: editorialCopy.data_36 }
         ],
-        help: "География влияет на техническую возможность и схему подключения."
+        help: editorialCopy.data_37
       },
       {
         kind: "number",
         name: "ports",
-        label: "SIP-порты",
+        label: editorialCopy.data_38,
         min: 1,
         max: 200,
         step: 1,
         value: 8,
-        help: "Один порт обычно используется телефоном, софтфоном или подключением к АТС."
+        help: editorialCopy.data_39
       },
       {
         kind: "number",
         name: "phoneNumbers",
-        label: "Городские номера",
+        label: editorialCopy.data_40,
         min: 0,
         max: 100,
         step: 1,
         value: 2,
-        help: "Количество номеров ТФОП для компании."
+        help: editorialCopy.data_41
       },
       {
         kind: "number",
         name: "externalLines",
-        label: "Одновременные линии",
+        label: editorialCopy.data_42,
         min: 0,
         max: 100,
         step: 1,
         value: 2,
-        help: "Максимальное число параллельных внешних разговоров."
+        help: editorialCopy.data_43
       },
       {
         kind: "checkbox",
         name: "virtualPbx",
-        label: "Виртуальная АТС",
+        label: editorialCopy.data_44,
         checked: true,
-        help: "Облачное управление очередями, правилами и переадресацией звонков."
+        help: editorialCopy.data_45
       },
       {
         kind: "checkbox",
         name: "autoAttendant",
-        label: "Автооператор",
+        label: editorialCopy.data_46,
         checked: false,
-        help: "Голосовое приветствие и распределение звонков по отделам."
+        help: editorialCopy.data_47
       },
       {
         kind: "checkbox",
         name: "monthlyDetailEmail",
-        label: "Ежемесячная детализация по e-mail",
+        label: editorialCopy.data_48,
         checked: true,
-        help: "Официальная страница Kubtel указывает стоимость этой услуги 0 ₽."
+        help: editorialCopy.data_49
       }
     ],
     lines: [
@@ -261,101 +187,101 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         kind: "repeated",
         key: "telephony.port",
         quantityField: "ports",
-        label: "SIP-порты"
+        label: editorialCopy.data_50
       },
       {
         kind: "repeated",
         key: "telephony.phone_number",
         quantityField: "phoneNumbers",
-        label: "Городские номера"
+        label: editorialCopy.data_51
       },
       {
         kind: "repeated",
         key: "telephony.external_line",
         quantityField: "externalLines",
-        label: "Одновременные линии"
+        label: editorialCopy.data_52
       },
       {
         kind: "optional",
         key: "telephony.virtual_pbx",
         enabledField: "virtualPbx",
-        label: "Виртуальная АТС"
+        label: editorialCopy.data_53
       },
       {
         kind: "optional",
         key: "telephony.auto_attendant",
         enabledField: "autoAttendant",
-        label: "Автооператор"
+        label: editorialCopy.data_54
       },
       {
         kind: "optional",
         key: "telephony.monthly_detail_email",
         enabledField: "monthlyDetailEmail",
-        label: "Ежемесячная детализация по e-mail"
+        label: editorialCopy.data_55
       }
     ],
     glossary: [
       {
-        term: "SIP-порт",
-        description: "подключение для одного телефона, софтфона или устройства."
+        term: editorialCopy.data_56,
+        description: editorialCopy.data_57
       },
       {
-        term: "Одновременная линия",
-        description: "один параллельный внешний входящий или исходящий разговор."
+        term: editorialCopy.data_58,
+        description: editorialCopy.data_59
       },
       {
-        term: "ВАТС",
-        description: "виртуальная АТС — облачная система управления звонками."
+        term: editorialCopy.data_60,
+        description: editorialCopy.data_61
       }
     ]
   },
   cctv: {
     type: "cctv",
     serviceSlug: "cctv",
-    title: "Видеонаблюдение",
-    lead: "Рассчитайте хранение записей для 1–30 камер. Камеры к поставке и монтаж добавляются в заявку по запросу, а конфигурации свыше 30 камер рассчитываются персонально.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_62,
+    lead: editorialCopy.data_63,
+    submitLabel: editorialCopy.data_64,
     showKnownTotalsWithQuoteItems: true,
     fields: [
       {
         kind: "number",
         name: "camerasCount",
-        label: "Камер",
+        label: editorialCopy.data_65,
         min: 1,
         max: 128,
         step: 1,
         value: 8,
         individualAbove: 30,
-        help: "От 1 до 30 камер рассчитываются автоматически, свыше — персонально."
+        help: editorialCopy.data_66
       },
       {
         kind: "select",
         name: "archiveDays",
-        label: "Архив",
+        label: editorialCopy.data_67,
         value: "7",
         options: [
-          { value: "7", label: "7 дней" },
-          { value: "14", label: "14 дней" },
-          { value: "30", label: "30 дней" }
+          { value: "7", label: editorialCopy.data_68 },
+          { value: "14", label: editorialCopy.data_69 },
+          { value: "30", label: editorialCopy.data_70 }
         ],
-        help: "Глубина хранения записей по каждой камере."
+        help: editorialCopy.data_71
       },
       {
         kind: "number",
         name: "hardwareCount",
-        label: "Камер к поставке",
+        label: editorialCopy.data_72,
         min: 0,
         max: 128,
         step: 1,
         value: 0,
-        help: "Стоимость камер рассчитывается по запросу. Если оборудование уже есть, укажите 0."
+        help: editorialCopy.data_73
       },
       {
         kind: "checkbox",
         name: "installNeed",
-        label: "Нужен монтаж",
+        label: editorialCopy.data_74,
         checked: false,
-        help: "Стоимость монтажа рассчитывается по запросу после осмотра объекта."
+        help: editorialCopy.data_75
       }
     ],
     lines: [
@@ -364,24 +290,33 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         keyPrefix: "cctv.archive.",
         selectField: "archiveDays",
         quantityField: "camerasCount",
-        labelPrefix: "Архив",
-        valueLabels: { "7": "7 дней", "14": "14 дней", "30": "30 дней" }
+        labelPrefix: editorialCopy.data_76,
+        valueLabels: {
+          "7": editorialCopy.data_77,
+          "14": editorialCopy.data_78,
+          "30": editorialCopy.data_79
+        }
       },
       {
         kind: "repeated",
         key: "cctv.camera",
         quantityField: "hardwareCount",
-        label: "Камеры к поставке"
+        label: editorialCopy.data_80
       },
-      { kind: "optional", key: "cctv.install", enabledField: "installNeed", label: "Монтаж" }
+      {
+        kind: "optional",
+        key: "cctv.install",
+        enabledField: "installNeed",
+        label: editorialCopy.data_81
+      }
     ]
   },
   vps: {
     type: "vps",
     serviceSlug: "vps",
-    title: "Виртуальный сервер",
-    lead: "Подберите CPU, RAM, SSD, IP и резервное копирование. Конфигурация целиком передаётся в заявку на индивидуальный расчёт.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_82,
+    lead: editorialCopy.data_83,
+    submitLabel: editorialCopy.data_84,
     fields: [
       {
         kind: "number",
@@ -391,7 +326,7 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         max: 64,
         step: 1,
         value: 4,
-        help: "Виртуальные процессорные ядра."
+        help: editorialCopy.data_85
       },
       {
         kind: "number",
@@ -401,8 +336,8 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         max: 256,
         step: 1,
         value: 8,
-        suffix: "ГБ",
-        help: "Оперативная память виртуального сервера."
+        suffix: editorialCopy.data_86,
+        help: editorialCopy.data_87
       },
       {
         kind: "number",
@@ -412,7 +347,7 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         max: 4000,
         step: 10,
         value: 160,
-        suffix: "ГБ"
+        suffix: editorialCopy.data_88
       },
       {
         kind: "number",
@@ -426,7 +361,7 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
       {
         kind: "checkbox",
         name: "backup",
-        label: "Резервное копирование",
+        label: editorialCopy.data_89,
         checked: true
       }
     ],
@@ -441,14 +376,14 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
   colocation: {
     type: "colocation",
     serviceSlug: "colocation",
-    title: "Размещение оборудования",
-    lead: "Укажите юниты, питание, интернет, IPv4 и удалённый доступ. Калькулятор покажет ежемесячную стоимость и разовый платёж за первичное размещение.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_90,
+    lead: editorialCopy.data_91,
+    submitLabel: editorialCopy.data_92,
     fields: [
       {
         kind: "number",
         name: "rackUnits",
-        label: "Юниты",
+        label: editorialCopy.data_93,
         min: 1,
         max: 48,
         step: 1,
@@ -458,13 +393,13 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
       {
         kind: "number",
         name: "powerWatts",
-        label: "Питание",
+        label: editorialCopy.data_94,
         min: 100,
         max: 10000,
         step: 100,
         value: 400,
-        suffix: "Вт",
-        help: "Стоимость начисляется за каждые начатые 100 Вт."
+        suffix: editorialCopy.data_95,
+        help: editorialCopy.data_96
       },
       {
         kind: "number",
@@ -478,30 +413,35 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
       {
         kind: "select",
         name: "internetPlan",
-        label: "Интернет",
+        label: editorialCopy.data_97,
         value: "1g-50tb",
         options: [
-          { value: "100m", label: "100 Мбит/с" },
-          { value: "1g-50tb", label: "1 Гбит/с (50 ТБ)" },
-          { value: "1g-unlimited", label: "1 Гбит/с (безлимит)" }
+          { value: "100m", label: editorialCopy.data_98 },
+          { value: "1g-50tb", label: editorialCopy.data_99 },
+          { value: "1g-unlimited", label: editorialCopy.data_100 }
         ],
-        help: "Выберите подходящую скорость и включённый объём трафика."
+        help: editorialCopy.data_101
       },
       {
         kind: "checkbox",
         name: "ipmi",
-        label: "Удалённый доступ (IPMI/ILO/iDRAC)",
+        label: editorialCopy.data_102,
         checked: true
       }
     ],
     lines: [
-      { kind: "repeated", key: "colocation.unit", quantityField: "rackUnits", label: "Юниты" },
+      {
+        kind: "repeated",
+        key: "colocation.unit",
+        quantityField: "rackUnits",
+        label: editorialCopy.data_103
+      },
       {
         kind: "repeated",
         key: "colocation.power_100w",
         quantityField: "powerWatts",
         quantityStep: 100,
-        label: "Питание"
+        label: editorialCopy.data_104
       },
       {
         kind: "repeated",
@@ -513,61 +453,61 @@ export const businessCalculatorConfigs: Record<CalculatorType, BusinessCalculato
         kind: "select",
         keyPrefix: "colocation.internet.",
         selectField: "internetPlan",
-        labelPrefix: "Интернет",
+        labelPrefix: editorialCopy.data_105,
         valueLabels: {
-          "100m": "100 Мбит/с",
-          "1g-50tb": "1 Гбит/с (50 ТБ)",
-          "1g-unlimited": "1 Гбит/с (безлимит)"
+          "100m": editorialCopy.data_106,
+          "1g-50tb": editorialCopy.data_107,
+          "1g-unlimited": editorialCopy.data_108
         }
       },
       {
         kind: "optional",
         key: "colocation.ipmi",
         enabledField: "ipmi",
-        label: "Удалённый доступ (IPMI/ILO/iDRAC)"
+        label: editorialCopy.data_109
       },
       {
         kind: "fixed",
         key: "colocation.initial_placement",
-        label: "Первичное размещение оборудования"
+        label: editorialCopy.data_110
       }
     ],
     glossary: [
-      { term: "Юнит", description: "единица высоты оборудования в серверной стойке." },
+      { term: editorialCopy.data_111, description: editorialCopy.data_112 },
       {
         term: "IPMI/ILO/iDRAC",
-        description: "интерфейсы удалённого управления сервером независимо от основной ОС."
+        description: editorialCopy.data_113
       }
     ]
   }
 };
 
 const telephonySourceNote = [
-  "Все суммы в калькуляторах телефонии указаны с учётом НДС.",
-  "Платежи за местный трафик при повременной тарификации вызовов оплачиваются отдельно и не входят в фиксированную абонентскую плату.",
-  "Платежи за внутризоновый, междугородный и международный трафик оплачиваются отдельно по тарифам операторов дальней связи и не входят в фиксированную абонентскую плату.",
-  "Доступна услуга «Выбор номера», она рассчитывается индивидуально в зависимости от категории номера."
+  editorialCopy.data_114,
+  editorialCopy.data_115,
+  editorialCopy.data_116,
+  editorialCopy.data_117
 ];
 
 const telephonyGlossary: CalculatorGlossaryItem[] = [
   {
-    term: "Порт",
-    description: "подключение телефона, устройства или сотрудника к телефонной схеме."
+    term: editorialCopy.data_118,
+    description: editorialCopy.data_119
   },
   {
-    term: "Соединительная линия",
-    description: "один одновременный внешний разговор для серии ПРО."
+    term: editorialCopy.data_120,
+    description: editorialCopy.data_121
   },
   {
-    term: "Внешняя линия",
-    description: "один одновременный внешний разговор в виртуальной АТС."
+    term: editorialCopy.data_122,
+    description: editorialCopy.data_123
   }
 ];
 
 const virtualPbxGlossary: CalculatorGlossaryItem[] = [
   {
-    term: "Внутренний порт",
-    description: "подключение телефона, устройства или сотрудника к виртуальной АТС."
+    term: editorialCopy.data_124,
+    description: editorialCopy.data_125
   },
   ...telephonyGlossary.slice(1)
 ];
@@ -578,34 +518,37 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
     type: "telephony",
     telephonyVariant: "basic",
     serviceSlug: "telephony",
-    title: "Обычное подключение",
-    lead: "Выберите тип подключения и тариф.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_126,
+    lead: editorialCopy.data_127,
+    submitLabel: editorialCopy.data_128,
     sourceNote: telephonySourceNote,
     fields: [
       {
         kind: "select",
         name: "connectionType",
-        label: "Тип подключения",
+        label: editorialCopy.data_129,
         value: "digital",
         options: [
-          { value: "analog", label: "Аналоговое" },
-          { value: "digital", label: "Цифровое" }
+          { value: "analog", label: editorialCopy.data_130 },
+          { value: "digital", label: editorialCopy.data_131 }
         ]
       },
       {
         kind: "select",
         name: "tariff",
-        label: "Тариф",
+        label: editorialCopy.data_132,
         value: "unlimited",
         options: [
-          { value: "unlimited", label: "Безлимитный Плюс" },
-          { value: "timed", label: "Повременный Плюс" }
+          { value: "unlimited", label: editorialCopy.data_133 },
+          { value: "timed", label: editorialCopy.data_134 }
         ],
-        help: "Для повременного тарифа местные разговоры тарифицируются отдельно: 0,60 ₽/мин."
+        help: formatTelephonyRate(
+          editorialCopy.timedTariffHelp,
+          telephonyPricing.ordinary.trafficPerMinute
+        )
       }
     ],
-    lines: [{ kind: "telephony", label: "Обычное подключение" }],
+    lines: [{ kind: "telephony", label: editorialCopy.data_136 }],
     glossary: telephonyGlossary
   },
   multichannel: {
@@ -613,43 +556,46 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
     type: "telephony",
     telephonyVariant: "multichannel",
     serviceSlug: "telephony-multichannel",
-    title: "Многоканальный телефон",
-    lead: "Выберите тип подключения, тариф и количество портов — от 2 до 30.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_137,
+    lead: editorialCopy.data_138,
+    submitLabel: editorialCopy.data_139,
     sourceNote: telephonySourceNote,
     fields: [
       {
         kind: "select",
         name: "connectionType",
-        label: "Тип подключения",
+        label: editorialCopy.data_140,
         value: "digital",
         options: [
-          { value: "analog", label: "Аналоговое" },
-          { value: "digital", label: "Цифровое" }
+          { value: "analog", label: editorialCopy.data_141 },
+          { value: "digital", label: editorialCopy.data_142 }
         ]
       },
       {
         kind: "select",
         name: "tariff",
-        label: "Тариф",
+        label: editorialCopy.data_143,
         value: "unlimited",
         options: [
-          { value: "unlimited", label: "Безлимитный Многоканальный" },
-          { value: "timed", label: "Повременный Многоканальный" }
+          { value: "unlimited", label: editorialCopy.data_144 },
+          { value: "timed", label: editorialCopy.data_145 }
         ],
-        help: "Для повременного тарифа местные разговоры тарифицируются отдельно: 0,60 ₽/мин."
+        help: formatTelephonyRate(
+          editorialCopy.timedTariffHelp,
+          telephonyPricing.multichannel.trafficPerMinute
+        )
       },
       {
         kind: "number",
         name: "ports",
-        label: "Количество портов",
+        label: editorialCopy.data_147,
         min: 2,
         max: 30,
         step: 1,
         value: 4
       }
     ],
-    lines: [{ kind: "telephony", label: "Многоканальный телефон" }],
+    lines: [{ kind: "telephony", label: editorialCopy.data_148 }],
     glossary: telephonyGlossary
   },
   pro: {
@@ -657,26 +603,29 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
     type: "telephony",
     telephonyVariant: "pro",
     serviceSlug: "telephony-pro",
-    title: "Подключение серии ПРО",
-    lead: "Выберите тариф, количество номеров ТФОП и соединительных линий — от 1 до 30.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_149,
+    lead: editorialCopy.data_150,
+    submitLabel: editorialCopy.data_151,
     sourceNote: telephonySourceNote,
     fields: [
       {
         kind: "select",
         name: "tariff",
-        label: "Тариф",
+        label: editorialCopy.data_152,
         value: "unlimited",
         options: [
-          { value: "unlimited", label: "Безлимитный Про" },
-          { value: "timed", label: "Повременный Про" }
+          { value: "unlimited", label: editorialCopy.data_153 },
+          { value: "timed", label: editorialCopy.data_154 }
         ],
-        help: "Для повременного тарифа местные разговоры тарифицируются отдельно: 0,60 ₽/мин."
+        help: formatTelephonyRate(
+          editorialCopy.timedTariffHelp,
+          telephonyPricing.pro.trafficPerMinute
+        )
       },
       {
         kind: "number",
         name: "phoneNumbers",
-        label: "Количество номеров ТФОП",
+        label: editorialCopy.data_156,
         min: 1,
         max: 30,
         step: 1,
@@ -685,14 +634,14 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
       {
         kind: "number",
         name: "externalLines",
-        label: "Количество соединительных линий",
+        label: editorialCopy.data_157,
         min: 1,
         max: 30,
         step: 1,
         value: 1
       }
     ],
-    lines: [{ kind: "telephony", label: "Серия ПРО" }],
+    lines: [{ kind: "telephony", label: editorialCopy.data_158 }],
     glossary: telephonyGlossary
   },
   "virtual-pbx": {
@@ -700,36 +649,39 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
     type: "telephony",
     telephonyVariant: "virtual-pbx",
     serviceSlug: "telephony-virtual-pbx",
-    title: "Виртуальная АТС",
-    lead: "Соберите виртуальную АТС: тип подключения, внутренние порты, номера ТФОП и внешние линии.",
-    submitLabel: "Оставить заявку",
+    title: editorialCopy.data_159,
+    lead: editorialCopy.data_160,
+    submitLabel: editorialCopy.data_161,
     sourceNote: telephonySourceNote,
     fields: [
       {
         kind: "select",
         name: "connectionType",
-        label: "Тип подключения",
+        label: editorialCopy.data_162,
         value: "digital",
         options: [
-          { value: "analog", label: "Аналоговое" },
-          { value: "digital", label: "Цифровое" }
+          { value: "analog", label: editorialCopy.data_163 },
+          { value: "digital", label: editorialCopy.data_164 }
         ]
       },
       {
         kind: "select",
         name: "tariff",
-        label: "Тариф",
+        label: editorialCopy.data_165,
         value: "unlimited",
         options: [
-          { value: "unlimited", label: "Безлимитный Виртуальный" },
-          { value: "timed", label: "Повременный Виртуальный" }
+          { value: "unlimited", label: editorialCopy.data_166 },
+          { value: "timed", label: editorialCopy.data_167 }
         ],
-        help: "Для повременного тарифа местные разговоры тарифицируются отдельно: 0,60 ₽/мин."
+        help: formatTelephonyRate(
+          editorialCopy.timedTariffHelp,
+          telephonyPricing.virtualPbx.trafficPerMinute
+        )
       },
       {
         kind: "number",
         name: "ports",
-        label: "Количество внутренних портов",
+        label: editorialCopy.data_169,
         min: 2,
         max: 30,
         step: 1,
@@ -738,7 +690,7 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
       {
         kind: "number",
         name: "phoneNumbers",
-        label: "Количество номеров ТФОП",
+        label: editorialCopy.data_170,
         min: 1,
         max: 30,
         step: 1,
@@ -747,14 +699,14 @@ export const telephonyCalculatorConfigs: Record<TelephonyVariant, BusinessCalcul
       {
         kind: "number",
         name: "externalLines",
-        label: "Количество внешних линий",
+        label: editorialCopy.data_171,
         min: 1,
         max: 30,
         step: 1,
         value: 1
       }
     ],
-    lines: [{ kind: "telephony", label: "Виртуальная АТС" }],
+    lines: [{ kind: "telephony", label: editorialCopy.data_172 }],
     glossary: virtualPbxGlossary
   }
 };

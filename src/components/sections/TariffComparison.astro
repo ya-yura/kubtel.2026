@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/TariffComparison.json";
 import { formatRubles } from "@lib/format";
 import { calculateMonthlyPrice } from "@lib/pricing";
 import { getSitePath } from "@config/site";
@@ -11,22 +12,21 @@ type Props = {
 const { tariffs } = Astro.props;
 
 const optionLabels: Record<TariffOption, string> = {
-  routerRent: "Роутер",
-  staticIp: "Статический IP",
-  tvPack: "ТВ"
+  routerRent: editorialCopy.data_1,
+  staticIp: editorialCopy.data_2,
+  tvPack: editorialCopy.data_3
 };
 ---
 
 <section class="section-pad comparison-section" id="tariff-compare">
   <div class="section-heading">
-    <p class="eyebrow">Сравнение</p>
-    <h2>Сравните тарифы и условия</h2>
+    <p class="eyebrow">{editorialCopy.p_4}</p>
+    <h2>{editorialCopy.h2_5}</h2>
     <p>
-      Скорость, стоимость и состав — на одной странице. Если останутся вопросы, всё спокойно обсудим
-      с человеком.
+      {editorialCopy.p_6}
     </p>
   </div>
-  <div class="tariff-comparison-grid" aria-label="Тарифы для сравнения">
+  <div class="tariff-comparison-grid" aria-label={editorialCopy.aria_label_7}>
     {
       tariffs.map((tariff) => {
         const price = calculateMonthlyPrice(tariff);
@@ -44,27 +44,33 @@ const optionLabels: Record<TariffOption, string> = {
             ]}
           >
             <header class="tariff-comparison-card__header">
-              {tariff.isFeatured && <span class="tariff-comparison-card__badge">Рекомендуем</span>}
+              {tariff.isFeatured && (
+                <span class="tariff-comparison-card__badge">{editorialCopy.span_8}</span>
+              )}
               <h3>{tariff.title}</h3>
               <p>{tariff.bestFor.slice(0, 2).join(" · ")}</p>
             </header>
 
             <div class="tariff-comparison-card__price">
-              <span>Абонентская плата</span>
+              <span>{editorialCopy.span_9}</span>
               <strong class:list={{ "is-pending": !priceIsKnown }}>
-                {priceIsKnown ? `${formatRubles(price.total)}/мес.` : "По адресу"}
+                {priceIsKnown
+                  ? `${formatRubles(price.total)}${editorialCopy.label_15}`
+                  : editorialCopy.label_16}
               </strong>
             </div>
 
             <dl class="tariff-comparison-card__facts">
               <div>
-                <dt>Скорость</dt>
+                <dt>{editorialCopy.dt_10}</dt>
                 <dd class:list={{ "is-pending": !speedIsKnown }}>
-                  {speedIsKnown ? `${tariff.speedDownload} Мбит/с` : "Уточним по адресу"}
+                  {speedIsKnown
+                    ? `${tariff.speedDownload}${editorialCopy.label_17}`
+                    : editorialCopy.label_18}
                 </dd>
               </div>
               <div>
-                <dt>В составе</dt>
+                <dt>{editorialCopy.dt_11}</dt>
                 <dd class="tariff-comparison-card__options">
                   {tariff.availableOptions.map((option) => (
                     <span>{optionLabels[option as TariffOption]}</span>
@@ -72,11 +78,11 @@ const optionLabels: Record<TariffOption, string> = {
                 </dd>
               </div>
               <div>
-                <dt>Подключение</dt>
+                <dt>{editorialCopy.dt_12}</dt>
                 <dd class:list={{ "is-pending": !connectionIsKnown }}>
                   {connectionIsKnown
                     ? formatRubles(tariff.connectionPrice ?? 0)
-                    : "Уточним на звонке"}
+                    : editorialCopy.label_13}
                 </dd>
               </div>
             </dl>
@@ -85,9 +91,9 @@ const optionLabels: Record<TariffOption, string> = {
               <a
                 class="card-action"
                 href={getSitePath(`/individual/configurator/?service=internet#configurator`)}
-                aria-label={`Выбрать тариф ${tariff.title}`}
+                aria-label={`${editorialCopy.aria_label_19}${tariff.title}`}
               >
-                Выбрать тариф
+                {editorialCopy.a_14}
               </a>
             </footer>
           </article>

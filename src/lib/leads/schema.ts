@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/schema.json";
+
 import { z } from "astro/zod";
 import { tariffOptions } from "@models/domain";
 
@@ -24,8 +26,8 @@ const optionalTrimmedString = (maxLength: number) =>
   z.preprocess((value) => value ?? "", z.string().trim().max(maxLength));
 
 const optionalNameSchema = optionalTrimmedString(80)
-  .refine((value) => value.length === 0 || value.length >= 2, "Укажите имя полностью")
-  .transform((value) => value || "Не указано");
+  .refine((value) => value.length === 0 || value.length >= 2, editorialCopy.data_1)
+  .transform((value) => value || editorialCopy.data_2);
 
 const formStartedAtSchema = z.preprocess((value) => {
   if (value === undefined || value === null || value === "") {
@@ -42,12 +44,12 @@ const formStartedAtSchema = z.preprocess((value) => {
 export const leadFormSchema = z.object({
   name: optionalNameSchema,
   phone: z
-    .string("Укажите телефон")
+    .string(editorialCopy.data_3)
     .trim()
-    .min(5, "Укажите телефон")
-    .max(32, "Телефон слишком длинный")
+    .min(5, editorialCopy.data_4)
+    .max(32, editorialCopy.data_5)
     .transform(normalizePhone)
-    .refine((phone) => phonePattern.test(phone), "Укажите телефон в международном формате"),
+    .refine((phone) => phonePattern.test(phone), editorialCopy.data_6),
   address: optionalTrimmedString(200),
   tariff: optionalTrimmedString(80),
   options: selectedOptionsSchema.default([]),

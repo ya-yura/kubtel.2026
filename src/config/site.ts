@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/config/site.json";
+
 const defaultOrigin = "http://127.0.0.1:4321";
 
 function normalizeOrigin(origin: string): string {
@@ -26,86 +28,80 @@ function getOptionalPublicUrl(value: string | undefined): string | null {
 }
 
 const basePath = normalizeBasePath(import.meta.env.BASE_URL ?? "/");
-const unifiedResidentialPhone = "8 800 222-17-30";
-const unifiedCompanyEmail =
-  process.env.SALES_EMAIL?.trim() || import.meta.env.SALES_EMAIL?.trim() || "support@kubtel.ru";
+const unifiedResidentialPhone = editorialCopy.data_2;
+const unifiedCompanyEmail = editorialCopy.data_3;
 
 export const SITE = {
   name: "Kubtel",
-  legalName: "ООО «КУБАНЬ-ТЕЛЕКОМ»",
+  legalName: editorialCopy.data_4,
   language: "ru",
   locale: "ru_RU",
   origin: normalizeOrigin(import.meta.env.PUBLIC_SITE_URL ?? defaultOrigin),
   basePath,
-  defaultTitle: "Интернет Kubtel в\u00a0Краснодаре",
-  defaultDescription:
-    "Домашний интернет Kubtel в\u00a0Краснодаре: тарифы, оплата, поддержка и понятное подключение.",
-  accountUrl: "https://my.kubtel.ru/",
-  paymentUrl: "https://kubtel.ru/individual/pay/",
-  paymentDocumentsUrl: "https://kubtel.ru/individual/pay/",
-  licensesUrl: "https://kubtel.ru/about/licencies/",
-  privacyUrl: "https://kubtel.ru/about/personsdata/",
-  individualTermsUrl: "https://kubtel.ru/individual/termsofuse",
-  officialDocumentsUrl: "https://kubtel.ru/docs/",
-  officialNewsUrl: "https://kubtel.ru/about/news/",
-  officialContactsUrl: "https://kubtel.ru/about/contactus/",
-  maxChatUrl:
-    getOptionalPublicUrl(import.meta.env.PUBLIC_MAX_CHAT_URL) ??
-    "https://max.ru/id2311128247_1_bot",
-  vkChatUrl:
-    getOptionalPublicUrl(import.meta.env.PUBLIC_VK_CHAT_URL) ?? "https://vk.me/club40805692",
-  vkGroupUrl: "https://vk.ru/kubtel",
-  maxGroupUrl: "https://max.ru/channel_kubtel",
+  defaultTitle: editorialCopy.data_5,
+  defaultDescription: editorialCopy.data_6,
+  accountUrl: editorialCopy.data_7,
+  paymentUrl: editorialCopy.data_8,
+  paymentDocumentsUrl: editorialCopy.data_9,
+  licensesUrl: editorialCopy.data_10,
+  privacyUrl: editorialCopy.data_11,
+  individualTermsUrl: editorialCopy.data_12,
+  officialDocumentsUrl: editorialCopy.data_13,
+  officialNewsUrl: editorialCopy.data_14,
+  officialContactsUrl: editorialCopy.data_15,
+  maxChatUrl: getOptionalPublicUrl(import.meta.env.PUBLIC_MAX_CHAT_URL) ?? editorialCopy.data_16,
+  vkChatUrl: getOptionalPublicUrl(import.meta.env.PUBLIC_VK_CHAT_URL) ?? editorialCopy.data_17,
+  vkGroupUrl: editorialCopy.data_18,
+  maxGroupUrl: editorialCopy.data_19,
   supportPhone: unifiedResidentialPhone,
   supportDirectPhone: unifiedResidentialPhone,
   salesPhone: unifiedResidentialPhone,
   supportEmail: unifiedCompanyEmail,
   email: unifiedCompanyEmail,
   businessEmail: unifiedCompanyEmail,
-  businessPhone: "8 861 200-10-60",
-  budgetEmail: "tender@kubtel.ru",
-  budgetPhone: "8 861 200-10-32",
-  officeAddress: "г. Краснодар, ул. им. Володи Головатого, 585",
-  legalAddress: "350075, г. Краснодар, ул. Стасова, 182/1",
-  inn: "2311128247",
-  kpp: "231201001",
-  ogrn: "1102311005862",
+  businessPhone: editorialCopy.data_20,
+  budgetEmail: editorialCopy.data_21,
+  budgetPhone: editorialCopy.data_22,
+  officeAddress: editorialCopy.data_23,
+  legalAddress: editorialCopy.data_24,
+  inn: editorialCopy.data_25,
+  kpp: editorialCopy.data_26,
+  ogrn: editorialCopy.data_27,
   titleTemplate: "%s | Kubtel",
   themeColor: "#c43d87",
-  shortDescription: "Местная команда связи для жителей и\u00a0бизнеса Краснодара.",
-  areaServed: "Краснодар",
+  shortDescription: editorialCopy.data_28,
+  areaServed: editorialCopy.data_29,
   serviceLocations: [
-    "Краснодар",
-    "Динская",
-    "Анапа",
-    "Тимашевск",
-    "Яблоновский",
-    "Тлюстенхабль",
-    "Агроном",
-    "Дружелюбный",
-    "Новая Адыгея"
+    editorialCopy.data_30,
+    editorialCopy.data_31,
+    editorialCopy.data_32,
+    editorialCopy.data_33,
+    editorialCopy.data_34,
+    editorialCopy.data_35,
+    editorialCopy.data_36,
+    editorialCopy.data_37,
+    editorialCopy.data_38
   ],
   countryCode: "RU",
   currency: "RUB",
-  dateModified: "2026-05-07",
-  audience:
-    "Жители Краснодара, которым нужен надёжный домашний интернет, живой сервис и понятные условия."
+  dateModified: editorialCopy.data_39,
+  audience: editorialCopy.data_40
 } as const;
 
 export const SOCIAL_LINKS = [
   {
     id: "vk",
-    label: "ВКонтакте",
+    label: editorialCopy.data_41,
     shortLabel: "VK",
     href: SITE.vkGroupUrl,
-    description: "Новости и объявления"
+    description: editorialCopy.data_42
   },
   {
     id: "max",
     label: "MAX",
     shortLabel: "MAX",
     href: SITE.maxGroupUrl,
-    description: "Новости и общение"
+    description: editorialCopy.data_43
   }
 ] as const;
 

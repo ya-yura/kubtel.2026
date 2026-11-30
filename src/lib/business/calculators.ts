@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/business/calculators.json";
+
 import {
   telephonyPricing,
   type TelephonyConnectionType,
@@ -117,7 +119,7 @@ export function calculateTelephony(
   return finalizeCalculation(
     accumulator,
     input,
-    `Телефония: ${formatPortCount(input.ports)}, ${formatNumberCount(input.phoneNumbers)}`
+    `${editorialCopy.data_24}${formatPortCount(input.ports)}, ${formatNumberCount(input.phoneNumbers)}`
   );
 }
 
@@ -129,7 +131,7 @@ export function calculateOrdinaryTelephony(
     input,
     pricing.ordinary.monthly[input.tariff],
     pricing.ordinary.connectionOneTime[input.connectionType],
-    `Обычное подключение: ${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
+    `${editorialCopy.data_25}${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
   );
 }
 
@@ -145,7 +147,7 @@ export function calculateMultichannelTelephony(
     input,
     monthly,
     oneTime,
-    `Многоканальный телефон: ${formatPortCount(input.ports)}, ${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
+    `${editorialCopy.data_26}${formatPortCount(input.ports)}, ${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
   );
 }
 
@@ -165,7 +167,7 @@ export function calculateProTelephony(
     input,
     monthly,
     oneTime,
-    `Серия ПРО: ${formatNumberCount(input.phoneNumbers, true)}, ${formatLineCount(input.externalLines, true)}, ${getTariffLabel(input.tariff)}`
+    `${editorialCopy.data_27}${formatNumberCount(input.phoneNumbers, true)}, ${formatLineCount(input.externalLines, true)}, ${getTariffLabel(input.tariff)}`
   );
 }
 
@@ -188,7 +190,7 @@ export function calculateVirtualPbxTelephony(
     input,
     monthly,
     oneTime,
-    `Виртуальная АТС: ${formatPortCount(input.ports, true)}, ${formatNumberCount(input.phoneNumbers, true)}, ${formatLineCount(input.externalLines)}, ${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
+    `${editorialCopy.data_28}${formatPortCount(input.ports, true)}, ${formatNumberCount(input.phoneNumbers, true)}, ${formatLineCount(input.externalLines)}, ${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
   );
 }
 
@@ -213,13 +215,17 @@ export function calculateCctv(
   addOptionalLine(accumulator, pricing["cctv.install"], Boolean(input.installNeed), "cctv.install");
 
   const summaryParts = [
-    `${input.camerasCount} камер`,
-    `архив ${input.archiveDays} дней`,
-    (input.hardwareCount ?? 0) > 0 ? `камер к поставке: ${input.hardwareCount}` : "",
-    input.installNeed ? "нужен монтаж" : ""
+    `${input.camerasCount}${editorialCopy.data_29}`,
+    `${editorialCopy.data_30}${input.archiveDays}${editorialCopy.data_31}`,
+    (input.hardwareCount ?? 0) > 0 ? `${editorialCopy.data_32}${input.hardwareCount}` : "",
+    input.installNeed ? editorialCopy.data_1 : ""
   ].filter(Boolean);
 
-  return finalizeCalculation(accumulator, input, `Видеонаблюдение: ${summaryParts.join(", ")}`);
+  return finalizeCalculation(
+    accumulator,
+    input,
+    `${editorialCopy.data_33}${summaryParts.join(", ")}`
+  );
 }
 
 export function calculateVps(
@@ -234,7 +240,11 @@ export function calculateVps(
   addRepeatedLine(accumulator, pricing["vps.ip"], input.ipCount ?? 0, "vps.ip");
   addOptionalLine(accumulator, pricing["vps.backup"], Boolean(input.backup), "vps.backup");
 
-  return finalizeCalculation(accumulator, input, `VPS: ${input.vCpu} CPU, ${input.ramGb} ГБ RAM`);
+  return finalizeCalculation(
+    accumulator,
+    input,
+    `VPS: ${input.vCpu} CPU, ${input.ramGb}${editorialCopy.data_34}`
+  );
 }
 
 export function calculateColocation(
@@ -262,7 +272,7 @@ export function calculateColocation(
   return finalizeCalculation(
     accumulator,
     input,
-    `Colocation: ${input.rackUnits}U, ${input.powerWatts} Вт, интернет ${input.internetPlan}`
+    `Colocation: ${input.rackUnits}U, ${input.powerWatts}${editorialCopy.data_35}${input.internetPlan}`
   );
 }
 
@@ -316,11 +326,11 @@ function calculateSetupCost(
 }
 
 function getConnectionLabel(connectionType: TelephonyConnectionType): string {
-  return connectionType === "analog" ? "аналоговое подключение" : "цифровое подключение";
+  return connectionType === "analog" ? editorialCopy.data_2 : editorialCopy.data_3;
 }
 
 function getTariffLabel(tariff: TelephonyTariff): string {
-  return tariff === "unlimited" ? "безлимитный тариф" : "повременный тариф";
+  return tariff === "unlimited" ? editorialCopy.data_4 : editorialCopy.data_5;
 }
 
 export function formatRussianQuantity(
@@ -345,15 +355,17 @@ export function formatPortCount(quantity: number, internal = false): string {
   return formatRussianQuantity(
     quantity,
     internal
-      ? ["внутренний порт", "внутренних порта", "внутренних портов"]
-      : ["порт", "порта", "портов"]
+      ? [editorialCopy.data_6, editorialCopy.data_7, editorialCopy.data_8]
+      : [editorialCopy.data_9, editorialCopy.data_10, editorialCopy.data_11]
   );
 }
 
 function formatNumberCount(quantity: number, tfop = false): string {
   return formatRussianQuantity(
     quantity,
-    tfop ? ["номер ТФОП", "номера ТФОП", "номеров ТФОП"] : ["номер", "номера", "номеров"]
+    tfop
+      ? [editorialCopy.data_12, editorialCopy.data_13, editorialCopy.data_14]
+      : [editorialCopy.data_15, editorialCopy.data_16, editorialCopy.data_17]
   );
 }
 
@@ -361,8 +373,8 @@ function formatLineCount(quantity: number, connection = false): string {
   return formatRussianQuantity(
     quantity,
     connection
-      ? ["соединительная линия", "соединительные линии", "соединительных линий"]
-      : ["внешняя линия", "внешние линии", "внешних линий"]
+      ? [editorialCopy.data_18, editorialCopy.data_19, editorialCopy.data_20]
+      : [editorialCopy.data_21, editorialCopy.data_22, editorialCopy.data_23]
   );
 }
 

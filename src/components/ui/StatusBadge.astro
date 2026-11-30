@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/ui/StatusBadge.json";
 import { getVerificationLabel } from "@lib/verification";
 import type { VerificationStatus } from "@models/domain";
 
@@ -19,5 +20,5 @@ const Tag = as;
 ---
 
 <Tag class:list={["data-status", status, className]} data-status={status}>
-  <span class="visually-hidden">Статус: </span>{label}<slot />
+  <span class="visually-hidden">{editorialCopy.span_1} </span>{label}<slot />
 </Tag>

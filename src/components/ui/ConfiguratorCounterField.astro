@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/ui/ConfiguratorCounterField.json";
 import type { ConfiguratorField, ConfiguratorFieldValue } from "@models/configurator";
 import { getSitePath } from "@config/site";
 
@@ -26,7 +27,11 @@ const helpLinkHref = field.helpLink ? getSitePath(field.helpLink.href) : undefin
 >
   <span>{field.label}</span>
   <div class="config-counter-control">
-    <button type="button" data-config-step="-1" aria-label={`Уменьшить: ${field.label}`}>
+    <button
+      type="button"
+      data-config-step="-1"
+      aria-label={`${editorialCopy.aria_label_1}${field.label}`}
+    >
       −
     </button>
     <input
@@ -42,7 +47,13 @@ const helpLinkHref = field.helpLink ? getSitePath(field.helpLink.href) : undefin
       data-monthly={field.monthlyPrice ?? 0}
       data-once={field.oneTimePrice ?? 0}
     />
-    <button type="button" data-config-step="1" aria-label={`Увеличить: ${field.label}`}> + </button>
+    <button
+      type="button"
+      data-config-step="1"
+      aria-label={`${editorialCopy.aria_label_2}${field.label}`}
+    >
+      +
+    </button>
     {field.unit && <em>{field.unit}</em>}
   </div>
   {field.help && <small>{field.help}</small>}

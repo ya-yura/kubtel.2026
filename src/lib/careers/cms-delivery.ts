@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/careers/cms-delivery.json";
+
 import type { DeliveryResult } from "@lib/integrations/types";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
 
@@ -12,7 +14,7 @@ export async function saveCareerApplicationToCms(
     return {
       channel: "cms",
       status: "skipped",
-      message: "Strapi URL или write token не настроены"
+      message: editorialCopy.data_1
     };
   }
 
@@ -50,7 +52,7 @@ export async function saveCareerApplicationToCms(
         channel: "cms",
         status: "failed",
         statusCode: response.status,
-        message: `Strapi applications API вернул ${response.status}`
+        message: `${editorialCopy.data_2}${response.status}`
       };
     }
 
@@ -58,13 +60,13 @@ export async function saveCareerApplicationToCms(
       channel: "cms",
       status: "sent",
       statusCode: response.status,
-      message: "Отклик сохранён в Strapi"
+      message: editorialCopy.data_3
     };
   } catch (error) {
     return {
       channel: "cms",
       status: "failed",
-      message: error instanceof Error ? error.message : "Strapi applications API недоступен"
+      message: error instanceof Error ? error.message : editorialCopy.data_4
     };
   }
 }

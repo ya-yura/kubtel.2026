@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/devices.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import DeviceProductCard from "@components/ui/DeviceProductCard.astro";
 import { getSitePath } from "@config/site";
@@ -6,91 +7,72 @@ import { businessDeviceProducts, residentialDeviceProducts } from "@lib/device-c
 
 const deviceGroups = [
   {
-    title: "Wi‑Fi-роутеры",
-    category: "Дом и офис",
-    audience: "квартира, дом, офис",
-    summary:
-      "Роутер подбирается не по названию модели, а по площади, стенам, скорости тарифа и количеству устройств.",
-    details: [
-      "площадь и материал стен",
-      "скорость тарифа",
-      "количество телефонов, ТВ и рабочих мест"
-    ],
-    terms: "Модель, наличие и формат аренды или покупки сообщает менеджер после подбора.",
+    title: editorialCopy.data_1,
+    category: editorialCopy.data_2,
+    audience: editorialCopy.data_3,
+    summary: editorialCopy.data_4,
+    details: [editorialCopy.data_5, editorialCopy.data_6, editorialCopy.data_7],
+    terms: editorialCopy.data_8,
     href: "/individual/configurator/?service=internet#configurator"
   },
   {
-    title: "ТВ-приставки",
-    category: "Домашнее ТВ",
-    audience: "Интернет + ТВ",
-    summary:
-      "Приставка нужна не всем: сначала проверяем тип подключения, Smart TV, приложение и возможность добавить ТВ к текущему интернету.",
-    details: [
-      "доступность ТВ по адресу и типу подключения",
-      "Smart TV, приложение или приставка",
-      "номер договора, если ТВ добавляет действующий абонент"
-    ],
-    terms: "Модель, наличие и формат оплаты сообщаются вместе с условиями подключения ТВ.",
+    title: editorialCopy.data_9,
+    category: editorialCopy.data_10,
+    audience: editorialCopy.data_11,
+    summary: editorialCopy.data_12,
+    details: [editorialCopy.data_13, editorialCopy.data_14, editorialCopy.data_15],
+    terms: editorialCopy.data_16,
     href: "/individual/configurator/?service=tv#configurator"
   },
   {
-    title: "Smart TV и приложения",
-    category: "Домашнее ТВ",
-    audience: "действующие абоненты",
-    summary:
-      "Для части телевизоров достаточно приложения. Если ТВ не показывает или забыт пароль, обращение лучше направлять в поддержку.",
-    details: [
-      "модель телевизора или устройства",
-      "доступность приложения в магазине",
-      "ссылка на приложение или APK после подтверждения"
-    ],
-    terms: "Проверенные варианты просмотра и ссылку для вашей платформы сообщает поддержка.",
+    title: editorialCopy.data_17,
+    category: editorialCopy.data_18,
+    audience: editorialCopy.data_19,
+    summary: editorialCopy.data_20,
+    details: [editorialCopy.data_21, editorialCopy.data_22, editorialCopy.data_23],
+    terms: editorialCopy.data_24,
     href: "/contacts/"
   },
   {
-    title: "IP-телефоны и SIP-адаптеры",
-    category: "Бизнес",
-    audience: "офис, ресепшен, колл-центр",
-    summary:
-      "Оборудование для рабочих мест операторов, стойки ресепшен или подключения аналоговых телефонов через адаптер.",
-    details: ["количество SIP-портов", "городские номера", "одновременные внешние разговоры"],
-    terms: "Подбор идёт вместе с расчётом телефонии и виртуальной АТС.",
+    title: editorialCopy.data_25,
+    category: editorialCopy.data_26,
+    audience: editorialCopy.data_27,
+    summary: editorialCopy.data_28,
+    details: [editorialCopy.data_29, editorialCopy.data_30, editorialCopy.data_31],
+    terms: editorialCopy.data_32,
     href: "/business/?calculator=telephony#business-calculators"
   },
   {
-    title: "Камеры видеонаблюдения",
-    category: "Бизнес",
-    audience: "магазин, склад, офис",
-    summary:
-      "Камеры и сопутствующее оборудование для объектов, где нужен онлайн-доступ, архив и понятная схема монтажа.",
-    details: ["количество точек наблюдения", "глубина архива", "монтаж и настройка"],
-    terms: "Количество камер, архив и монтаж передаются в индивидуальный расчёт.",
+    title: editorialCopy.data_33,
+    category: editorialCopy.data_34,
+    audience: editorialCopy.data_35,
+    summary: editorialCopy.data_36,
+    details: [editorialCopy.data_37, editorialCopy.data_38, editorialCopy.data_39],
+    terms: editorialCopy.data_40,
     href: "/business/?calculator=cctv#business-calculators"
   },
   {
-    title: "Оборудование для ЦОД",
-    category: "Инфраструктура",
-    audience: "серверы и сеть",
-    summary:
-      "Серверы и сетевое оборудование размещаются в стойках по параметрам colocation и регламенту доступа в ЦОД.",
-    details: ["юниты и питание", "порт и IPv4", "IPMI и удалённые руки"],
-    terms: "Размещение считается отдельно; доступ в ЦОД оформляется отдельной заявкой.",
+    title: editorialCopy.data_41,
+    category: editorialCopy.data_42,
+    audience: editorialCopy.data_43,
+    summary: editorialCopy.data_44,
+    details: [editorialCopy.data_45, editorialCopy.data_46, editorialCopy.data_47],
+    terms: editorialCopy.data_48,
     href: "/business/?calculator=colocation#business-calculators"
   }
 ];
 ---
 
 <BaseLayout
-  title="Устройства для подключения"
-  description="Роутеры, ТВ-приставки, Smart TV-приложения, IP-телефоны, камеры и оборудование для услуг Kubtel."
+  title={editorialCopy.title_49}
+  description={editorialCopy.description_50}
   canonicalPath="/devices/"
 >
   <section class="section-pad compact-intro devices-page">
-    <p class="eyebrow">Устройства</p>
-    <h1>Оборудование для подключения</h1>
+    <p class="eyebrow">{editorialCopy.p_51}</p>
+    <h1>{editorialCopy.h1_52}</h1>
     <p>
-      Категории связаны с соответствующей услугой. Здесь можно посмотреть реальные модели, основные
-      характеристики и перейти к нужному сценарию подключения.
+      {editorialCopy.p_53}
     </p>
 
     <div class="device-grid">
@@ -104,7 +86,7 @@ const deviceGroups = [
             <h2>{group.title}</h2>
             <p>{group.summary}</p>
             <div class="device-terms">
-              <strong>Что влияет на подбор</strong>
+              <strong>{editorialCopy.strong_54}</strong>
               <p>{group.terms}</p>
             </div>
             <ul class="business-mini-list">
@@ -113,7 +95,7 @@ const deviceGroups = [
               ))}
             </ul>
             <a class="card-action" href={getSitePath(group.href)}>
-              Перейти к услуге
+              {editorialCopy.a_55}
             </a>
           </article>
         ))
@@ -122,11 +104,10 @@ const deviceGroups = [
 
     <section class="section-pad device-products-section" id="home-equipment">
       <div class="section-heading">
-        <p class="eyebrow">Домашнее подключение</p>
-        <h2>Роутер и ТВ-приставка</h2>
+        <p class="eyebrow">{editorialCopy.p_56}</p>
+        <h2>{editorialCopy.h2_57}</h2>
         <p>
-          Сравните оборудование до заявки: цена и характеристики показаны рядом с фотографией
-          модели.
+          {editorialCopy.p_58}
         </p>
       </div>
       <div class="device-product-grid">
@@ -136,11 +117,10 @@ const deviceGroups = [
 
     <section class="section-pad device-products-section" id="business-equipment">
       <div class="section-heading">
-        <p class="eyebrow">Для бизнеса</p>
-        <h2>Телефоны и SIP-адаптеры</h2>
+        <p class="eyebrow">{editorialCopy.p_59}</p>
+        <h2>{editorialCopy.h2_60}</h2>
         <p>
-          Посмотрите варианты оборудования для рабочих мест. SIP-адаптер подбирается под количество
-          аналоговых линий и схему виртуальной АТС.
+          {editorialCopy.p_61}
         </p>
       </div>
       <div class="device-product-grid">
@@ -148,34 +128,31 @@ const deviceGroups = [
       </div>
     </section>
 
-    <section class="device-note" aria-label="Как уточнить оборудование">
-      <h2>Что подготовить перед разговором</h2>
+    <section class="device-note" aria-label={editorialCopy.aria_label_62}>
+      <h2>{editorialCopy.h2_63}</h2>
       <p>
-        Для домашнего подключения достаточно адреса, телефона и короткого описания квартиры или
-        дома. Для бизнеса пригодятся схема объекта, количество рабочих мест, камер или серверов и
-        желаемый срок запуска.
+        {editorialCopy.p_64}
       </p>
       <div class="button-row">
         <a class="card-action" href={getSitePath("/individual/configurator/#configurator")}
-          >Домашнее подключение</a
+          >{editorialCopy.a_65}</a
         >
-        <a class="business-link" href={getSitePath("/business/request/")}>Заявка для бизнеса</a>
+        <a class="business-link" href={getSitePath("/business/request/")}>{editorialCopy.a_66}</a>
       </div>
     </section>
 
-    <section class="device-note" aria-label="Телевидение и поддержка">
-      <h2>ТВ: продажа или поддержка</h2>
+    <section class="device-note" aria-label={editorialCopy.aria_label_67}>
+      <h2>{editorialCopy.h2_68}</h2>
       <p>
-        Новых клиентов и переходы на пакет «Интернет + ТВ» ведём в продажи. Запросы «не показывает»,
-        «забыл пароль» или «как скачать приложение» направляем в поддержку, чтобы абонент не
-        заполнял лишнюю заявку на подключение.
+        {editorialCopy.p_69}
       </p>
       <div class="button-row">
         <a
           class="card-action"
-          href={getSitePath("/individual/configurator/?service=tv#configurator")}>Подключить ТВ</a
+          href={getSitePath("/individual/configurator/?service=tv#configurator")}
+          >{editorialCopy.a_70}</a
         >
-        <a class="business-link" href={getSitePath("/contacts/")}>Обратиться в поддержку</a>
+        <a class="business-link" href={getSitePath("/contacts/")}>{editorialCopy.a_71}</a>
       </div>
     </section>
   </section>

@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/ServiceConfigurator.json";
 import { SITE } from "@config/site";
 import { formatRubles } from "@lib/format";
 import {
@@ -65,15 +66,15 @@ const {
   includeTelevision = false,
   configuratorId = "configurator",
   hideServicePanelTitle = false,
-  configuratorEyebrow = "Подобрать решение",
+  configuratorEyebrow = editorialCopy.data_1,
   configuratorTitle = catalog.title,
-  configuratorDescription = "Сначала выберите услуги и увидите ориентир по стоимости. Телефон нужен только в конце — когда уже понятно, что именно подключать.",
-  promiseTitle = "Расчёт перед звонком",
-  promiseDescription = "Услуги, оборудование и разовые платежи собраны в одном месте.",
-  summaryNote = "Цены и возможность подключения подтверждаются по адресу.",
-  leadTitle = "Оставьте контакты после расчёта",
-  leadDescription = "Менеджер увидит выбранные услуги и свяжется с вами, чтобы проверить адрес и подтвердить условия.",
-  leadCta = "Оставить заявку по расчёту"
+  configuratorDescription = editorialCopy.data_2,
+  promiseTitle = editorialCopy.data_3,
+  promiseDescription = editorialCopy.data_4,
+  summaryNote = editorialCopy.data_5,
+  leadTitle = editorialCopy.data_6,
+  leadDescription = editorialCopy.data_7,
+  leadCta = editorialCopy.data_8
 } = Astro.props;
 
 const services = singleService
@@ -230,7 +231,7 @@ function getDefaultValues(
 
   {
     !singleService && (
-      <div class="configurator-service-tabs" role="tablist" aria-label="Выберите услугу">
+      <div class="configurator-service-tabs" role="tablist" aria-label={editorialCopy.aria_label_9}>
         {services.map((service) => (
           <button
             class="configurator-service-tab"
@@ -331,7 +332,7 @@ function getDefaultValues(
             {service.id === "cctv" && (
               <AppLinks
                 links={catalog.cctv.appLinks}
-                title="Смотрите камеры в Kubtel Watcher"
+                title={editorialCopy.title_10}
                 variant="compact"
               />
             )}
@@ -361,21 +362,21 @@ function getDefaultValues(
 
     <aside
       class="configurator-summary"
-      aria-label="Расчёт стоимости"
+      aria-label={editorialCopy.aria_label_11}
       hidden={initialActiveService === "tv"}
     >
-      <p class="eyebrow">Ваш расчёт</p>
+      <p class="eyebrow">{editorialCopy.p_12}</p>
       <h3 data-config-service-title>{defaultService?.title}</h3>
       <div class="config-total-block">
-        <span>Абонентская плата</span>
+        <span>{editorialCopy.span_13}</span>
         <strong
           ><span class="config-total-value" data-config-monthly
             >{formatRubles(defaultPricing?.monthlyTotal ?? 0)}</span
-          ><span class="config-currency">₽</span><small>/мес.</small></strong
+          ><span class="config-currency">₽</span><small>{editorialCopy.small_14}</small></strong
         >
       </div>
       <div class="config-total-block is-one-time">
-        <span>Единовременный платёж</span>
+        <span>{editorialCopy.span_15}</span>
         <strong
           ><span class="config-total-value" data-config-once
             >{formatRubles(defaultPricing?.oneTimeTotal ?? 0)}</span
@@ -389,7 +390,7 @@ function getDefaultValues(
               <span>{line.label}</span>
               <strong>
                 {line.priceNote ??
-                  `${line.valueLabel}${line.monthlyPrice ? ` · ${formatRubles(line.monthlyPrice)} ₽/мес.` : ""}${line.oneTimePrice ? ` · ${formatRubles(line.oneTimePrice)} ₽ разово` : ""}`}
+                  `${line.valueLabel}${line.monthlyPrice ? ` · ${formatRubles(line.monthlyPrice)}${editorialCopy.label_39}` : ""}${line.oneTimePrice ? ` · ${formatRubles(line.oneTimePrice)}${editorialCopy.label_40}` : ""}`}
               </strong>
             </li>
           ))
@@ -409,7 +410,7 @@ function getDefaultValues(
     hidden={!actionData && !actionError}
   >
     <div class="configurator-form-heading">
-      <p class="eyebrow">Финальный шаг</p>
+      <p class="eyebrow">{editorialCopy.p_16}</p>
       <h3>{leadTitle}</h3>
       <p>{leadDescription}</p>
     </div>
@@ -422,10 +423,12 @@ function getDefaultValues(
           tabindex="-1"
         >
           <strong>{actionData.message}</strong>
-          <span>Номер заявки: {actionData.leadId}</span>
           <span>
-            {actionData.serviceTitle}: {formatRubles(actionData.monthlyTotal)} ₽/мес. +{" "}
-            {formatRubles(actionData.oneTimeTotal)} ₽ разово.
+            {editorialCopy.span_17} {actionData.leadId}
+          </span>
+          <span>
+            {actionData.serviceTitle}: {formatRubles(actionData.monthlyTotal)}{" "}
+            {editorialCopy.span_18} {formatRubles(actionData.oneTimeTotal)} {editorialCopy.span_19}
           </span>
         </div>
       )
@@ -438,8 +441,8 @@ function getDefaultValues(
           role="alert"
           tabindex="-1"
         >
-          <strong>Заявка не отправлена</strong>
-          <span>{actionError.message ?? "Проверьте телефон и согласие на обработку данных."}</span>
+          <strong>{editorialCopy.strong_20}</strong>
+          <span>{actionError.message ?? editorialCopy.label_21}</span>
         </div>
       )
     }
@@ -448,65 +451,78 @@ function getDefaultValues(
     <input type="hidden" name="formStartedAt" value={formStartedAt} />
     <input type="hidden" name="sourcePath" value={Astro.url.pathname} />
     <label class="visually-hidden">
-      <span>Оставьте это поле пустым</span>
+      <span>{editorialCopy.span_22}</span>
       <input name="website" type="text" tabindex="-1" autocomplete="off" />
     </label>
     <div class="configurator-contact-grid">
       <label class="form-field">
-        <span>Телефон для связи</span>
+        <span>{editorialCopy.span_23}</span>
         <input
           name="phone"
           type="tel"
           autocomplete="tel"
           inputmode="tel"
-          placeholder="+7"
+          placeholder={editorialCopy.placeholder_24}
           required
         />
       </label>
       <label class="form-field">
-        <span>Имя, если удобно</span>
-        <input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" />
+        <span>{editorialCopy.span_25}</span>
+        <input
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder={editorialCopy.placeholder_26}
+        />
       </label>
       <label class="form-field">
-        <span>Email, если нужен ответ письмом</span>
-        <input name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+        <span>{editorialCopy.span_27}</span>
+        <input
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder={editorialCopy.placeholder_28}
+        />
       </label>
       <label class="form-field">
-        <span>Адрес или населённый пункт</span>
+        <span>{editorialCopy.span_29}</span>
         <input
           name="address"
           type="text"
           autocomplete="street-address"
-          placeholder="Улица, дом, квартира"
+          placeholder={editorialCopy.placeholder_30}
         />
       </label>
     </div>
     <label class="consent-check">
       <input name="consent" type="checkbox" value="true" required />
       <span>
-        Согласен на обработку персональных данных и ознакомлен с
-        <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">политикой ПД</a>.
+        {editorialCopy.span_31}
+        <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">{editorialCopy.a_32}</a
+        >.
       </span>
     </label>
     <div class="configurator-form-actions">
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">{editorialCopy.button_33}</button>
       <button type="button" class="text-button" data-close-configurator-lead
-        >Вернуться к расчёту</button
+        >{editorialCopy.button_34}</button
       >
     </div>
     <p class="form-note">
-      Телефон появляется только после того, как вы выбрали услуги и увидели стоимость.
+      {editorialCopy.p_35}
     </p>
   </form>
   <script
     type="application/json"
     data-config-catalog
     is:inline
-    set:html={JSON.stringify(catalog)}
+    set:html={JSON.stringify(catalog).replaceAll("<", "\\u003c")}
   />
 </section>
 
 <script>
+  import editorialCopy from "@content/copy/components/sections/ServiceConfigurator.json";
+
   import { normalizeConfiguratorValues } from "@lib/configurator/calculator";
 
   document.querySelectorAll<HTMLElement>("[data-service-configurator]").forEach((root) => {
@@ -682,7 +698,7 @@ function getDefaultValues(
             lines.push({
               fieldId: field.id,
               label: field.label,
-              valueLabel: "Да",
+              valueLabel: editorialCopy.message_36,
               monthly: getFieldPrice(field, "monthlyPrice", fields),
               once: getFieldPrice(field, "oneTimePrice", fields),
               includeInTotal: field.includeInTotal !== false,
@@ -737,7 +753,7 @@ function getDefaultValues(
             label.textContent = line.label;
             value.textContent =
               line.priceNote ??
-              `${line.valueLabel}${line.monthly ? ` · ${money(line.monthly)} ₽/мес.` : ""}${line.once ? ` · ${money(line.once)} ₽ разово` : ""}`;
+              `${line.valueLabel}${line.monthly ? ` · ${money(line.monthly)}${editorialCopy.message_41}` : ""}${line.once ? ` · ${money(line.once)}${editorialCopy.message_42}` : ""}`;
             if (!line.includeInTotal) item.classList.add("is-estimate");
             item.append(label, value);
             return item;
@@ -745,7 +761,7 @@ function getDefaultValues(
         );
         if (lines.length === 0) {
           const item = document.createElement("li");
-          item.textContent = "Выберите параметры — состав появится здесь.";
+          item.textContent = editorialCopy.message_37;
           lineList.append(item);
         }
       }
@@ -892,8 +908,7 @@ function getDefaultValues(
       const status = document.createElement("div");
       status.className = "form-status is-success";
       status.setAttribute("role", "status");
-      status.textContent =
-        "В режиме предпросмотра заявка не отправляется. Выбранный расчёт сохранён в форме.";
+      status.textContent = editorialCopy.message_38;
       leadForm.prepend(status);
     });
 

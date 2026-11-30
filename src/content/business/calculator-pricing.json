@@ -1,0 +1,160 @@
+{
+  "items": [
+    {
+      "id": "telephony.port",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за SIP-порт"
+    },
+    {
+      "id": "telephony.phone_number",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за городской номер"
+    },
+    {
+      "id": "telephony.external_line",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за одновременную внешнюю линию"
+    },
+    {
+      "id": "telephony.virtual_pbx",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за виртуальную АТС"
+    },
+    {
+      "id": "telephony.auto_attendant",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за автооператор"
+    },
+    {
+      "id": "telephony.monthly_detail_email",
+      "monthly": 0,
+      "status": "confirmed",
+      "unitLabel": "ежемесячная детализация по электронной почте"
+    },
+    {
+      "id": "cctv.archive.7",
+      "monthly": 600,
+      "status": "confirmed",
+      "unitLabel": "за камеру с архивом 7 дней"
+    },
+    {
+      "id": "cctv.archive.14",
+      "monthly": 800,
+      "status": "confirmed",
+      "unitLabel": "за камеру с архивом 14 дней"
+    },
+    {
+      "id": "cctv.archive.30",
+      "monthly": 1000,
+      "status": "confirmed",
+      "unitLabel": "за камеру с архивом 30 дней"
+    },
+    {
+      "id": "cctv.camera",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "камеры к поставке"
+    },
+    {
+      "id": "cctv.install",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "монтаж камер"
+    },
+    {
+      "id": "vps.cpu",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за vCPU"
+    },
+    {
+      "id": "vps.ram_gb",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за 1 ГБ RAM"
+    },
+    {
+      "id": "vps.ssd_gb",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за 1 ГБ SSD"
+    },
+    {
+      "id": "vps.ip",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за IPv4-адрес"
+    },
+    {
+      "id": "vps.backup",
+      "monthly": null,
+      "oneTime": null,
+      "status": "unknown",
+      "unitLabel": "за резервное копирование"
+    },
+    {
+      "id": "colocation.unit",
+      "monthly": 600,
+      "status": "confirmed",
+      "unitLabel": "за 1U"
+    },
+    {
+      "id": "colocation.power_100w",
+      "monthly": 1000,
+      "status": "confirmed",
+      "unitLabel": "за каждые 100 Вт"
+    },
+    {
+      "id": "colocation.ipv4",
+      "monthly": 530,
+      "status": "confirmed",
+      "unitLabel": "за IPv4-адрес"
+    },
+    {
+      "id": "colocation.internet.100m",
+      "monthly": 3000,
+      "status": "confirmed",
+      "unitLabel": "100 Мбит/с"
+    },
+    {
+      "id": "colocation.internet.1g-50tb",
+      "monthly": 5000,
+      "status": "confirmed",
+      "unitLabel": "1 Гбит/с, 50 ТБ"
+    },
+    {
+      "id": "colocation.internet.1g-unlimited",
+      "monthly": 25000,
+      "status": "confirmed",
+      "unitLabel": "1 Гбит/с, безлимит"
+    },
+    {
+      "id": "colocation.ipmi",
+      "monthly": 530,
+      "status": "confirmed",
+      "unitLabel": "удалённый доступ"
+    },
+    {
+      "id": "colocation.initial_placement",
+      "oneTime": 1200,
+      "status": "confirmed",
+      "unitLabel": "размещение оборудования"
+    }
+  ]
+}

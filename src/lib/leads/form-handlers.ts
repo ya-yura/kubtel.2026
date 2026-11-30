@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/form-handlers.json";
+
 import { trackServerEvent } from "@lib/analytics/server";
 import { saveCareerApplicationToCms } from "@lib/careers/cms-delivery";
 import {
@@ -80,7 +82,7 @@ export async function handleLeadFormPost(
   const parsed = leadFormSchema.safeParse(formDataToLeadInput(formData));
 
   if (!parsed.success) {
-    return createFormError(parsed.error.issues[0]?.message ?? "Проверьте поля формы.", 400);
+    return createFormError(parsed.error.issues[0]?.message ?? editorialCopy.data_1, 400);
   }
 
   const input = parsed.data;
@@ -91,10 +93,7 @@ export async function handleLeadFormPost(
       sourcePath: input.sourcePath
     });
 
-    return createFormError(
-      "Заявку не удалось отправить. Обновите страницу и попробуйте ещё раз.",
-      400
-    );
+    return createFormError(editorialCopy.data_2, 400);
   }
 
   const clientKey = hashRateLimitKey(`${getClientIp(request.headers)}:${input.phone}`);
@@ -102,9 +101,9 @@ export async function handleLeadFormPost(
 
   if (!rateLimit.allowed) {
     return createFormError(
-      `Слишком много отправок подряд. Попробуйте ещё раз примерно через ${Math.ceil(
+      `${editorialCopy.data_22}${Math.ceil(
         rateLimit.retryAfterSeconds / 60
-      )}\u00a0мин.`,
+      )}${editorialCopy.data_23}`,
       429
     );
   }
@@ -142,10 +141,7 @@ export async function handleLeadFormPost(
         delivery: summarizeDelivery(allDelivery)
       });
 
-      return createFormError(
-        "Заявку не удалось надёжно сохранить или отправить. Пожалуйста, попробуйте ещё раз.",
-        500
-      );
+      return createFormError(editorialCopy.data_3, 500);
     }
 
     await trackServerEvent({
@@ -165,10 +161,7 @@ export async function handleLeadFormPost(
       data: {
         success: true,
         leadId: lead.id,
-        message:
-          deliveryMode === "sent"
-            ? "Заявка принята и отправлена в отдел продаж."
-            : "Заявка принята и сохранена в серверный резерв до настройки CRM или Telegram.",
+        message: deliveryMode === "sent" ? editorialCopy.data_4 : editorialCopy.data_5,
         addressStatus: lead.coverage.status,
         addressStatusLabel: lead.coverage.statusLabel,
         tariffTitle: lead.tariff.title,
@@ -192,7 +185,7 @@ export async function handleConfiguratorFormPost(
   const parsed = configuratorFormSchema.safeParse(formDataToConfiguratorInput(formData));
 
   if (!parsed.success) {
-    return createFormError(parsed.error.issues[0]?.message ?? "Проверьте поля формы.", 400);
+    return createFormError(parsed.error.issues[0]?.message ?? editorialCopy.data_6, 400);
   }
 
   const input = parsed.data;
@@ -203,10 +196,7 @@ export async function handleConfiguratorFormPost(
       sourcePath: input.sourcePath
     });
 
-    return createFormError(
-      "Заявку не удалось отправить. Обновите страницу и попробуйте ещё раз.",
-      400
-    );
+    return createFormError(editorialCopy.data_7, 400);
   }
 
   const clientKey = hashRateLimitKey(`${getClientIp(request.headers)}:${input.phone}:configurator`);
@@ -214,9 +204,9 @@ export async function handleConfiguratorFormPost(
 
   if (!rateLimit.allowed) {
     return createFormError(
-      `Слишком много отправок подряд. Попробуйте ещё раз примерно через ${Math.ceil(
+      `${editorialCopy.data_24}${Math.ceil(
         rateLimit.retryAfterSeconds / 60
-      )}\u00a0мин.`,
+      )}${editorialCopy.data_25}`,
       429
     );
   }
@@ -250,10 +240,7 @@ export async function handleConfiguratorFormPost(
         delivery: summarizeDelivery(allDelivery)
       });
 
-      return createFormError(
-        "Заявку не удалось надёжно сохранить или отправить. Пожалуйста, попробуйте ещё раз.",
-        500
-      );
+      return createFormError(editorialCopy.data_8, 500);
     }
 
     await trackServerEvent({
@@ -271,10 +258,7 @@ export async function handleConfiguratorFormPost(
       data: {
         success: true,
         leadId: lead.id,
-        message:
-          deliveryMode === "sent"
-            ? "Заявка принята и отправлена в отдел продаж."
-            : "Заявка принята и сохранена в серверный резерв до настройки CRM или Telegram.",
+        message: deliveryMode === "sent" ? editorialCopy.data_9 : editorialCopy.data_10,
         serviceTitle: lead.service.title,
         monthlyTotal: lead.configuration.monthlyTotal,
         oneTimeTotal: lead.configuration.oneTimeTotal,
@@ -297,7 +281,7 @@ export async function handleBusinessLeadFormPost(
   const parsed = businessLeadFormSchema.safeParse(formDataToBusinessLeadInput(formData));
 
   if (!parsed.success) {
-    return createFormError(parsed.error.issues[0]?.message ?? "Проверьте поля формы.", 400);
+    return createFormError(parsed.error.issues[0]?.message ?? editorialCopy.data_11, 400);
   }
 
   const input = parsed.data;
@@ -308,10 +292,7 @@ export async function handleBusinessLeadFormPost(
       sourcePath: input.sourcePath
     });
 
-    return createFormError(
-      "Заявку не удалось отправить. Обновите страницу и попробуйте ещё раз.",
-      400
-    );
+    return createFormError(editorialCopy.data_12, 400);
   }
 
   const clientKey = hashRateLimitKey(`${getClientIp(request.headers)}:${input.phone}`);
@@ -319,9 +300,9 @@ export async function handleBusinessLeadFormPost(
 
   if (!rateLimit.allowed) {
     return createFormError(
-      `Слишком много отправок подряд. Попробуйте ещё раз примерно через ${Math.ceil(
+      `${editorialCopy.data_26}${Math.ceil(
         rateLimit.retryAfterSeconds / 60
-      )}\u00a0мин.`,
+      )}${editorialCopy.data_27}`,
       429
     );
   }
@@ -357,10 +338,7 @@ export async function handleBusinessLeadFormPost(
       delivery: summarizeDelivery(allDelivery)
     });
 
-    return createFormError(
-      "Заявку не удалось надёжно сохранить или отправить. Пожалуйста, попробуйте ещё раз.",
-      500
-    );
+    return createFormError(editorialCopy.data_13, 500);
   }
 
   await trackServerEvent({
@@ -393,8 +371,8 @@ export async function handleBusinessLeadFormPost(
       success: true,
       leadId: lead.id,
       message: delivery.some((result) => result.status === "sent")
-        ? "B2B-заявка принята и отправлена в отдел продаж."
-        : "B2B-заявка принята и сохранена в серверный резерв до настройки CRM или Telegram.",
+        ? editorialCopy.data_14
+        : editorialCopy.data_15,
       serviceInterest: lead.qualification.serviceInterest,
       deliveryMode: delivery.some((result) => result.status === "sent") ? "sent" : "reserved"
     }
@@ -408,7 +386,7 @@ export async function handleCareerApplicationFormPost(
   const parsed = careerApplicationFormSchema.safeParse(formDataToRecord(formData));
 
   if (!parsed.success) {
-    return createFormError(parsed.error.issues[0]?.message ?? "Проверьте поля формы.", 400);
+    return createFormError(parsed.error.issues[0]?.message ?? editorialCopy.data_16, 400);
   }
 
   const input = parsed.data;
@@ -419,10 +397,7 @@ export async function handleCareerApplicationFormPost(
       sourcePath: input.sourcePath
     });
 
-    return createFormError(
-      "Отклик не удалось отправить. Обновите страницу и попробуйте ещё раз.",
-      400
-    );
+    return createFormError(editorialCopy.data_17, 400);
   }
 
   const clientKey = hashRateLimitKey(`${getClientIp(request.headers)}:${input.phone}:careers`);
@@ -430,9 +405,9 @@ export async function handleCareerApplicationFormPost(
 
   if (!rateLimit.allowed) {
     return createFormError(
-      `Слишком много отправок подряд. Попробуйте ещё раз примерно через ${Math.ceil(
+      `${editorialCopy.data_28}${Math.ceil(
         rateLimit.retryAfterSeconds / 60
-      )}\u00a0мин.`,
+      )}${editorialCopy.data_29}`,
       429
     );
   }
@@ -484,10 +459,7 @@ export async function handleCareerApplicationFormPost(
         delivery: summarizeDelivery(allDelivery)
       });
 
-      return createFormError(
-        "Отклик не удалось надёжно сохранить или отправить. Пожалуйста, попробуйте ещё раз.",
-        500
-      );
+      return createFormError(editorialCopy.data_18, 500);
     }
 
     await trackServerEvent({
@@ -505,10 +477,7 @@ export async function handleCareerApplicationFormPost(
       data: {
         success: true,
         applicationId: application.id,
-        message:
-          deliveryMode === "sent"
-            ? "Отклик принят и передан команде Kubtel."
-            : "Отклик принят и сохранён в серверный резерв до настройки HR-доставки.",
+        message: deliveryMode === "sent" ? editorialCopy.data_19 : editorialCopy.data_20,
         vacancyTitle: application.vacancy.title,
         deliveryMode
       }
@@ -575,6 +544,6 @@ function createSkippedOutboxResult(): DeliveryResult {
   return {
     channel: "outbox",
     status: "skipped",
-    message: "Резерв не нужен: внешняя доставка прошла без ошибок"
+    message: editorialCopy.data_21
   };
 }

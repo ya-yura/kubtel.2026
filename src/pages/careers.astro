@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/careers.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { SITE } from "@config/site";
 import PageIntro from "@components/ui/PageIntro.astro";
@@ -21,25 +22,25 @@ const actionData = actionResult?.data;
 const actionError = actionResult?.error;
 
 const employmentLabels: Record<JobEmploymentType, string> = {
-  full_time: "Полный день",
-  part_time: "Частичная занятость",
-  shift: "Сменный график",
-  contract: "Проектная работа",
-  internship: "Стажировка"
+  full_time: editorialCopy.data_1,
+  part_time: editorialCopy.data_2,
+  shift: editorialCopy.data_3,
+  contract: editorialCopy.data_4,
+  internship: editorialCopy.data_5
 };
 ---
 
 <BaseLayout
-  title="Работа в Kubtel"
-  description="Открытые вакансии Kubtel в Краснодаре: технические, клиентские и сервисные роли с простой формой отклика."
+  title={editorialCopy.title_6}
+  description={editorialCopy.description_7}
   canonicalPath="/careers/"
   pageType="CollectionPage"
 >
   <PageIntro
     class="compact-intro"
-    eyebrow="Вакансии"
-    title="Работа в Kubtel"
-    description="Открытые роли, условия и форма отклика с возможностью приложить ссылку или файл резюме. Команда сможет связаться по телефону или e-mail."
+    eyebrow={editorialCopy.eyebrow_8}
+    title={editorialCopy.title_9}
+    description={editorialCopy.description_10}
   />
 
   <section
@@ -49,16 +50,14 @@ const employmentLabels: Record<JobEmploymentType, string> = {
     data-contact-email={SITE.businessEmail}
   >
     <div>
-      <h2>Приглашаем в команду</h2>
+      <h2>{editorialCopy.h2_11}</h2>
       <p>
-        Нам нужны инженеры, специалисты поддержки, менеджеры и&nbsp;люди, которые умеют держать
-        нормальный человеческий контакт. Если вам близка работа, где результат виден не только
-        в&nbsp;системе, но и&nbsp;в&nbsp;реальных клиентах, оставьте отклик.
+        {editorialCopy.p_12}
       </p>
       <ul class="career-invite-list">
-        <li>Локальная сеть, реальные адреса и задачи по городу</li>
-        <li>Живое общение с клиентами и коллегами без обезличенного сервиса</li>
-        <li>Открытые роли можно уточнить прямо в форме отклика</li>
+        <li>{editorialCopy.li_13}</li>
+        <li>{editorialCopy.li_14}</li>
+        <li>{editorialCopy.li_15}</li>
       </ul>
     </div>
   </section>
@@ -66,11 +65,10 @@ const employmentLabels: Record<JobEmploymentType, string> = {
   <section class="section-pad" aria-labelledby="career-vacancies-title">
     <div class="visual-section-head">
       <div class="section-heading">
-        <p class="eyebrow">Открытые роли</p>
-        <h2 id="career-vacancies-title">Вакансии</h2>
+        <p class="eyebrow">{editorialCopy.p_16}</p>
+        <h2 id="career-vacancies-title">{editorialCopy.h2_17}</h2>
         <p>
-          Для каждой роли собрали короткое описание, базовые требования и&nbsp;условия. Финальные
-          детали по графику и&nbsp;доходу лучше обсудить на первом разговоре.
+          {editorialCopy.p_18}
         </p>
       </div>
     </div>
@@ -90,7 +88,7 @@ const employmentLabels: Record<JobEmploymentType, string> = {
             </div>
             <div class="career-vacancy-columns">
               <div>
-                <strong>Требования</strong>
+                <strong>{editorialCopy.strong_19}</strong>
                 <ul class="business-mini-list">
                   {vacancy.requirements.map((item) => (
                     <li>{item}</li>
@@ -98,7 +96,7 @@ const employmentLabels: Record<JobEmploymentType, string> = {
                 </ul>
               </div>
               <div>
-                <strong>Условия</strong>
+                <strong>{editorialCopy.strong_20}</strong>
                 <ul class="business-mini-list">
                   {vacancy.conditions.map((item) => (
                     <li>{item}</li>
@@ -107,7 +105,7 @@ const employmentLabels: Record<JobEmploymentType, string> = {
               </div>
             </div>
             <a class="card-action" href="#career-application" data-vacancy-choice={vacancy.slug}>
-              Откликнуться
+              {editorialCopy.a_21}
             </a>
           </article>
         ))
@@ -115,8 +113,8 @@ const employmentLabels: Record<JobEmploymentType, string> = {
       {
         vacancies.length === 0 && (
           <article class="career-vacancy-card">
-            <h3>Открытые вакансии уточняются</h3>
-            <p>Сейчас на сайте нет открытых вакансий. Контакт для общего обращения указан ниже.</p>
+            <h3>{editorialCopy.h3_22}</h3>
+            <p>{editorialCopy.p_23}</p>
           </article>
         )
       }
@@ -136,35 +134,39 @@ const employmentLabels: Record<JobEmploymentType, string> = {
         actionData && (
           <div class="form-status is-success" id="career-form-status" role="status" tabindex="-1">
             <strong>{actionData.message}</strong>
-            <span>Номер отклика: {actionData.applicationId}</span>
-            <span>Вакансия: {actionData.vacancyTitle}</span>
+            <span>
+              {editorialCopy.span_24} {actionData.applicationId}
+            </span>
+            <span>
+              {editorialCopy.span_25} {actionData.vacancyTitle}
+            </span>
           </div>
         )
       }
       {
         actionError && (
           <div class="form-status is-error" id="career-form-status" role="alert" tabindex="-1">
-            <strong>Отклик не отправлен</strong>
-            <span>{actionError.message ?? "Проверьте поля и попробуйте ещё раз."}</span>
+            <strong>{editorialCopy.strong_26}</strong>
+            <span>{actionError.message ?? editorialCopy.label_27}</span>
           </div>
         )
       }
       <input name="sourcePath" type="hidden" value={Astro.url.pathname} />
       <input name="formStartedAt" type="hidden" value={formStartedAt} />
       <label class="visually-hidden">
-        <span>Оставьте это поле пустым</span>
+        <span>{editorialCopy.span_28}</span>
         <input name="website" type="text" tabindex="-1" autocomplete="off" />
       </label>
 
       <fieldset class="form-group">
-        <legend>Контакты кандидата</legend>
+        <legend>{editorialCopy.legend_29}</legend>
         <div class="contact-grid">
           <label class="form-field">
-            <span>Имя</span>
+            <span>{editorialCopy.span_30}</span>
             <input name="name" type="text" autocomplete="name" maxlength="100" required />
           </label>
           <label class="form-field">
-            <span>Телефон</span>
+            <span>{editorialCopy.span_31}</span>
             <input
               name="phone"
               type="tel"
@@ -175,13 +177,13 @@ const employmentLabels: Record<JobEmploymentType, string> = {
             />
           </label>
           <label class="form-field">
-            <span>E-mail</span>
+            <span>{editorialCopy.span_32}</span>
             <input name="email" type="email" autocomplete="email" maxlength="120" required />
           </label>
           <label class="form-field">
-            <span>Интересующая вакансия</span>
+            <span>{editorialCopy.span_33}</span>
             <select name="vacancySlug" required disabled={vacancies.length === 0}>
-              <option value="">Выберите вакансию</option>
+              <option value="">{editorialCopy.option_34}</option>
               {
                 vacancies.map((vacancy) => (
                   <option value={vacancy.slug} selected={vacancy.slug === selectedVacancy}>
@@ -192,66 +194,67 @@ const employmentLabels: Record<JobEmploymentType, string> = {
             </select>
           </label>
           <label class="form-field">
-            <span>Ссылка на резюме</span>
+            <span>{editorialCopy.span_35}</span>
             <input
               name="resumeUrl"
               type="url"
               inputmode="url"
               maxlength="300"
-              placeholder="https://..."
+              placeholder={editorialCopy.placeholder_36}
             />
           </label>
           <label class="form-field">
-            <span>Файл резюме</span>
+            <span>{editorialCopy.span_37}</span>
             <input name="resumeFile" type="file" accept=".pdf,.doc,.docx,.rtf,.txt" />
           </label>
         </div>
       </fieldset>
 
       <label class="message-field">
-        <span>Дополнительная информация</span>
+        <span>{editorialCopy.span_38}</span>
         <textarea
           name="message"
           rows="5"
           maxlength="1200"
-          placeholder="Например: опыт в телеком-сфере, удобное время для звонка, ссылка на резюме или важные детали"
-        ></textarea>
+          placeholder={editorialCopy.placeholder_39}></textarea>
       </label>
 
       <label class="consent-line">
         <input type="checkbox" name="consent" required />
         <span>
-          Согласен на&nbsp;обработку персональных данных для связи по&nbsp;отклику и ознакомлен с
-          <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">политикой ПД</a>.
+          {editorialCopy.span_40}
+          <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer"
+            >{editorialCopy.a_41}</a
+          >.
         </span>
       </label>
 
-      <button type="submit" disabled={vacancies.length === 0}>Отправить отклик</button>
+      <button type="submit" disabled={vacancies.length === 0}>{editorialCopy.button_42}</button>
       <p class="form-note">
-        Отклик попадёт команде Kubtel. Если сейчас нет идеального совпадения, можно выбрать самую
-        близкую роль и&nbsp;рассказать о себе в&nbsp;комментарии.
+        {editorialCopy.p_43}
       </p>
     </form>
 
     <aside
       class="business-request-summary career-form-summary"
-      aria-label="Что будет после отклика"
+      aria-label={editorialCopy.aria_label_44}
     >
-      <h2>Дальше&nbsp;— живой разговор</h2>
+      <h2>{editorialCopy.h2_45}</h2>
       <p>
-        Мы смотрим, какая роль интересна, какой опыт уже есть и&nbsp;где человеку будет полезно
-        развиваться внутри команды.
+        {editorialCopy.p_46}
       </p>
       <ul class="business-mini-list">
-        <li>HR или руководитель направления связывается по телефону или e-mail</li>
-        <li>Можно уточнить график, задачи и ожидания по доходу</li>
-        <li>Даже если роль не совпала идеально, контакт останется у команды</li>
+        <li>{editorialCopy.li_47}</li>
+        <li>{editorialCopy.li_48}</li>
+        <li>{editorialCopy.li_49}</li>
       </ul>
     </aside>
   </section>
 </BaseLayout>
 
 <script>
+  import editorialCopy from "@content/copy/pages/careers.json";
+
   const careerForm = document.querySelector<HTMLFormElement>("[data-career-application-form]");
   const careerContact = document.querySelector<HTMLElement>("[data-career-contact]");
   const careerContacts = {
@@ -285,20 +288,26 @@ const employmentLabels: Record<JobEmploymentType, string> = {
     const existingStatus = form.querySelector<HTMLElement>("#career-form-status");
     const status = existingStatus ?? document.createElement("div");
     const name =
-      form.querySelector<HTMLInputElement>('input[name="name"]')?.value.trim() || "Кандидат";
+      form.querySelector<HTMLInputElement>('input[name="name"]')?.value.trim() ||
+      editorialCopy.message_50;
     const vacancy = form.querySelector<HTMLSelectElement>('select[name="vacancySlug"]');
-    const vacancyTitle = vacancy?.selectedOptions[0]?.textContent?.trim() || "выбранная вакансия";
+    const vacancyTitle =
+      vacancy?.selectedOptions[0]?.textContent?.trim() || editorialCopy.message_51;
 
     status.className = "form-status is-error";
     status.id = "career-form-status";
     status.setAttribute("role", "alert");
     status.setAttribute("tabindex", "-1");
     status.replaceChildren(
-      createCareerStatusLine("strong", "Отклик не отправлен с этого адреса."),
+      createCareerStatusLine("strong", editorialCopy.message_52),
       createCareerStatusLine("span", `${name}: ${vacancyTitle}.`),
       createCareerStatusLine(
         "span",
-        "Напишите на " + careerContacts.email + " или позвоните " + careerContacts.phone + "."
+        editorialCopy.message_53 +
+          careerContacts.email +
+          editorialCopy.message_54 +
+          careerContacts.phone +
+          "."
       )
     );
 

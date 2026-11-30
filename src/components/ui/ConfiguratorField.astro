@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/ui/ConfiguratorField.json";
 import type {
   ConfiguratorField,
   ConfiguratorFieldValue,
@@ -64,7 +65,7 @@ const helpLinkHref = field.helpLink ? getSitePath(field.helpLink.href) : undefin
               hidden={detail.choiceId !== defaultChoice?.id}
             >
               <p>{detail.description}</p>
-              <ul class="tag-list" aria-label="Подходит для">
+              <ul class="tag-list" aria-label={editorialCopy.aria_label_1}>
                 {detail.tags.map((tag) => (
                   <li>{tag}</li>
                 ))}

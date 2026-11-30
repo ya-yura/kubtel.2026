@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/components/sections/TelevisionContent.json";
 import AppLinks from "@components/sections/AppLinks.astro";
 import ChannelList from "@components/sections/ChannelList.astro";
 import OfferLinks from "@components/sections/OfferLinks.astro";
@@ -42,9 +43,9 @@ const documentsPanelId = `${tabsGroup}-documents`;
 <div class="television-content">
   <ServiceTabs
     items={[
-      { id: "about", label: "Об услуге и подключение" },
-      { id: "channels", label: "Список каналов" },
-      { id: "documents", label: "Приложения и оферты" }
+      { id: "about", label: editorialCopy.aboutTab },
+      { id: "channels", label: editorialCopy.channelsTab },
+      { id: "documents", label: editorialCopy.documentsTab }
     ]}
     group={tabsGroup}
     selected={selectedTab}
@@ -52,35 +53,32 @@ const documentsPanelId = `${tabsGroup}-documents`;
   <div class="service-tab-panels" data-tab-panel-group={tabsGroup}>
     <section id={aboutPanelId} data-tab-panel-id="about" class="section-pad service-content-panel">
       <div class="section-heading">
-        <p class="eyebrow">Как устроено</p>
-        <h2>Телевидение для абонентов домашнего интернета Kubtel</h2>
+        <p class="eyebrow">{editorialCopy.p_1}</p>
+        <h2>{editorialCopy.h2_2}</h2>
         <p>
-          Кубтел ТВ подключается вместе с домашним интернетом — отдельной услугой без интернета его
-          не продаём. Вы выбираете тариф и оборудование, видите цену, а затем оставляете заявку на
-          проверку адреса.
+          {editorialCopy.p_3}
         </p>
       </div>
       <div class="service-benefit-grid">
         <article>
-          <strong>177 каналов</strong>
-          <p>Новости, кино, спорт, детские и познавательные каналы в одном списке.</p>
+          <strong>{editorialCopy.strong_4}</strong>
+          <p>{editorialCopy.p_5}</p>
         </article>
         <article>
-          <strong>Один пакет</strong>
-          <p>Все доступные каналы собраны вместе — не нужно разбираться в десятках пакетов.</p>
+          <strong>{editorialCopy.strong_6}</strong>
+          <p>{editorialCopy.p_7}</p>
         </article>
         <article>
-          <strong>На вашем экране</strong>
-          <p>Smart TV, Android TV или приставка — выберите способ просмотра.</p>
+          <strong>{editorialCopy.strong_8}</strong>
+          <p>{editorialCopy.p_9}</p>
         </article>
       </div>
       <div id="tv-connect" class="tv-connect-block">
         <div class="section-pad service-inline-note">
-          <p class="eyebrow">Тариф и оборудование</p>
-          <h2>Соберите интернет и ТВ — цену увидите сразу</h2>
+          <p class="eyebrow">{editorialCopy.p_10}</p>
+          <h2>{editorialCopy.h2_11}</h2>
           <p>
-            Выберите скорость, роутер и способ просмотра. В расчёте сразу появятся ежемесячная плата
-            и разовые расходы.
+            {editorialCopy.p_12}
           </p>
         </div>
         <ServiceConfigurator
@@ -89,15 +87,15 @@ const documentsPanelId = `${tabsGroup}-documents`;
           singleService="internet"
           initialValues={{ "internet-plan": "internet-100", "internet-tv": true }}
           hideServicePanelTitle
-          configuratorEyebrow="Тариф с ТВ"
-          configuratorTitle="Домашний интернет + ТВ"
-          configuratorDescription="Телевидение доступно абонентам домашнего интернета Kubtel. Выберите подходящий тариф и оборудование — контакты появятся только на последнем шаге."
-          promiseTitle="Сначала увидите цену"
-          promiseDescription="Единый расчёт интернета, ТВ, оборудования и разовых платежей."
-          summaryNote="Окончательная возможность подключения и условия зависят от адреса."
-          leadTitle="Проверим подключение"
-          leadDescription="Оставьте телефон и, если удобно, адрес. Менеджер проверит техническую возможность, уточнит условия и предложит время подключения."
-          leadCta="Проверить подключение"
+          configuratorEyebrow={editorialCopy.configuratorEyebrow_22}
+          configuratorTitle={editorialCopy.configuratorTitle_23}
+          configuratorDescription={editorialCopy.configuratorDescription_24}
+          promiseTitle={editorialCopy.promiseTitle_25}
+          promiseDescription={editorialCopy.promiseDescription_26}
+          summaryNote={editorialCopy.summaryNote_27}
+          leadTitle={editorialCopy.leadTitle_28}
+          leadDescription={editorialCopy.leadDescription_29}
+          leadCta={editorialCopy.leadCta_30}
           actionResult={actionResult}
           staticPreview={staticPreview}
           formAction={formAction}
@@ -105,13 +103,13 @@ const documentsPanelId = `${tabsGroup}-documents`;
         />
         <section class="section-pad setup-steps">
           <div class="section-heading">
-            <p class="eyebrow">После расчёта</p>
-            <h2>Как подключиться</h2>
-            <p>Оставьте заявку — остальное уточним по адресу и выбранному оборудованию.</p>
+            <p class="eyebrow">{editorialCopy.p_13}</p>
+            <h2>{editorialCopy.h2_14}</h2>
+            <p>{editorialCopy.p_15}</p>
           </div>
           <ol>{catalog.tv.setupSteps.map((step) => <li>{step}</li>)}</ol>
           <div class="supported-devices">
-            <p class="eyebrow">Совместимые устройства</p>
+            <p class="eyebrow">{editorialCopy.p_16}</p>
             {catalog.tv.supportedDevices.map((device) => <span>{device}</span>)}
           </div>
         </section>
@@ -122,14 +120,14 @@ const documentsPanelId = `${tabsGroup}-documents`;
     </section>
     <section id={documentsPanelId} data-tab-panel-id="documents" class="section-pad resource-grid">
       <div class="section-heading resource-intro">
-        <p class="eyebrow">После подключения</p>
-        <h2>Приложение и документы для установки</h2>
+        <p class="eyebrow">{editorialCopy.p_17}</p>
+        <h2>{editorialCopy.h2_18}</h2>
         <p>
-          Выберите платформу для просмотра и заранее ознакомьтесь с официальными условиями услуги.
+          {editorialCopy.p_19}
         </p>
       </div>
-      <AppLinks links={catalog.tv.appLinks} title="Установить Кубтел ТВ" />
-      <OfferLinks links={catalog.tv.offers} title="Документы и условия" />
+      <AppLinks links={catalog.tv.appLinks} title={editorialCopy.title_20} />
+      <OfferLinks links={catalog.tv.offers} title={editorialCopy.title_21} />
     </section>
   </div>
 </div>

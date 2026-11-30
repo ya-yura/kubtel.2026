@@ -1,3 +1,5 @@
+import editorialCopy from "@content/copy/lib/leads/business-schema.json";
+
 import { z } from "astro/zod";
 import { hasHoneypotValue, isSuspiciousSubmitSpeed, normalizePhone } from "@lib/leads/schema";
 
@@ -44,28 +46,25 @@ const nullableNumber = z.preprocess((value) => {
 
 const businessLeadBaseSchema = z.object({
   companyName: z
-    .preprocess(
-      (value) => value ?? "",
-      z.string().trim().max(160, "Название компании слишком длинное")
-    )
-    .transform((value) => (value ? value : "Компания не указана")),
+    .preprocess((value) => value ?? "", z.string().trim().max(160, editorialCopy.data_1))
+    .transform((value) => (value ? value : editorialCopy.data_2)),
   contactPerson: z
-    .preprocess((value) => value ?? "", z.string().trim().max(120, "Имя слишком длинное"))
-    .transform((value) => (value ? value : "Контакт не указан")),
+    .preprocess((value) => value ?? "", z.string().trim().max(120, editorialCopy.data_3))
+    .transform((value) => (value ? value : editorialCopy.data_4)),
   phone: z
-    .string("Укажите телефон")
+    .string(editorialCopy.phoneRequired)
     .trim()
-    .min(5, "Укажите телефон")
-    .max(32, "Телефон слишком длинный")
+    .min(5, editorialCopy.phoneRequired)
+    .max(32, editorialCopy.data_7)
     .transform(normalizePhone)
-    .refine((phone) => phonePattern.test(phone), "Укажите телефон в международном формате"),
+    .refine((phone) => phonePattern.test(phone), editorialCopy.data_8),
   mobilePhone: nullableText(32),
   preferredContact: optionalText(80),
   email: nullableText(120),
   inn: nullableText(12),
   segment: optionalText(80),
   officeProfile: optionalText(40),
-  service: requiredText(80, "Выберите услугу"),
+  service: requiredText(80, editorialCopy.data_9),
   city: optionalText(200),
   address: nullableText(240),
   urgency: z.enum(["planning", "30_days", "7_days", "asap"]).default("planning"),
@@ -86,7 +85,7 @@ export const businessLeadFormSchema = businessLeadBaseSchema.superRefine((input,
   if (!generalInquiryTopics.has(input.service) && !input.address) {
     context.addIssue({
       code: "custom",
-      message: "Укажите город или адрес объекта",
+      message: editorialCopy.data_10,
       path: ["address"]
     });
   }

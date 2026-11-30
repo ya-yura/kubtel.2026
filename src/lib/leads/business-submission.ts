@@ -1,5 +1,7 @@
+import editorialCopy from "@content/copy/lib/leads/business-submission.json";
+
 import { createHash } from "node:crypto";
-import { SITE } from "@config/site";
+import { getBudgetLeadEmail, getSalesLeadEmail } from "@lib/integrations/lead-recipients";
 import {
   scoreBusinessLead,
   type BusinessLeadPriority,
@@ -47,7 +49,7 @@ export type BusinessLeadSubmission = {
   routing: {
     pipeline: "b2b" | "b2g" | "operators" | "datacenter";
     department: "business_sales" | "b2g" | "partner_sales" | "noc";
-    recipientEmail: typeof SITE.businessEmail | typeof SITE.budgetEmail;
+    recipientEmail: string;
     priority: BusinessLeadPriority;
     slaResponseMinutes: number;
   };
@@ -160,11 +162,10 @@ function getUnknownItems(input: BusinessLeadFormInput): string[] {
 }
 
 function buildConfigurationSummary(input: BusinessLeadFormInput): string {
-  const baseSummary =
-    input.configurationSummary || input.message || "Индивидуальный расчёт по B2B-заявке";
+  const baseSummary = input.configurationSummary || input.message || editorialCopy.data_1;
   const contactDetails = [
-    input.preferredContact ? `предпочтительный канал связи: ${input.preferredContact}` : "",
-    input.mobilePhone ? `мобильный телефон: ${input.mobilePhone}` : ""
+    input.preferredContact ? `${editorialCopy.data_2}${input.preferredContact}` : "",
+    input.mobilePhone ? `${editorialCopy.data_3}${input.mobilePhone}` : ""
   ].filter(Boolean);
 
   if (contactDetails.length === 0) {
@@ -183,7 +184,7 @@ function getRouting(
     return {
       pipeline: "b2g",
       department: "b2g",
-      recipientEmail: SITE.budgetEmail,
+      recipientEmail: getBudgetLeadEmail(),
       priority: "urgent",
       slaResponseMinutes: 30
     };
@@ -193,7 +194,7 @@ function getRouting(
     return {
       pipeline: "operators",
       department: "partner_sales",
-      recipientEmail: SITE.businessEmail,
+      recipientEmail: getSalesLeadEmail(),
       priority,
       slaResponseMinutes: priority === "urgent" ? 30 : 120
     };
@@ -203,7 +204,7 @@ function getRouting(
     return {
       pipeline: "datacenter",
       department: "business_sales",
-      recipientEmail: SITE.businessEmail,
+      recipientEmail: getSalesLeadEmail(),
       priority,
       slaResponseMinutes: priority === "urgent" ? 30 : 120
     };
@@ -212,7 +213,7 @@ function getRouting(
   return {
     pipeline: "b2b",
     department: "business_sales",
-    recipientEmail: SITE.businessEmail,
+    recipientEmail: getSalesLeadEmail(),
     priority,
     slaResponseMinutes: priority === "urgent" ? 30 : 180
   };

@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/support.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import FaqList from "@components/sections/FaqList.astro";
 import SupportPathways from "@components/sections/SupportPathways.astro";
@@ -11,16 +12,16 @@ const pageSchema = buildFaqSchema(faqItems, "/support/");
 ---
 
 <BaseLayout
-  title="Поддержка и FAQ"
-  description="Поддержка Kubtel: живое обращение, понятные условия, бесплатный доверительный платёж и добровольная блокировка до полугода."
+  title={editorialCopy.title_1}
+  description={editorialCopy.description_2}
   canonicalPath="/support/"
   schema={pageSchema}
 >
   <PageIntro
     class="compact-intro"
-    eyebrow="Поддержка"
-    title="Контакты поддержки и ответы по услугам"
-    description="Позвоните напрямую, напишите в поддержку или найдите короткий ответ по частому вопросу."
+    eyebrow={editorialCopy.eyebrow_3}
+    title={editorialCopy.title_4}
+    description={editorialCopy.description_5}
   />
   <SupportPathways />
   <FaqList items={faqItems} />

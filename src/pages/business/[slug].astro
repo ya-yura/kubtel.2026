@@ -1,4 +1,5 @@
 ---
+import editorialCopy from "@content/copy/pages/business/slug.json";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import BusinessCalculator from "@components/sections/BusinessCalculator.astro";
 import TelephonyCalculatorGroup from "@components/sections/TelephonyCalculatorGroup.astro";
@@ -82,8 +83,8 @@ const calculatorConfig = isService ? getBusinessCalculatorConfig(entry.slug) : u
 const visual = isGovernmentSegment
   ? {
       ...getBusinessVisual("datacenter-access"),
-      label: "Сектор B2G",
-      caption: "Каналы, резервирование и расчёт по задаче государственного учреждения."
+      label: editorialCopy.data_1,
+      caption: editorialCopy.data_2
     }
   : getBusinessVisual(entry.slug);
 const segmentServices =
@@ -98,120 +99,105 @@ const b2gEmail = SITE.budgetEmail;
 const b2gPhoneDisplay = SITE.budgetPhone;
 const b2gPhoneHref = getPhoneHref(SITE.budgetPhone);
 const b2gRequestPath = `/business/request/?segment=b2g&service=b2g-consultation&configurationSummary=${encodeURIComponent(
-  "Прошу заказать обратный звонок сотрудника сектора B2G."
+  editorialCopy.data_3
 )}`;
 const b2gMailHref = `mailto:${b2gEmail}?subject=${encodeURIComponent(
-  "B2G: запрос государственного заказчика"
-)}&body=${encodeURIComponent("Здравствуйте. Просим связаться по вопросу услуг связи для государственного заказчика.")}`;
+  editorialCopy.data_4
+)}&body=${encodeURIComponent(editorialCopy.data_5)}`;
 const segmentRequestPath = `/business/request/?segment=${routeSlug}`;
 const segmentContactEmail = isGovernmentSegment ? SITE.budgetEmail : SITE.businessEmail;
 const segmentContactPhone = isGovernmentSegment ? SITE.budgetPhone : SITE.businessPhone;
 const segmentContactHref = getPhoneHref(segmentContactPhone);
 const segmentTariffLabel = isGovernmentSegment
-  ? "Стоимость формируется по закупочной процедуре и техническому заданию"
+  ? editorialCopy.data_6
   : routeSlug === "b2o"
-    ? "Партнёрский расчёт по площадке, портам и ёмкости"
-    : "Индивидуальный тариф по адресу и составу услуг";
-const b2gLaws = [
-  'Федеральный закон "О контрактной системе в сфере закупок товаров, работ, услуг для обеспечения государственных и муниципальных нужд" от 05.04.2013 N 44-ФЗ',
-  'Федеральный закон "О закупках товаров, работ, услуг отдельными видами юридических лиц" от 18.07.2011 N 223-ФЗ'
-];
+    ? editorialCopy.data_7
+    : editorialCopy.data_8;
+const b2gLaws = [editorialCopy.data_9, editorialCopy.data_10];
 const b2gPlatforms = [
-  "АГЗ РТ",
-  "Электронная торговая площадка «Фабрикант»",
-  "АО «РАД»",
-  "РТС-тендер",
-  "ЭТП ТЭК-Торг",
-  "АО «Сбербанк-АСТ»",
-  "РОСЭЛТОРГ (АО «ЕЭТП»)",
-  "ЭТП Газпромбанк",
-  "АСТ ГОЗ",
-  "ЕАТ.РФ («Березка»)"
+  editorialCopy.data_11,
+  editorialCopy.data_12,
+  editorialCopy.data_13,
+  editorialCopy.data_14,
+  editorialCopy.data_15,
+  editorialCopy.data_16,
+  editorialCopy.data_17,
+  editorialCopy.data_18,
+  editorialCopy.data_19,
+  editorialCopy.data_20
 ];
 const b2gServiceScenarios = [
   {
-    title: "Интернет для учреждения",
-    text: "Подключение, перенос услуги при переезде, увеличение скорости и проверка технической возможности."
+    title: editorialCopy.data_21,
+    text: editorialCopy.data_22
   },
   {
-    title: "Резервирование интернета",
-    text: "Обсуждаем резервный канал для критичных объектов, если это возможно технически и бюджетно."
+    title: editorialCopy.data_23,
+    text: editorialCopy.data_24
   },
   {
-    title: "Телефония и ВАТС",
-    text: "Помогаем разобрать телефонию, количество разговоров, номера, оборудование и запись разговоров."
+    title: editorialCopy.data_25,
+    text: editorialCopy.data_26
   },
   {
-    title: "Hot-spot и ЛВС",
-    text: "Можно обсудить публичный Wi-Fi с авторизацией, оборудование, настройку и организацию рабочих мест."
+    title: editorialCopy.data_27,
+    text: editorialCopy.data_28
   }
 ];
 const b2gFaq = [
   {
-    question: "Работает ли КУБАНЬ-ТЕЛЕКОМ по 44-ФЗ и 223-ФЗ?",
-    answer:
-      "Да. Компания оказывает услуги связи государственным заказчикам в рамках 44-ФЗ и 223-ФЗ, зарегистрирована в ЕИС и аккредитована на федеральных ЭТП."
+    question: editorialCopy.data_29,
+    answer: editorialCopy.data_30
   },
   {
-    question: "Можно ли получить лицензии?",
-    answer:
-      "Да, лицензии и реквизиты нужно запрашивать у сотрудника сектора B2G. Перед публикацией номера лицензий и реквизиты требуют отдельной сверки."
+    question: editorialCopy.data_31,
+    answer: editorialCopy.data_32
   },
   {
-    question: "Как быстро будет обратная связь?",
-    answer:
-      "Заявка с сайта маркируется как B2G; целевой ориентир первичной обратной связи - до 30 минут в рабочее время."
+    question: editorialCopy.data_33,
+    answer: editorialCopy.data_34
   }
 ];
 const colocationFaq = [
   {
-    question: "Где разместить сервер в Краснодаре?",
-    answer:
-      "В ЦОД Kubtel можно разместить серверное оборудование в стойке с согласованными параметрами юнитов, питания, интернет-канала и доступа к площадке."
+    question: editorialCopy.data_35,
+    answer: editorialCopy.data_36
   },
   {
-    question: "Что входит в расчёт размещения оборудования?",
-    answer:
-      "Калькулятор учитывает юниты, мощность питания, интернет, IPv4 и удалённый доступ. Разовый платёж за первичное размещение показывается отдельно."
+    question: editorialCopy.data_37,
+    answer: editorialCopy.data_38
   },
   {
-    question: "Можно ли приехать к оборудованию?",
-    answer:
-      "Да, плановый визит оформляется отдельной заявкой с площадкой, датой, длительностью и описанием работ; обычно её подают не менее чем за 24 часа."
+    question: editorialCopy.data_39,
+    answer: editorialCopy.data_40
   }
 ];
 const hotspotFaq = [
   {
-    question: "Сколько стоит гостевой Wi‑Fi Hotspot?",
-    answer:
-      "Тариф «Базовый» стоит 2 000 ₽ в месяц, «Стандарт» — 3 000 ₽, «Премиум» — 3 500 ₽. Состав функций у каждого тарифа отличается."
+    question: editorialCopy.data_41,
+    answer: editorialCopy.data_42
   },
   {
-    question: "Какие способы авторизации можно подключить?",
-    answer:
-      "Во всех тарифах доступна авторизация по звонку. В «Стандарт» и «Премиум» входит пакет из 100 SMS, а «Премиум» также поддерживает вход по ваучеру."
+    question: editorialCopy.data_43,
+    answer: editorialCopy.data_44
   },
   {
-    question: "Можно ли оформить страницу входа в стиле компании?",
-    answer:
-      "Да, в тарифы входит брендированная стартовая страница. В заявке укажите название компании и пожелания к оформлению."
+    question: editorialCopy.data_45,
+    answer: editorialCopy.data_46
   }
 ];
 const virtualizationFaq = [
   {
-    question: "Чем VPS/VDS отличается от виртуального рабочего места VDI?",
-    answer:
-      "VPS/VDS — виртуальный сервер для размещения приложений и сервисов компании. VDI — готовое виртуальное рабочее место, к которому сотрудник подключается удалённо."
+    question: editorialCopy.data_47,
+    answer: editorialCopy.data_48
   },
   {
-    question: "Можно ли подобрать сервер для 1С или CRM?",
-    answer:
-      "Да. При заявке укажите используемую систему, число пользователей и ожидаемую нагрузку — специалисты уточнят конфигурацию VPS/VDS."
+    question: editorialCopy.data_49,
+    answer: editorialCopy.data_50
   },
   {
-    question: "Какой профиль у виртуального рабочего места?",
-    answer:
-      "Базовый профиль VDI включает 2 ядра, 4 ГБ оперативной памяти и 50 ГБ HDD. Другие параметры и состав программ обсуждаются при подборе."
+    question: editorialCopy.data_51,
+    answer: editorialCopy.data_52
   }
 ];
 const entryRequestPath = isGovernmentSegment
@@ -226,22 +212,22 @@ const segmentRouteItems = [
   {
     slug: "b2b",
     label: "B2B",
-    title: "Для бизнеса",
-    summary: "Интернет, телефония и решения для бизнеса",
+    title: editorialCopy.data_53,
+    summary: editorialCopy.data_54,
     href: getBusinessSegmentPath("b2b")
   },
   {
     slug: "b2g",
     label: "B2G",
-    title: "Для государства",
-    summary: "Закупки, документы и связь учреждений",
+    title: editorialCopy.data_55,
+    summary: editorialCopy.data_56,
     href: getBusinessSegmentPath("b2g")
   },
   {
     slug: "b2o",
     label: "B2O",
-    title: "Для операторов",
-    summary: "ЦОД, связность и партнёрские условия",
+    title: editorialCopy.data_57,
+    summary: editorialCopy.data_58,
     href: getBusinessSegmentPath("b2o")
   }
 ];
@@ -253,7 +239,7 @@ function getSegmentServiceHref(service: BusinessService): string {
 }
 
 function getSegmentServiceCta(service: BusinessService): string {
-  return getBusinessCalculatorConfig(service.slug) ? "Открыть калькулятор" : service.ctaLabel;
+  return getBusinessCalculatorConfig(service.slug) ? editorialCopy.data_59 : service.ctaLabel;
 }
 
 function getB2GScenarioHref(title: string, text: string): string {
@@ -337,7 +323,7 @@ const pageSchema: JsonLdObject = isService
       },
       areaServed: {
         "@type": "AdministrativeArea",
-        name: "Краснодар и Краснодарский край"
+        name: editorialCopy.data_60
       }
     }
   : {
@@ -359,17 +345,16 @@ const pageSchema: JsonLdObject = isService
     <section class="page-intro section-pad business-page-intro visual-intro">
       <div>
         <p class="eyebrow">
-          {isService ? "Услуга для организаций" : `${routeSlug.toUpperCase()} · отдельный маршрут`}
+          {
+            isService
+              ? editorialCopy.label_61
+              : `${routeSlug.toUpperCase()}${editorialCopy.label_164}`
+          }
         </p>
         <h1>{entry.title}</h1>
         {
           isService && entry.slug === "telephony" ? (
-            <p>
-              Вы можете рассчитать необходимую услугу телефонии при помощи наших калькуляторов.
-              Также Вы можете описать что Вам нужно (сколько сотрудников звонит, сколько разговоров
-              идёт одновременно, нужны ли дополнительные номера, ВАТС и запись разговоров) и наши
-              менеджеры подберут и предложат необходимую услугу.
-            </p>
+            <p>{editorialCopy.p_62}</p>
           ) : (
             <p>{isService ? entry.businessBenefit : entry.summary}</p>
           )
@@ -382,13 +367,13 @@ const pageSchema: JsonLdObject = isService
                   class="card-action"
                   href={getSitePath("/business/?calculator=telephony#business-calculators")}
                 >
-                  Открыть калькулятор
+                  {editorialCopy.a_63}
                 </a>
                 <a
                   class="business-link"
                   href={getSitePath("/business/request/?segment=legal&service=telephony")}
                 >
-                  Описать задачу и оставить заявку
+                  {editorialCopy.a_64}
                 </a>
               </>
             ) : (
@@ -397,15 +382,15 @@ const pageSchema: JsonLdObject = isService
               </a>
             )
           }
-          <a class="business-link" href={getSitePath("/business/")}>Все бизнес-услуги</a>
+          <a class="business-link" href={getSitePath("/business/")}>{editorialCopy.a_65}</a>
         </div>
       </div>
       {
         isGovernmentSegment ? (
-          <aside class="b2g-hero-contact" aria-label="Прямые контакты сектора B2G">
+          <aside class="b2g-hero-contact" aria-label={editorialCopy.aria_label_66}>
             <div class="b2g-hero-contact__top">
               <div class="b2g-hero-contact__content">
-                <p>Без переадресации: напишите или позвоните сотруднику сектора.</p>
+                <p>{editorialCopy.p_67}</p>
               </div>
               <div class="b2g-hero-contact__emblem">
                 <img src={getSitePath("/b2g-emblem.svg")} alt="" width="180" height="180" />
@@ -413,10 +398,10 @@ const pageSchema: JsonLdObject = isService
             </div>
             <div class="b2g-hero-contact__actions">
               <a class="card-action" href={b2gMailHref}>
-                Написать на {b2gEmail}
+                {editorialCopy.a_68} {b2gEmail}
               </a>
               <a class="business-phone-card" href={b2gPhoneHref}>
-                Позвонить {b2gPhoneDisplay}
+                {editorialCopy.a_69} {b2gPhoneDisplay}
               </a>
             </div>
           </aside>
@@ -430,8 +415,8 @@ const pageSchema: JsonLdObject = isService
       isService && entry.slug !== "telephony" ? (
         <section class="section-pad business-detail-grid">
           <article class="business-detail-card">
-            <p class="eyebrow">Что входит</p>
-            <h2>Параметры для расчёта</h2>
+            <p class="eyebrow">{editorialCopy.p_70}</p>
+            <h2>{editorialCopy.h2_71}</h2>
             <ul class="business-mini-list">
               {entry.options.map((option) => (
                 <li>{option}</li>
@@ -439,8 +424,8 @@ const pageSchema: JsonLdObject = isService
             </ul>
           </article>
           <article class="business-detail-card">
-            <p class="eyebrow">Конфигуратор</p>
-            <h2>Что спросим в&nbsp;заявке</h2>
+            <p class="eyebrow">{editorialCopy.p_72}</p>
+            <h2>{editorialCopy.h2_73}</h2>
             <ul class="business-mini-list">
               {entry.calculatorFields.map((field) => (
                 <li>{field}</li>
@@ -448,8 +433,8 @@ const pageSchema: JsonLdObject = isService
             </ul>
           </article>
           <article class="business-detail-card">
-            <p class="eyebrow">Доказательства</p>
-            <h2>Статусы фактов</h2>
+            <p class="eyebrow">{editorialCopy.p_74}</p>
+            <h2>{editorialCopy.h2_75}</h2>
             <div class="business-proof-list">
               {entry.proofPoints.map((proof) => (
                 <span>
@@ -464,18 +449,18 @@ const pageSchema: JsonLdObject = isService
       ) : !isService ? (
         <section class="section-pad business-detail-grid">
           <article class="business-detail-card">
-            <p class="eyebrow">Решение</p>
-            <h2>Полный комплекс услуг</h2>
+            <p class="eyebrow">{editorialCopy.p_76}</p>
+            <h2>{editorialCopy.h2_77}</h2>
             <p>{entry.pain}</p>
           </article>
           <article class="business-detail-card">
-            <p class="eyebrow">Сценарий</p>
-            <h2>Когда выбирают нас?</h2>
+            <p class="eyebrow">{editorialCopy.p_78}</p>
+            <h2>{editorialCopy.h2_79}</h2>
             <p>{entry.trigger}</p>
           </article>
           <article class="business-detail-card">
-            <p class="eyebrow">Заявка</p>
-            <h2>Что указать в заявке?</h2>
+            <p class="eyebrow">{editorialCopy.p_80}</p>
+            <h2>{editorialCopy.h2_81}</h2>
             <ul class="business-mini-list">
               {entry.fields.map((field) => (
                 <li>{field}</li>
@@ -490,41 +475,31 @@ const pageSchema: JsonLdObject = isService
       isService && entry.slug === "colocation" && (
         <section class="section-pad colocation-seo-section" aria-labelledby="colocation-seo-title">
           <div class="section-heading">
-            <p class="eyebrow">ЦОД в Краснодаре</p>
-            <h2 id="colocation-seo-title">Разместить сервер и оборудование в ЦОД Kubtel</h2>
-            <p>
-              Подберите объём стойки и параметры инфраструктуры онлайн. Если готовой конфигурации
-              недостаточно, передайте задачу инженеру: проверим оборудование, питание, связность и
-              регламент доступа до подтверждения заявки.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_82}</p>
+            <h2 id="colocation-seo-title">{editorialCopy.h2_83}</h2>
+            <p>{editorialCopy.p_84}</p>
           </div>
           <div class="business-card-grid">
             <article class="business-card">
-              <span class="service-category">Инфраструктура</span>
-              <h3>Серверная площадка</h3>
-              <p>Размещение оборудования в контролируемом ЦОД вместо офисной серверной.</p>
+              <span class="service-category">{editorialCopy.span_85}</span>
+              <h3>{editorialCopy.h3_86}</h3>
+              <p>{editorialCopy.p_87}</p>
             </article>
             <article class="business-card">
-              <span class="service-category">Расчёт</span>
-              <h3>Понятная стоимость</h3>
-              <p>
-                Ежемесячная плата и первичное размещение разделены, а неизвестные позиции уходят в
-                индивидуальный расчёт.
-              </p>
+              <span class="service-category">{editorialCopy.span_88}</span>
+              <h3>{editorialCopy.h3_89}</h3>
+              <p>{editorialCopy.p_90}</p>
             </article>
             <article class="business-card">
-              <span class="service-category">Доступ</span>
-              <h3>Регламентные визиты</h3>
-              <p>
-                Плановые работы оформляются отдельной заявкой с датой, длительностью и описанием
-                работ.
-              </p>
+              <span class="service-category">{editorialCopy.span_91}</span>
+              <h3>{editorialCopy.h3_92}</h3>
+              <p>{editorialCopy.p_93}</p>
               <a class="business-link" href={getSitePath("/business/datacenter-access/")}>
-                Оформить доступ в ЦОД
+                {editorialCopy.a_94}
               </a>
             </article>
           </div>
-          <div class="business-faq-grid" aria-label="Вопросы о размещении оборудования">
+          <div class="business-faq-grid" aria-label={editorialCopy.aria_label_95}>
             {colocationFaq.map((item) => (
               <article>
                 <h3>{item.question}</h3>
@@ -540,22 +515,21 @@ const pageSchema: JsonLdObject = isService
       isService && entry.slug === "hotspot" && (
         <section class="section-pad colocation-seo-section" aria-labelledby="hotspot-details-title">
           <div class="section-heading">
-            <p class="eyebrow">Гостевой Wi‑Fi в Краснодаре</p>
-            <h2 id="hotspot-details-title">Hotspot для кафе, магазинов и других публичных точек</h2>
-            <p>
-              Hotspot создаёт отдельный сценарий доступа в интернет для посетителей. Можно выбрать
-              способ входа, показать брендированную страницу, а в подходящих тарифах — настроить
-              SMS-авторизацию, рекламный баннер и переход на страницу компании.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_96}</p>
+            <h2 id="hotspot-details-title">{editorialCopy.h2_97}</h2>
+            <p>{editorialCopy.p_98}</p>
           </div>
           <div class="hotspot-plan-grid">
             {hotspotPlans.map((plan) => (
               <article class="business-card">
-                <span class="service-category">Hotspot</span>
-                <h3>Тариф «{plan.title}»</h3>
+                <span class="service-category">{editorialCopy.span_99}</span>
+                <h3>
+                  {editorialCopy.h3_100}
+                  {plan.title}»
+                </h3>
                 <p class="hotspot-plan-price">
                   <strong>{formatRubles(plan.monthlyPrice)}</strong>
-                  <span>в месяц</span>
+                  <span>{editorialCopy.span_101}</span>
                 </p>
                 <ul class="business-mini-list">
                   {plan.features.map((feature) => (
@@ -565,24 +539,20 @@ const pageSchema: JsonLdObject = isService
                 <a
                   class="card-action"
                   href={getSitePath(
-                    `/business/request/?segment=legal&service=hotspot&monthlyEstimate=${plan.monthlyPrice}&configurationSummary=${encodeURIComponent(`Hotspot, тариф ${plan.title} — ${formatRubles(plan.monthlyPrice)} в месяц.`)}`
+                    `/business/request/?segment=legal&service=hotspot&monthlyEstimate=${plan.monthlyPrice}&configurationSummary=${encodeURIComponent(`${editorialCopy.hotspotRequestPrefix}${plan.title} — ${formatRubles(plan.monthlyPrice)}${editorialCopy.hotspotRequestSuffix}`)}`
                   )}
                 >
-                  Оставить заявку
+                  {editorialCopy.a_102}
                 </a>
               </article>
             ))}
           </div>
           <div class="section-heading is-tight">
-            <p class="eyebrow">Подключение</p>
-            <h2>Что указать для подбора Hotspot</h2>
-            <p>
-              Сообщите адрес и тип объекта, сколько публичных зон Wi‑Fi нужно подключить, и какой
-              сценарий важен: вход по звонку, SMS или ваучеру, брендирование, показ рекламы или
-              перенаправление. Специалист поможет выбрать тариф и уточнит условия подключения.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_103}</p>
+            <h2>{editorialCopy.h2_104}</h2>
+            <p>{editorialCopy.p_105}</p>
           </div>
-          <div class="business-faq-grid" aria-label="Частые вопросы о Hotspot">
+          <div class="business-faq-grid" aria-label={editorialCopy.aria_label_106}>
             {hotspotFaq.map((item) => (
               <article>
                 <h3>{item.question}</h3>
@@ -601,62 +571,46 @@ const pageSchema: JsonLdObject = isService
           aria-labelledby="virtualization-details-title"
         >
           <div class="section-heading">
-            <p class="eyebrow">Виртуальная инфраструктура</p>
-            <h2 id="virtualization-details-title">Серверы и рабочие места в виртуальной среде</h2>
-            <p>
-              Для бизнес-задач Kubtel предлагает два формата: VPS/VDS, чтобы запускать серверные
-              приложения, и VDI, чтобы предоставить сотрудникам удалённые рабочие места. Параметры
-              подбираются по задачам компании и числу пользователей.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_107}</p>
+            <h2 id="virtualization-details-title">{editorialCopy.h2_108}</h2>
+            <p>{editorialCopy.p_109}</p>
           </div>
           <div class="business-card-grid">
             <article class="business-card">
-              <span class="service-category">VPS/VDS</span>
-              <h3>Виртуальный сервер для 1С, CRM и приложений</h3>
-              <p>
-                Разместите бизнес-систему на виртуальном сервере без покупки собственного
-                оборудования. При подборе учитываются операционная система, процессор, память,
-                диски, IP-адреса и требования к резервному копированию.
-              </p>
+              <span class="service-category">{editorialCopy.span_110}</span>
+              <h3>{editorialCopy.h3_111}</h3>
+              <p>{editorialCopy.p_112}</p>
               <a
                 class="card-action"
                 href={getSitePath("/business/?calculator=vps#business-calculators")}
               >
-                Рассчитать VPS/VDS
+                {editorialCopy.a_113}
               </a>
             </article>
             <article class="business-card">
-              <span class="service-category">VDI</span>
-              <h3>Виртуальное рабочее место сотрудника</h3>
-              <p>
-                Базовый профиль включает 2 ядра, 4 ГБ оперативной памяти и 50 ГБ HDD. Сотрудники
-                могут подключаться к рабочей среде удалённо; состав программ и дополнительные
-                требования нужно указать в заявке.
-              </p>
+              <span class="service-category">{editorialCopy.span_114}</span>
+              <h3>{editorialCopy.h3_115}</h3>
+              <p>{editorialCopy.p_116}</p>
               <a
                 class="card-action"
                 href={getSitePath("/business/request/?segment=legal&service=vdi")}
               >
-                Запросить VDI
+                {editorialCopy.a_117}
               </a>
             </article>
           </div>
           <div class="section-heading is-tight">
-            <p class="eyebrow">Подбор конфигурации</p>
-            <h2>Что сообщить для расчёта</h2>
-            <p>
-              Опишите приложения или рабочие сценарии, число пользователей, требования к ресурсам и
-              способу доступа. Для VPS/VDS можно начать с калькулятора, а для VDI — оставить заявку
-              с числом рабочих мест и нужными программами.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_118}</p>
+            <h2>{editorialCopy.h2_119}</h2>
+            <p>{editorialCopy.p_120}</p>
             <a
               class="business-link"
               href={getSitePath("/business/request/?segment=legal&service=virtualization")}
             >
-              Запросить подбор виртуализации
+              {editorialCopy.a_121}
             </a>
           </div>
-          <div class="business-faq-grid" aria-label="Частые вопросы о виртуализации">
+          <div class="business-faq-grid" aria-label={editorialCopy.aria_label_122}>
             {virtualizationFaq.map((item) => (
               <article>
                 <h3>{item.question}</h3>
@@ -673,7 +627,7 @@ const pageSchema: JsonLdObject = isService
         <>
           <section
             class="section-pad business-segment-switcher-section"
-            aria-label="Разделы для организаций"
+            aria-label={editorialCopy.aria_label_123}
           >
             <nav class="business-segment-switcher">
               {segmentRouteItems.map((item) => (
@@ -697,13 +651,11 @@ const pageSchema: JsonLdObject = isService
             <>
               <section class="section-pad business-segment-workspace" id="segment-services">
                 <div class="section-heading">
-                  <p class="eyebrow">Маршрут {routeSlug.toUpperCase()}</p>
-                  <h2>Услуги, расчёт и заявка в одном разделе</h2>
-                  <p>
-                    Начните с нужной услуги, откройте параметры и передайте готовую конфигурацию
-                    менеджеру. Если точный состав пока неизвестен, оставьте короткую заявку —
-                    поможем собрать решение.
+                  <p class="eyebrow">
+                    {editorialCopy.p_124} {routeSlug.toUpperCase()}
                   </p>
+                  <h2>{editorialCopy.h2_125}</h2>
+                  <p>{editorialCopy.p_126}</p>
                 </div>
 
                 <div class="business-card-grid business-segment-service-grid">
@@ -726,8 +678,8 @@ const pageSchema: JsonLdObject = isService
 
                 <div class="business-segment-utility-grid">
                   <article class="business-detail-card">
-                    <p class="eyebrow">Тарифы и расчёт</p>
-                    <h3>Состав под вашу задачу</h3>
+                    <p class="eyebrow">{editorialCopy.p_127}</p>
+                    <h3>{editorialCopy.h3_128}</h3>
                     <p>{segmentTariffLabel}.</p>
                     <a
                       class="business-link"
@@ -737,15 +689,15 @@ const pageSchema: JsonLdObject = isService
                           : segmentRequestPath
                       )}
                     >
-                      {segmentCalculatorService ? "Перейти к быстрому расчёту" : "Запросить расчёт"}
+                      {segmentCalculatorService ? editorialCopy.label_129 : editorialCopy.label_130}
                     </a>
                   </article>
                   <article class="business-detail-card">
-                    <p class="eyebrow">Контакты</p>
-                    <h3>Прямой канал для {routeSlug.toUpperCase()}</h3>
-                    <p>
-                      Сообщите адрес, площадку или задачу — специалист продолжит с нужного места.
-                    </p>
+                    <p class="eyebrow">{editorialCopy.p_131}</p>
+                    <h3>
+                      {editorialCopy.h3_132} {routeSlug.toUpperCase()}
+                    </h3>
+                    <p>{editorialCopy.p_133}</p>
                     <div class="business-segment-contact-links">
                       <a class="business-phone-card" href={segmentContactHref}>
                         {segmentContactPhone}
@@ -756,13 +708,11 @@ const pageSchema: JsonLdObject = isService
                     </div>
                   </article>
                   <article class="business-detail-card">
-                    <p class="eyebrow">Заявка</p>
-                    <h3>Ответ без лишней переадресации</h3>
-                    <p>
-                      Форма уже знает выбранный сегмент и передаст обращение ответственному отделу.
-                    </p>
+                    <p class="eyebrow">{editorialCopy.p_134}</p>
+                    <h3>{editorialCopy.h3_135}</h3>
+                    <p>{editorialCopy.p_136}</p>
                     <a class="card-action" href={getSitePath(segmentRequestPath)}>
-                      Оставить заявку
+                      {editorialCopy.a_137}
                     </a>
                   </article>
                 </div>
@@ -784,18 +734,15 @@ const pageSchema: JsonLdObject = isService
       isGovernmentSegment && (
         <section class="section-pad b2g-procurement-section" id="b2g">
           <div class="section-heading">
-            <p class="eyebrow">B2G</p>
-            <h2>Для государственных заказчиков</h2>
-            <p>
-              КУБАНЬ-ТЕЛЕКОМ оказывает услуги связи юридическим лицам - государственным заказчикам:
-              федеральным и муниципальным бюджетным учреждениям.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_138}</p>
+            <h2>{editorialCopy.h2_139}</h2>
+            <p>{editorialCopy.p_140}</p>
           </div>
 
           <div class="b2g-framework-grid">
             <article class="business-detail-card b2g-law-card">
-              <p class="eyebrow">Закупочная база</p>
-              <h3>Работаем в рамках 44-ФЗ и 223-ФЗ</h3>
+              <p class="eyebrow">{editorialCopy.p_141}</p>
+              <h3>{editorialCopy.h3_142}</h3>
               <ul class="business-mini-list">
                 {b2gLaws.map((law) => (
                   <li>{law}</li>
@@ -804,14 +751,10 @@ const pageSchema: JsonLdObject = isService
             </article>
 
             <article class="business-detail-card b2g-platform-card">
-              <p class="eyebrow">ЕИС и ЭТП</p>
-              <h3>Аккредитация на федеральных площадках</h3>
-              <p>
-                КУБАНЬ-ТЕЛЕКОМ зарегистрировано в ЕИС, аккредитовано на 10 федеральных ЭТП и
-                принимает участие в процедурах закупки товаров, работ и услуг на ЭТП и вне торговых
-                площадок.
-              </p>
-              <div class="b2g-platform-list" aria-label="Федеральные электронные торговые площадки">
+              <p class="eyebrow">{editorialCopy.p_143}</p>
+              <h3>{editorialCopy.h3_144}</h3>
+              <p>{editorialCopy.p_145}</p>
+              <div class="b2g-platform-list" aria-label={editorialCopy.aria_label_146}>
                 {b2gPlatforms.map((platform) => (
                   <span>{platform}</span>
                 ))}
@@ -820,25 +763,21 @@ const pageSchema: JsonLdObject = isService
           </div>
 
           <div class="section-heading is-tight">
-            <p class="eyebrow">Услуги</p>
-            <h2>Что можно обсудить с сектором B2G</h2>
-            <p>
-              Для государственных заказчиков не смешиваем разные бюджетные статьи в одно обещание.
-              На сайте показываем направления, а конкретное решение, документы и формулировки
-              уточняет сотрудник сектора B2G.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_147}</p>
+            <h2>{editorialCopy.h2_148}</h2>
+            <p>{editorialCopy.p_149}</p>
           </div>
           <div class="business-card-grid b2g-service-grid">
             {b2gServiceScenarios.map((scenario) => (
               <article class="business-card">
-                <span class="service-category">B2G</span>
+                <span class="service-category">{editorialCopy.span_150}</span>
                 <h3>{scenario.title}</h3>
                 <p>{scenario.text}</p>
                 <a
                   class="card-action"
                   href={getSitePath(getB2GScenarioHref(scenario.title, scenario.text))}
                 >
-                  Обсудить задачу
+                  {editorialCopy.a_151}
                 </a>
               </article>
             ))}
@@ -846,22 +785,19 @@ const pageSchema: JsonLdObject = isService
 
           <div class="b2g-contact-panel">
             <div>
-              <p class="eyebrow">Контакты сектора B2G</p>
-              <h2>Связаться с сотрудником</h2>
-              <p>
-                Можно запросить расчёт по техническому заданию, написать на электронный адрес,
-                позвонить напрямую или заказать обратный звонок через форму заявки.
-              </p>
+              <p class="eyebrow">{editorialCopy.p_152}</p>
+              <h2>{editorialCopy.h2_153}</h2>
+              <p>{editorialCopy.p_154}</p>
             </div>
-            <div class="b2g-contact-actions" aria-label="Способы связи с сектором B2G">
+            <div class="b2g-contact-actions" aria-label={editorialCopy.aria_label_155}>
               <a class="card-action" href={b2gMailHref}>
-                Написать на {b2gEmail}
+                {editorialCopy.a_156} {b2gEmail}
               </a>
               <a class="business-phone-card" href={b2gPhoneHref}>
-                Позвонить {b2gPhoneDisplay}
+                {editorialCopy.a_157} {b2gPhoneDisplay}
               </a>
               <a class="business-link" href={getSitePath(b2gRequestPath)}>
-                Запросить расчёт или звонок
+                {editorialCopy.a_158}
               </a>
             </div>
           </div>
@@ -885,12 +821,9 @@ const pageSchema: JsonLdObject = isService
           id="business-telephony-equipment"
         >
           <div class="section-heading">
-            <p class="eyebrow">Оборудование для телефонии</p>
-            <h2>Посмотрите, что входит в решение</h2>
-            <p>
-              Сравните телефоны и SIP-адаптер до заявки. Менеджер подтвердит доступность модели и
-              подберёт конфигурацию под количество сотрудников, номеров и линий.
-            </p>
+            <p class="eyebrow">{editorialCopy.p_159}</p>
+            <h2>{editorialCopy.h2_160}</h2>
+            <p>{editorialCopy.p_161}</p>
           </div>
           <div class="device-product-grid">
             {businessDeviceProducts.map((product) => (
@@ -914,8 +847,8 @@ const pageSchema: JsonLdObject = isService
       !isGovernmentSegment && (
         <section class="section-pad">
           <div class="section-heading">
-            <p class="eyebrow">Связанные услуги</p>
-            <h2>Собрать решение без разрозненных заявок</h2>
+            <p class="eyebrow">{editorialCopy.p_162}</p>
+            <h2>{editorialCopy.h2_163}</h2>
           </div>
           <div class="business-card-grid">
             {relatedServices.map((service) => (
