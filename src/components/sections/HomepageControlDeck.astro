@@ -1,5 +1,6 @@
 ---
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
+import copy from "@content/pages/home-links.json";
 import { getResidentialServiceVisual } from "@lib/visuals";
 import type { Service } from "@models/domain";
 
@@ -21,13 +22,13 @@ const featuredServices = services
 <section class="section-pad home-deck" id="home-services" aria-labelledby="home-deck-title">
   <div class="home-deck__heading">
     <div>
-      <p class="eyebrow">Главное на старте</p>
-      <h2 id="home-deck-title">Всё нужное — в одном месте</h2>
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h2 id="home-deck-title">{copy.heading}</h2>
     </div>
-    <p>Выберите услугу, оплатите счёт или сразу передайте вопрос специалисту.</p>
+    <p>{copy.intro}</p>
   </div>
 
-  <div class="home-service-rail" aria-label="Основные услуги">
+  <div class="home-service-rail" aria-label={copy.servicesLabel}>
     {
       featuredServices.map((service) => {
         const visual = getResidentialServiceVisual(service.slug);
@@ -41,7 +42,7 @@ const featuredServices = services
               <h3>{service.title}</h3>
               <p>{service.shortDescription}</p>
               <strong>
-                Подробнее <span aria-hidden="true">↗</span>
+                {copy.serviceAction} <span aria-hidden="true">↗</span>
               </strong>
             </div>
           </a>
@@ -50,7 +51,7 @@ const featuredServices = services
     }
   </div>
 
-  <div class="home-tools" aria-label="Действия абонента">
+  <div class="home-tools" aria-label={copy.actionsLabel}>
     <a
       class="home-tool home-tool--accent"
       href={SITE.paymentUrl}
@@ -58,27 +59,27 @@ const featuredServices = services
       rel="noopener noreferrer"
     >
       <span class="home-tool__icon" aria-hidden="true">↗</span>
-      <span><strong>Оплатить услуги</strong><small>Официальная страница оплаты</small></span>
+      <span><strong>{copy.paymentTitle}</strong><small>{copy.paymentDescription}</small></span>
     </a>
     <a class="home-tool" href={SITE.accountUrl} target="_blank" rel="noopener noreferrer">
       <span class="home-tool__icon" aria-hidden="true">⌂</span>
-      <span><strong>Личный кабинет</strong><small>Баланс, услуги и договор</small></span>
+      <span><strong>{copy.accountTitle}</strong><small>{copy.accountDescription}</small></span>
     </a>
     <a class="home-tool" href={getSitePath("/support/")}>
       <span class="home-tool__icon" aria-hidden="true">?</span>
-      <span><strong>Нужна помощь</strong><small>Поддержка и ответы на вопросы</small></span>
+      <span><strong>{copy.supportTitle}</strong><small>{copy.supportDescription}</small></span>
     </a>
     <a class="home-tool" href={getSitePath("/business/")}>
       <span class="home-tool__icon" aria-hidden="true">⌘</span>
-      <span><strong>Для бизнеса</strong><small>Связь и инфраструктура</small></span>
+      <span><strong>{copy.businessTitle}</strong><small>{copy.businessDescription}</small></span>
     </a>
   </div>
 
   <div class="home-deck__contact">
     <div>
-      <p class="eyebrow">Живой человек на связи</p>
-      <h2>Не нашли нужное?</h2>
-      <p>Позвоните — поможем выбрать услугу и уточним возможность подключения по адресу.</p>
+      <p class="eyebrow">{copy.contactEyebrow}</p>
+      <h2>{copy.contactHeading}</h2>
+      <p>{copy.contactDescription}</p>
     </div>
     <a class="card-action" href={getPhoneHref(SITE.salesPhone)}>{SITE.salesPhone}</a>
   </div>

@@ -1,3 +1,4 @@
+import { getBusinessInquiryTitle } from "@lib/business/inquiry-topics";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
 import type { DeliveryResult } from "@lib/integrations/types";
 import type { BusinessLeadSubmission } from "@lib/leads/business-submission";
@@ -151,7 +152,7 @@ function formatTelegramBusinessLead(lead: BusinessLeadSubmission): string {
     `Телефон: ${escapeHtml(lead.contact.phone)}`,
     lead.contact.email ? `Email: ${escapeHtml(lead.contact.email)}` : null,
     lead.contact.address ? `Адрес: ${escapeHtml(lead.contact.address)}` : null,
-    `Услуга: ${escapeHtml(lead.qualification.serviceInterest)}`,
+    `Тема: ${escapeHtml(getBusinessInquiryTitle(lead.qualification.serviceInterest))}`,
     lead.qualification.businessSegment
       ? `Сегмент: ${escapeHtml(lead.qualification.businessSegment)}`
       : null,

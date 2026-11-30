@@ -164,6 +164,7 @@ try {
   await checkResidentialServicePages(client, sessionId);
 
   await assertHealthEndpoint();
+  await checkCmsEntryPoint();
   if (!skipLegacyRedirects) {
     await assertLegacyRedirect();
     await assertB2GLegacyRedirect();
@@ -324,6 +325,15 @@ async function assertHealthEndpoint() {
     "health endpoint has failed checks"
   );
   results.push("health endpoint ok: /api/health.json");
+}
+
+async function checkCmsEntryPoint() {
+  const [editor, config] = await Promise.all([
+    fetch(routeUrl("/admin/editor.html")),
+    fetch(routeUrl("/admin/config.yml"))
+  ]);
+  assert(editor.ok && (await editor.text()).includes("decap-cms"), "CMS editor shell is served");
+  assert(config.ok && (await config.text()).includes("collections:"), "CMS config is served");
 }
 
 async function assertLegacyRedirect() {
@@ -591,14 +601,19 @@ async function checkMobilePath(client, sessionId) {
 }
 
 async function checkResponsiveLayouts(client, sessionId) {
+  const sitemapResponse = await fetch(routeUrl("/sitemap.xml"));
+  assert(sitemapResponse.ok, "Sitemap is available for responsive route discovery");
+  const sitemap = await sitemapResponse.text();
   const routes = [
-    "/",
-    "/individual/internet/",
-    "/individual/tv/",
-    "/individual/configurator/",
-    "/business/",
-    "/business/b2g/",
-    "/business/request/"
+    ...new Set([
+      ...Array.from(
+        sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
+        ([, url]) => new URL(url).pathname.slice(pathPrefix.length) || "/"
+      ),
+      "/design-system/",
+      "/tariffs/",
+      "/connect/"
+    ])
   ];
   const viewports = [
     { width: 320, height: 720, deviceScaleFactor: 2, mobile: true },
@@ -611,6 +626,12 @@ async function checkResponsiveLayouts(client, sessionId) {
     for (const viewport of viewports) {
       await setViewport(client, sessionId, viewport);
       await navigate(client, sessionId, route);
+      await assertExpression(
+        client,
+        sessionId,
+        'Boolean(document.querySelector("main h1")?.textContent.trim())',
+        `${route} renders its main heading at ${viewport.width}px`
+      );
       await assertExpression(
         client,
         sessionId,
@@ -660,7 +681,7 @@ async function checkResponsiveLayouts(client, sessionId) {
     }
   }
 
-  results.push("responsive layouts checked at 320, 390, 768 and 1440px on seven key routes");
+  results.push(`responsive layouts checked at 320, 390, 768 and 1440px on ${routes.length} routes`);
 }
 
 async function checkMobileB2GRequest(client, sessionId) {
@@ -1138,7 +1159,7 @@ async function submitBusinessLeadForm(client, sessionId) {
       form.querySelector('input[name="phone"]').value = \`+7 900 765 \${suffix.slice(0, 2)} \${suffix.slice(2)}\`;
       form.querySelector('input[name="companyName"]').value = "Тест Бизнес";
       const contactPerson = form.querySelector('input[name="contactPerson"]');
-      if (contactPerson) contactPerson.value = "Иван Тестов";
+      contactPerson.value = "Иван Тестов";
       form.querySelector('select[name="service"]').value = "internet";
       form.querySelector('input[name="address"]').value = "Красная, 1";
       form.querySelector('textarea[name="configurationSummary"]').value = "Офис на 12 сотрудников, интернет 300 Мбит/с и статический IP";

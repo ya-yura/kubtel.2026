@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Главное на старте",
+  "heading": "Всё нужное — в одном месте",
+  "intro": "Выберите услугу, оплатите счёт или сразу передайте вопрос специалисту.",
+  "servicesLabel": "Основные услуги",
+  "serviceAction": "Подробнее",
+  "actionsLabel": "Действия абонента",
+  "paymentTitle": "Оплатить услуги",
+  "paymentDescription": "Официальная страница оплаты",
+  "accountTitle": "Личный кабинет",
+  "accountDescription": "Баланс, услуги и договор",
+  "supportTitle": "Нужна помощь",
+  "supportDescription": "Поддержка и ответы на вопросы",
+  "businessTitle": "Для бизнеса",
+  "businessDescription": "Связь и инфраструктура",
+  "contactEyebrow": "Живой человек на связи",
+  "contactHeading": "Не нашли нужное?",
+  "contactDescription": "Позвоните — поможем выбрать услугу и уточним возможность подключения по адресу."
+}

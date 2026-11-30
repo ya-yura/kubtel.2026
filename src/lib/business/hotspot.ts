@@ -4,35 +4,6 @@ export type HotspotPlan = {
   features: string[];
 };
 
-export const hotspotPlans: HotspotPlan[] = [
-  {
-    title: "Базовый",
-    monthlyPrice: 2000,
-    features: [
-      "авторизация по звонку без лимита",
-      "брендированная стартовая страница",
-      "рекламный баннер",
-      "база посетителей и мультиязычность"
-    ]
-  },
-  {
-    title: "Стандарт",
-    monthlyPrice: 3000,
-    features: [
-      "возможности базового тарифа",
-      "пакет 100 SMS для авторизации",
-      "перенаправление после авторизации",
-      "управление трафиком"
-    ]
-  },
-  {
-    title: "Премиум",
-    monthlyPrice: 3500,
-    features: [
-      "возможности стандартного тарифа",
-      "авторизация по ваучеру",
-      "периодическое перенаправление",
-      "до трёх страниц для перенаправления"
-    ]
-  }
-];
+import content from "@content/business/hotspot.json";
+
+export const hotspotPlans = content.hotspotPlans as HotspotPlan[];

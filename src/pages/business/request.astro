@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import FormField from "@components/ui/FormField.astro";
 import { getPhoneHref, getSitePath, SITE } from "@config/site";
 import { businessServices, getBusinessSegment, getBusinessService } from "@lib/business/content";
 import { handleBusinessLeadFormPost } from "@lib/leads/form-handlers";
+import { businessInquiryTopics } from "@lib/business/inquiry-topics";
 import "@styles/business-page.css";
 
 const isStaticPreview = import.meta.env.PUBLIC_STATIC_PREVIEW === "true";
@@ -22,23 +24,7 @@ const selectedMonthlyEstimate = Astro.url.searchParams.get("monthlyEstimate") ??
 const selectedOneTimeEstimate = Astro.url.searchParams.get("oneTimeEstimate") ?? "";
 const service = selectedService ? getBusinessService(selectedService) : undefined;
 const segment = selectedSegment ? getBusinessSegment(selectedSegment) : undefined;
-const inquiryOptions = [
-  { slug: "connection-request", title: "Подключение услуги" },
-  { slug: "documents-payment", title: "Документы, оплата или акт сверки" },
-  { slug: "callback", title: "Обратный звонок" },
-  { slug: "other", title: "Другой вопрос" }
-];
-const b2gConsultationOption = {
-  slug: "b2g-consultation",
-  title: "Закупка или B2G-консультация"
-};
-const b2oConsultationOption = {
-  slug: "operators",
-  title: "Партнёрство или связность для оператора"
-};
-const selectedInquiry = [...inquiryOptions, b2gConsultationOption, b2oConsultationOption].find(
-  (option) => option.slug === selectedService
-);
+const selectedInquiry = businessInquiryTopics.find((option) => option.slug === selectedService);
 const contextTitle = service?.title ?? selectedInquiry?.title ?? segment?.title ?? "Ваше обращение";
 const isBudgetRequest = selectedSegment === "b2g" || selectedService === "b2g-consultation";
 const isOperatorRequest =
@@ -180,6 +166,13 @@ const actionError = actionResult?.error;
               />
             </label>
           </div>
+          <FormField
+            id="business-contact-person"
+            name="contactPerson"
+            label="Контактное лицо"
+            autocomplete="name"
+            maxlength={120}
+          />
           <details
             class="b2g-extra-contact"
             data-b2g-extra-contact
@@ -232,13 +225,11 @@ const actionError = actionResult?.error;
                 <option value="">Выберите тему</option>
                 <optgroup label="Тип обращения">
                   {
-                    [...inquiryOptions, b2gConsultationOption, b2oConsultationOption].map(
-                      (item) => (
-                        <option value={item.slug} selected={item.slug === selectedService}>
-                          {item.title}
-                        </option>
-                      )
-                    )
+                    businessInquiryTopics.map((item) => (
+                      <option value={item.slug} selected={item.slug === selectedService}>
+                        {item.title}
+                      </option>
+                    ))
                   }
                 </optgroup>
                 <optgroup label="Конкретная услуга">

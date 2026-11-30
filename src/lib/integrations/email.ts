@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { getBusinessInquiryTitle } from "@lib/business/inquiry-topics";
 import { SITE } from "@config/site";
 import type { CareerResumeAttachment } from "@lib/careers/resume";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
@@ -130,7 +131,7 @@ export function resolveBusinessLeadEmailRecipient(
 
 export function buildBusinessLeadEmailSubject(lead: BusinessLeadSubmission): string {
   const audience = lead.routing.pipeline === "b2g" ? "Бюджетная организация" : "Юридическое лицо";
-  return `[${lead.id}] ${audience}: ${lead.qualification.serviceInterest}`;
+  return `[${lead.id}] ${audience}: ${getBusinessInquiryTitle(lead.qualification.serviceInterest)}`;
 }
 
 export function buildBusinessLeadEmailText(lead: BusinessLeadSubmission): string {
@@ -144,7 +145,7 @@ export function buildBusinessLeadEmailText(lead: BusinessLeadSubmission): string
     `Телефон: ${lead.contact.phone}`,
     lead.contact.email ? `Email: ${lead.contact.email}` : null,
     lead.contact.address ? `Город или адрес: ${lead.contact.address}` : null,
-    `Тема: ${lead.qualification.serviceInterest}`,
+    `Тема: ${getBusinessInquiryTitle(lead.qualification.serviceInterest)}`,
     `Комментарий: ${lead.configuration.summary}`,
     `Источник: ${lead.sourcePath}`
   ]

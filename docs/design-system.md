@@ -24,6 +24,7 @@
 
 - Tokens: primitives, semantic roles, component contracts, compositions, business aliases, light/business/readable themes.
 - UI components: `ActionLink`, `Button`, `FormField`, `SectionHeading`, `StatusBadge`, `Tabs`, migrated `TariffCard`.
+- `FormField` forwards `autocomplete` and `maxlength` to the native input. The business request uses this contract for the contact-person field.
 - Компоненты должны задавать состояния hover, active, focus-visible, selected/current, disabled, loading, error/success и readable.
 - Движение берётся из motion-токенов и учитывает `prefers-reduced-motion`; фокус остаётся заметным при forced colors.
 - Интерфейс проверяется при ширинах 320, 390, 768 и 1440 px; отдельно проверяются безопасные области, переполнение текста, фиксированные элементы и мобильная навигация.

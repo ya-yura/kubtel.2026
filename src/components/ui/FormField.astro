@@ -10,6 +10,8 @@ type Props = {
   disabled?: boolean;
   required?: boolean;
   value?: string;
+  autocomplete?: string;
+  maxlength?: number;
 };
 
 const {
@@ -22,7 +24,9 @@ const {
   state = "default",
   disabled = false,
   required = false,
-  value
+  value,
+  autocomplete,
+  maxlength
 } = Astro.props;
 const messageId = hint ? `${id}-hint` : undefined;
 ---
@@ -33,6 +37,8 @@ const messageId = hint ? `${id}-hint` : undefined;
     id={id}
     name={name}
     type={type}
+    autocomplete={autocomplete}
+    maxlength={maxlength}
     placeholder={placeholder}
     aria-describedby={messageId}
     aria-invalid={state === "error" ? "true" : undefined}

@@ -10,6 +10,361 @@ public_folder: /uploads
 locale: ru
 
 collections:
+  - name: catalogs
+    label: Каталоги и заявки
+    format: json
+    files:
+      - name: navigation
+        label: Меню, поиск и SEO
+        file: src/content/pages/navigation.json
+        fields:
+          - {
+              "name": "mainNavItems",
+              "label": "Главное меню",
+              "widget": "list",
+              "fields":
+                [
+                  { "label": "Подпись", "name": "label", "widget": "string" },
+                  {
+                    "label": "Адрес",
+                    "name": "href",
+                    "widget": "string",
+                    "pattern": ["^(?:/(?!/)|https?://)", "Начните адрес с /, https:// или http://"]
+                  },
+                  {
+                    "label": "Внешняя ссылка",
+                    "name": "external",
+                    "widget": "boolean",
+                    "required": false
+                  }
+                ]
+            }
+          - {
+              "name": "footerNavItems",
+              "label": "Меню в подвале",
+              "widget": "list",
+              "fields":
+                [
+                  { "label": "Подпись", "name": "label", "widget": "string" },
+                  {
+                    "label": "Адрес",
+                    "name": "href",
+                    "widget": "string",
+                    "pattern": ["^(?:/(?!/)|https?://)", "Начните адрес с /, https:// или http://"]
+                  },
+                  {
+                    "label": "Внешняя ссылка",
+                    "name": "external",
+                    "widget": "boolean",
+                    "required": false
+                  }
+                ]
+            }
+          - {
+              "name": "sitemapRoutes",
+              "label": "Страницы, поиск и SEO",
+              "widget": "list",
+              "fields":
+                [
+                  { "label": "Адрес страницы", "name": "path", "widget": "hidden" },
+                  { "label": "Подпись в поиске", "name": "label", "widget": "string" },
+                  { "label": "Заголовок", "name": "title", "widget": "string" },
+                  { "label": "Описание", "name": "description", "widget": "text" },
+                  {
+                    "label": "Частота обновления",
+                    "name": "changeFrequency",
+                    "widget": "select",
+                    "options": ["daily", "weekly", "monthly"]
+                  },
+                  {
+                    "label": "Приоритет",
+                    "name": "priority",
+                    "widget": "number",
+                    "value_type": "float",
+                    "min": 0,
+                    "max": 1
+                  },
+                  { "label": "Дата обновления", "name": "lastModified", "widget": "string" }
+                ],
+              "min": 26,
+              "max": 26,
+              "summary": "{{fields.label}}"
+            }
+      - name: home_hero
+        label: Главная — первый экран
+        file: src/content/pages/home-hero.json
+        fields:
+          - { label: Надзаголовок, name: eyebrow, widget: string }
+          - { label: Заголовок, name: title, widget: string }
+          - { label: Вводный текст, name: lead, widget: string }
+          - { label: Подпись выбора аудитории, name: audienceLabel, widget: string }
+          - { label: Аудитория для дома, name: personalLabel, widget: string }
+          - { label: Заголовок для дома, name: personalTitle, widget: string }
+          - { label: Описание для дома, name: personalDescription, widget: string }
+          - { label: Подпись перехода для дома, name: personalAction, widget: string }
+          - { label: Аудитория для организаций, name: organizationsLabel, widget: string }
+          - { label: Заголовок для организаций, name: organizationsTitle, widget: string }
+          - { label: Описание для организаций, name: organizationsDescription, widget: string }
+          - { label: Подпись быстрых действий, name: quickActionsLabel, widget: string }
+          - { label: Подсказка оплаты, name: paymentHint, widget: string }
+          - { label: Подпись звонка, name: callLabel, widget: string }
+      - name: home_links
+        label: Главная — услуги, быстрые ссылки и контакты
+        file: src/content/pages/home-links.json
+        fields:
+          - { label: Надзаголовок, name: eyebrow, widget: string }
+          - { label: Заголовок, name: heading, widget: string }
+          - { label: Введение, name: intro, widget: string }
+          - { label: Название списка услуг, name: servicesLabel, widget: string }
+          - { label: Подпись ссылки на услугу, name: serviceAction, widget: string }
+          - { label: Название списка действий, name: actionsLabel, widget: string }
+          - { label: Оплата, name: paymentTitle, widget: string }
+          - { label: Описание оплаты, name: paymentDescription, widget: string }
+          - { label: Личный кабинет, name: accountTitle, widget: string }
+          - { label: Описание кабинета, name: accountDescription, widget: string }
+          - { label: Поддержка, name: supportTitle, widget: string }
+          - { label: Описание поддержки, name: supportDescription, widget: string }
+          - { label: Бизнес, name: businessTitle, widget: string }
+          - { label: Описание раздела для бизнеса, name: businessDescription, widget: string }
+          - { label: Надзаголовок контактов, name: contactEyebrow, widget: string }
+          - { label: Заголовок контактов, name: contactHeading, widget: string }
+          - { label: Описание контактов, name: contactDescription, widget: string }
+      - name: business_catalog
+        label: Услуги и сегменты бизнеса
+        file: src/content/business/catalog.json
+        fields:
+          - {
+              "label": "Услуги",
+              "name": "businessServices",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Код", "name": "slug", "widget": "string" },
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Категория", "name": "category", "widget": "string" },
+                  { "label": "Описание", "name": "summary", "widget": "string" },
+                  { "label": "Польза для бизнеса", "name": "businessBenefit", "widget": "string" },
+                  {
+                    "label": "Факты",
+                    "name": "proofPoints",
+                    "widget": "list",
+                    "required": false,
+                    "fields":
+                      [
+                        { "label": "Подпись", "name": "label", "widget": "string" },
+                        { "label": "Значение", "name": "value", "widget": "string" },
+                        { "label": "Статус", "name": "status", "widget": "string" }
+                      ]
+                  },
+                  { "label": "Текст кнопки", "name": "ctaLabel", "widget": "string" },
+                  { "label": "Приоритет", "name": "priority", "widget": "string" },
+                  {
+                    "label": "Аудитория",
+                    "name": "audience",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  {
+                    "label": "Опции",
+                    "name": "options",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  {
+                    "label": "Поля калькулятора",
+                    "name": "calculatorFields",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  {
+                    "label": "Связанные услуги",
+                    "name": "relatedServices",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  { "label": "Заголовок страницы", "name": "seoTitle", "widget": "string" },
+                  { "label": "Описание страницы", "name": "seoDescription", "widget": "string" }
+                ]
+            }
+          - {
+              "label": "Сегменты",
+              "name": "businessSegments",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Код", "name": "slug", "widget": "string" },
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Описание", "name": "summary", "widget": "string" },
+                  { "label": "Задача клиента", "name": "pain", "widget": "string" },
+                  { "label": "Сценарий", "name": "trigger", "widget": "string" },
+                  { "label": "Текст кнопки", "name": "ctaLabel", "widget": "string" },
+                  {
+                    "label": "Поля",
+                    "name": "fields",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  {
+                    "label": "Коды услуг",
+                    "name": "serviceSlugs",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  { "label": "Заголовок страницы", "name": "seoTitle", "widget": "string" },
+                  { "label": "Описание страницы", "name": "seoDescription", "widget": "string" }
+                ]
+            }
+          - {
+              "label": "Ключевые факты",
+              "name": "businessProofStrip",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Подпись", "name": "label", "widget": "string" },
+                  { "label": "Значение", "name": "value", "widget": "string" },
+                  { "label": "Статус", "name": "status", "widget": "string" }
+                ]
+            }
+      - name: devices_catalog
+        label: Оборудование
+        file: src/content/devices/catalog.json
+        fields:
+          - {
+              "label": "Для дома",
+              "name": "residentialDeviceProducts",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Идентификатор", "name": "id", "widget": "string" },
+                  { "label": "Категория", "name": "category", "widget": "string" },
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Описание", "name": "summary", "widget": "string" },
+                  { "label": "URL изображения", "name": "image", "widget": "string" },
+                  { "label": "Описание изображения", "name": "alt", "widget": "string" },
+                  { "label": "Цена", "name": "price", "widget": "number" },
+                  {
+                    "label": "Характеристики",
+                    "name": "specs",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  { "label": "Ссылка на карточку", "name": "detailHref", "widget": "string" }
+                ]
+            }
+          - {
+              "label": "Для бизнеса",
+              "name": "businessDeviceProducts",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Идентификатор", "name": "id", "widget": "string" },
+                  { "label": "Категория", "name": "category", "widget": "string" },
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Описание", "name": "summary", "widget": "string" },
+                  {
+                    "label": "URL изображения",
+                    "name": "image",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "label": "Описание изображения",
+                    "name": "alt",
+                    "widget": "string",
+                    "required": false
+                  },
+                  { "label": "Цена", "name": "price", "widget": "number", "required": false },
+                  {
+                    "label": "Характеристики",
+                    "name": "specs",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  },
+                  { "label": "Ссылка на карточку", "name": "detailHref", "widget": "string" }
+                ]
+            }
+      - name: news_catalog
+        label: Новости
+        file: src/content/news/catalog.json
+        fields:
+          - {
+              "label": "Новости",
+              "name": "officialNews",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Описание", "name": "summary", "widget": "string" },
+                  { "label": "Категория", "name": "category", "widget": "string" },
+                  { "label": "Дата публикации", "name": "publishedLabel", "widget": "string" },
+                  { "label": "Ссылка", "name": "href", "widget": "string" },
+                  {
+                    "label": "Дата вступления в силу",
+                    "name": "effectiveDate",
+                    "widget": "string",
+                    "required": false
+                  },
+                  {
+                    "label": "Затронутые тарифы",
+                    "name": "affectedTariffs",
+                    "widget": "string",
+                    "required": false
+                  },
+                  { "label": "Основание", "name": "basis", "widget": "string", "required": false }
+                ]
+            }
+      - name: business_hotspot
+        label: Тарифы Hotspot
+        file: src/content/business/hotspot.json
+        fields:
+          - {
+              "label": "Тарифы",
+              "name": "hotspotPlans",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Название", "name": "title", "widget": "string" },
+                  { "label": "Цена в месяц", "name": "monthlyPrice", "widget": "number" },
+                  {
+                    "label": "Возможности",
+                    "name": "features",
+                    "widget": "list",
+                    "required": false,
+                    "field": { "label": "Значение", "name": "value", "widget": "string" }
+                  }
+                ]
+            }
+      - name: business_inquiry_topics
+        label: Темы бизнес-заявок
+        file: src/content/business/inquiry-topics.json
+        fields:
+          - {
+              "label": "Темы",
+              "name": "items",
+              "widget": "list",
+              "required": false,
+              "fields":
+                [
+                  { "label": "Код", "name": "slug", "widget": "string" },
+                  { "label": "Название", "name": "title", "widget": "string" }
+                ]
+            }
+
   - name: tariffs
     label: Тарифы
     label_singular: Тариф

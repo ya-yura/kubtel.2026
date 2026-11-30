@@ -93,7 +93,7 @@ curl -I https://<canonical-domain>/
 https://<canonical-domain>/admin/
 ```
 
-Настроить approved GitHub OAuth/Gateway с callback на этот origin. Проверить вход, открытие коллекций и создание тестового draft/PR. Не открывать `public/admin/index.html` двойным кликом через `file://`: браузер заблокирует загрузку `config.yml`.
+Настроить одобренный GitHub OAuth-шлюз. Проверить вход через `/admin/`, открытие коллекций и создание тестового черновика.
 
 ## 6. Проверить после deploy
 

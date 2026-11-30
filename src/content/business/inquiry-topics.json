@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "slug": "connection-request", "title": "Подключение услуги" },
+    { "slug": "documents-payment", "title": "Документы, оплата или акт сверки" },
+    { "slug": "callback", "title": "Обратный звонок" },
+    { "slug": "other", "title": "Другой вопрос" },
+    { "slug": "b2g-consultation", "title": "Закупка или B2G-консультация" },
+    { "slug": "operators", "title": "Партнёрство или связность для оператора" }
+  ]
+}

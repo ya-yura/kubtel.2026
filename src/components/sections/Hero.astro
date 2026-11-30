@@ -4,6 +4,8 @@ import SeasonalDecorations from "@components/layout/SeasonalDecorations.astro";
 import { HOMEPAGE_CONFIG, isFeatureEnabled } from "@config/homepage";
 import { getPhoneHref, getSitePath, SITE, SOCIAL_LINKS } from "@config/site";
 import { officialNews } from "@content/official-news";
+import copy from "@content/pages/home-hero.json";
+import links from "@content/pages/home-links.json";
 import { promoVisuals } from "@lib/visuals";
 
 const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
@@ -19,37 +21,34 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
 >
   <div class="homepage-hero__content">
     <div class="homepage-hero__intro">
-      <p class="eyebrow">Kubtel · Краснодар</p>
-      <h1 id="homepage-hero-title">Связь по-человечески</h1>
-      <p class="homepage-hero__lead">
-        Без ботов и&nbsp;бесконечных переключений. Расскажите, что нужно, — мы вникнем
-        и&nbsp;поможем решить вопрос для дома или бизнеса.
-      </p>
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1 id="homepage-hero-title">{copy.title}</h1>
+      <p class="homepage-hero__lead">{copy.lead}</p>
     </div>
 
-    <div class="homepage-audience" aria-label="Выберите аудиторию">
+    <div class="homepage-audience" aria-label={copy.audienceLabel}>
       <a
         class="homepage-audience__choice homepage-audience__choice--individual"
         href={getSitePath("/individual/configurator/#configurator")}
       >
-        <span class="homepage-audience__kicker">Физлица</span>
-        <strong>Для дома</strong>
-        <span>Интернет, ТВ и видеонаблюдение</span>
-        <span class="homepage-audience__compare">Сравнить скорость и условия</span>
+        <span class="homepage-audience__kicker">{copy.personalLabel}</span>
+        <strong>{copy.personalTitle}</strong>
+        <span>{copy.personalDescription}</span>
+        <span class="homepage-audience__compare">{copy.personalAction}</span>
         <span class="homepage-audience__arrow" aria-hidden="true">↗</span>
       </a>
       <a
         class="homepage-audience__choice homepage-audience__choice--business"
         href={getSitePath("/business/")}
       >
-        <span class="homepage-audience__kicker">Организации</span>
-        <strong>Для бизнеса и&nbsp;государства</strong>
-        <span>Связь, инфраструктура и&nbsp;персональный маршрут</span>
+        <span class="homepage-audience__kicker">{copy.organizationsLabel}</span>
+        <strong>{copy.organizationsTitle}</strong>
+        <span>{copy.organizationsDescription}</span>
         <span class="homepage-audience__arrow" aria-hidden="true">↗</span>
       </a>
     </div>
 
-    <div class="homepage-quick-actions" aria-label="Быстрые действия физлица">
+    <div class="homepage-quick-actions" aria-label={copy.quickActionsLabel}>
       <div class="homepage-quick-actions__grid">
         <a
           class="homepage-quick-action homepage-quick-action--primary"
@@ -57,8 +56,8 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>Оплатить услуги</strong>
-          <span>Быстрый переход к оплате</span>
+          <strong>{links.paymentTitle}</strong>
+          <span>{copy.paymentHint}</span>
         </a>
         <a
           class="homepage-quick-action"
@@ -66,16 +65,16 @@ const showHeroVisual = isFeatureEnabled(HOMEPAGE_CONFIG.hero.mode);
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>Личный кабинет</strong>
-          <span>Баланс, услуги и договор</span>
+          <strong>{links.accountTitle}</strong>
+          <span>{links.accountDescription}</span>
         </a>
       </div>
     </div>
 
     <a class="homepage-phone" href={getPhoneHref(SITE.salesPhone)}>
-      <span>Не нашли нужное?</span>
+      <span>{links.contactHeading}</span>
       <strong>{SITE.salesPhone}</strong>
-      <span>Позвонить человеку</span>
+      <span>{copy.callLabel}</span>
     </a>
   </div>
 

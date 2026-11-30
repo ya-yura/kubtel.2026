@@ -72,6 +72,9 @@ describe("business lead email delivery", () => {
     const lead = createBudgetLead();
 
     expect(buildBusinessLeadEmailSubject(lead)).toContain("Бюджетная организация");
+    expect(buildBusinessLeadEmailSubject(lead)).toContain("Закупка или B2G-консультация");
+    expect(buildBusinessLeadEmailText(lead)).toContain("Контактное лицо: Анна Петровна");
+    expect(buildBusinessLeadEmailText(lead)).toContain("Тема: Закупка или B2G-консультация");
     expect(buildBusinessLeadEmailText(lead)).toContain("Получатель: tender@kubtel.ru");
     expect(buildBusinessLeadEmailText(lead)).toContain("Нужны документы для подключения");
   });
