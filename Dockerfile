@@ -8,6 +8,20 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,id=kubtel-npm-build,target=/root/.npm \
     npm ci --no-audit --no-fund --legacy-peer-deps
 
+# The Astro compiler's Linux x64 binary can crash on older VM CPU models.
+# Install the lockfile's WASI compiler in isolation on those hosts.
+RUN --mount=type=cache,id=kubtel-npm-build,target=/root/.npm \
+    if [ "$(uname -m)" = x86_64 ] && ! grep -qw avx2 /proc/cpuinfo; then \
+      set -e; \
+      mkdir -p /tmp/astro-wasi; \
+      cp package.json package-lock.json /tmp/astro-wasi/; \
+      npm ci --prefix /tmp/astro-wasi --cpu=wasm32 --omit=dev --no-audit --no-fund --legacy-peer-deps; \
+      mv node_modules/@astrojs/compiler-binding-linux-x64-gnu /tmp/astro-wasi/native-binding; \
+      ln -s /tmp/astro-wasi/node_modules/@astrojs/compiler-binding-wasm32-wasi \
+        node_modules/@astrojs/compiler-binding-wasm32-wasi; \
+      node -e 'import("@astrojs/compiler-binding").catch(error => { console.error(error); process.exitCode = 1; })'; \
+    fi
+
 COPY . .
 ARG PUBLIC_SITE_URL
 ARG PUBLIC_BASE_PATH=/
