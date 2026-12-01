@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_editorial_text_fields",
+  "info": { "displayName": "Текстовое поле" },
+  "attributes": {
+    "key": { "type": "string", "required": true },
+    "label": { "type": "string", "required": true },
+    "value": { "type": "text" }
+  }
+}

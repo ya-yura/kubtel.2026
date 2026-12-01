@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kubtel_cms
+      POSTGRES_USER: kubtel
+      POSTGRES_PASSWORD: ${KUBTEL_DB_PASSWORD:?Set KUBTEL_DB_PASSWORD}
+    volumes:
+      - cms_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kubtel", "-d", "kubtel_cms"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  cms:
+    build:
+      context: ./cms/strapi
+    env_file:
+      - ${KUBTEL_STRAPI_ENV_FILE:-/etc/kubtel-strapi.env}
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      STRAPI_PUBLIC_URL: ${STRAPI_PUBLIC_URL:?Set STRAPI_PUBLIC_URL}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: kubtel_cms
+      DATABASE_USERNAME: kubtel
+      DATABASE_PASSWORD: ${KUBTEL_DB_PASSWORD:?Set KUBTEL_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${KUBTEL_CMS_BIND:-127.0.0.1:1337}:1337"
+    volumes:
+      - cms_uploads:/app/public/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:1337/_health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+volumes:
+  cms_db:
+  cms_uploads:

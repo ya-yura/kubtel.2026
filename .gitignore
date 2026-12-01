@@ -5,6 +5,7 @@ artifacts/
 .env
 .env.local
 .lead-outbox/
+.cms-build/
 .vercel/
 .netlify/
 npm-debug.log*

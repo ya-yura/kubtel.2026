@@ -1,5 +1,27 @@
 ---
-import { getSitePath } from "@config/site";
+import BaseLayout from "@layouts/BaseLayout.astro";
 
-return Astro.redirect(getSitePath("/admin/editor.html"), 302);
+const cmsAdminUrl = import.meta.env.PUBLIC_CMS_ADMIN_URL;
+if (cmsAdminUrl) {
+  const target = new URL(cmsAdminUrl);
+  if (
+    target.protocol !== "https:" &&
+    !(target.protocol === "http:" && target.hostname === "127.0.0.1")
+  ) {
+    throw new Error("PUBLIC_CMS_ADMIN_URL must use HTTPS or a local test endpoint");
+  }
+  return Astro.redirect(target.href, 302);
+}
 ---
+
+<BaseLayout
+  title="Редактор сайта"
+  description="Панель редактора Kubtel"
+  canonicalPath="/admin/"
+  noindex
+>
+  <section class="section-pad">
+    <h1>Редактор сайта</h1>
+    <p>Панель CMS доступна в серверной версии сайта.</p>
+  </section>
+</BaseLayout>

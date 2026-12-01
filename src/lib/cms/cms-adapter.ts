@@ -23,7 +23,7 @@ export function resolveCmsAdapterConfig(
   env: NodeJS.ProcessEnv = process.env,
   fetchImpl: typeof fetch = fetch
 ): CmsAdapterConfig {
-  const provider = resolveProvider(env.CMS_PROVIDER);
+  const provider = env.KUBTEL_CMS_SNAPSHOT === "true" ? "local" : resolveProvider(env.CMS_PROVIDER);
   const readMode = resolveReadMode(env.CMS_PREVIEW_MODE);
   const fallbackToLocal = env.CMS_FALLBACK_TO_LOCAL !== "false";
   const cacheTtlSeconds = Number.parseInt(env.CMS_CACHE_TTL_SECONDS ?? "60", 10);

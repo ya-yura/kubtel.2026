@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "kubtel_editorial_records",
+  "info": {
+    "singularName": "editorial-record",
+    "pluralName": "editorial-records",
+    "displayName": "Контент сайта"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "sourceKey": { "type": "string", "required": true, "unique": true },
+    "section": { "type": "string", "required": true },
+    "fields": {
+      "type": "component",
+      "component": "editorial.text-field",
+      "repeatable": true
+    },
+    "data": { "type": "json" }
+  }
+}

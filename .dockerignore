@@ -8,6 +8,12 @@ node_modules
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+cms
 docs
+artifacts
+.cms-build/*
+!.cms-build/content.json
 hotspot-skins
 coverage

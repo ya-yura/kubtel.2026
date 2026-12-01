@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish Kubtel website from Strapi
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/kubtel-cms-publish.env
+ExecStart=/bin/bash /opt/kubtel-source/ops/publish-cms-content.sh
+TimeoutStartSec=30min

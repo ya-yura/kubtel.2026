@@ -328,12 +328,16 @@ async function assertHealthEndpoint() {
 }
 
 async function checkCmsEntryPoint() {
-  const [editor, config] = await Promise.all([
-    fetch(routeUrl("/admin/editor.html")),
-    fetch(routeUrl("/admin/config.yml"))
-  ]);
-  assert(editor.ok && (await editor.text()).includes("decap-cms"), "CMS editor shell is served");
-  assert(config.ok && (await config.text()).includes("collections:"), "CMS config is served");
+  const editor = await fetch(routeUrl("/admin/"), { redirect: "manual" });
+  if (editor.status === 302) {
+    const target = new URL(editor.headers.get("location"), editor.url);
+    assert(target.pathname.replace(/\/$/, "") === "/admin", "CMS redirects to the Strapi admin");
+    return;
+  }
+  assert(
+    editor.ok && (await editor.text()).includes("Панель CMS доступна в серверной версии сайта."),
+    "The static site describes where to open the server CMS"
+  );
 }
 
 async function assertLegacyRedirect() {

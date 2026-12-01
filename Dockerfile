@@ -9,11 +9,24 @@ RUN --mount=type=cache,id=kubtel-npm-build,target=/root/.npm \
     npm ci --no-audit --no-fund --legacy-peer-deps
 
 COPY . .
-RUN npm run build
+ARG PUBLIC_SITE_URL
+ARG PUBLIC_BASE_PATH=/
+ARG PUBLIC_CMS_ADMIN_URL
+ARG PUBLIC_YANDEX_METRIKA_ID
+ARG KUBTEL_CMS_SNAPSHOT=false
+RUN if [ "$KUBTEL_CMS_SNAPSHOT" = "true" ]; then \
+      test -n "$PUBLIC_SITE_URL" && test -n "$PUBLIC_CMS_ADMIN_URL" && \
+      node scripts/cms-content.mjs apply .cms-build/content.json && npm run build:site; \
+    else npm run build; \
+    fi
 
 FROM node:22-bookworm-slim AS runtime
 
+ARG KUBTEL_CMS_SNAPSHOT=false
+LABEL ru.kubtel.cms-snapshot=$KUBTEL_CMS_SNAPSHOT
+
 ENV NODE_ENV=production \
+    KUBTEL_CMS_SNAPSHOT=$KUBTEL_CMS_SNAPSHOT \
     HOST=0.0.0.0 \
     PORT=4321 \
     LEAD_OUTBOX_DIR=/var/lib/kubtel-site/lead-outbox

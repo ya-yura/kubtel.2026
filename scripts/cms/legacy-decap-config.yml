@@ -1,3 +1,4 @@
+# Legacy field captions used only by the one-time database import.
 backend:
   name: github
   repo: ya-yura/kubtel.2026

@@ -1,84 +1,51 @@
-# Kubtel Strapi CMS POC
+# Kubtel CMS на PostgreSQL
 
-This workspace is intentionally separate from the Astro app. It defines Strapi 5 content-type schemas aligned with the existing `src/lib/cms/strapi-adapter.ts` collection API IDs. The current state is a repo-ready CMS MVP scaffold: schemas, seed, governance notes and Astro adapter contract are present; a real Strapi instance still requires PostgreSQL and secrets.
+Редакторы входят в Strapi по email и паролю. PostgreSQL хранит учётные записи, черновики и опубликованный контент. После публикации сайт собирается из выгрузки Strapi. JSON в репозитории используется для начального импорта и локальной разработки.
 
-## Local Start
+## Запуск
 
-1. Copy `.env.example` to `.env`.
-2. Fill secrets and PostgreSQL connection.
-3. Install dependencies:
-
-```bash
-npm install
-```
-
-4. Start Strapi:
+1. Создать новый экземпляр PostgreSQL через `compose.cms.yml`. В `/etc/kubtel-strapi.env` заполнить `KUBTEL_DB_PASSWORD`, `APP_KEYS`, `API_TOKEN_SALT`, `ENCRYPTION_KEY`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT` и `JWT_SECRET` независимыми значениями из хранилища секретов. Указать `STRAPI_PUBLIC_URL=https://cms.kubtel.ru` или утверждённый адрес CMS.
+2. Запустить стэк из корня проекта. Nginx проксирует согласованный HTTPS-домен CMS на `127.0.0.1:1337`, с корректными `Host`, `X-Forwarded-Proto` и доверенным `X-Forwarded-For`. Для этого прокси установить `STRAPI_TRUST_PROXY=true`. До регистрации первого администратора доступ к CMS ограничить инженером.
+3. Открыть `/admin/` на домене CMS, зарегистрировать первого администратора и пригласить редакторов. Права редакторов ограничить коллекцией «Контент сайта» и медиатекой.
 
 ```bash
-npm run develop
+sudo docker compose --env-file /etc/kubtel-strapi.env -f compose.cms.yml \
+  -p kubtel-cms up --build -d --wait
 ```
 
-5. In Strapi admin, create a read-only API token and set Astro env:
+[Панель администратора Strapi](https://docs.strapi.io/cms/features/admin-panel)
 
-```env
-CMS_PROVIDER=strapi
-STRAPI_URL=http://127.0.0.1:1337
-STRAPI_API_TOKEN=...
-CMS_FALLBACK_TO_LOCAL=true
+## Перенос контента и публикация сайта
+
+Из корня проекта на машине с Node.js 22+ выполнить `npm ci --legacy-peer-deps`. В окружении процесса указать `STRAPI_URL` и временный API-токен `STRAPI_API_TOKEN` с правами чтения и создания в коллекции `editorial-records`. Запустить `npm run cms:import`. Импорт добавляет отсутствующие записи и сохраняет уже существующие записи, включая черновики. После импорта отозвать токен записи.
+
+Для публикации использовать токен только для чтения `editorial-records`, включая их текстовые поля. В `/etc/kubtel-cms-publish.env` с правами `0600` задать:
+
+```dotenv
+STRAPI_URL=https://cms.kubtel.ru
+STRAPI_API_TOKEN=<токен только для чтения>
+PUBLIC_SITE_URL=https://kubtel.ru
+PUBLIC_CMS_ADMIN_URL=https://cms.kubtel.ru/admin/
+PUBLIC_YANDEX_METRIKA_ID=<при необходимости>
 ```
 
-## Roles
-
-- `admin`: full access.
-- `developer`: schemas, API tokens, preview and webhooks.
-- `content_editor`: pages, services, FAQ, navigation, media drafts.
-- `commercial_reviewer`: tariffs, prices, options, offers, calculators, SLA.
-- `legal_reviewer`: consent, privacy, Wi-Fi legal copy, datacenter access rules.
-
-Kubtel workflow is stored as a field on publishable content:
-
-```text
-draft -> ready_for_review -> commercial_approved -> legal_approved -> published -> archived
-```
-
-Strapi Draft & Publish is still used as the technical publish switch.
-
-The machine-readable role/workflow baseline is stored in `config/kubtel-governance.json`. Create these roles in Strapi admin after first boot and mirror the permissions from that file.
-
-## Preview and Fallback
-
-Astro switches source through env:
-
-```env
-CMS_PROVIDER=strapi
-CMS_PREVIEW_MODE=true
-CMS_FALLBACK_TO_LOCAL=true
-STRAPI_URL=http://127.0.0.1:1337
-STRAPI_API_TOKEN=...
-STRAPI_PREVIEW_SECRET=...
-```
-
-If Strapi is unavailable and `CMS_FALLBACK_TO_LOCAL=true`, the Astro adapter keeps serving the local content layer. Preview must never expose `STRAPI_API_TOKEN` to client-side code.
-
-## Seed
-
-`seed/kubtel-seed.json` contains a first content payload for B2C+B2B MVP: B2C tariff/service/FAQ/coverage/promo, B2B services/segments/calculator/options/form variant and the default governed design theme. After Strapi is running and an API token is available:
+Разместить согласованный Git checkout в `/opt/kubtel-source`, выполнить там `npm ci --legacy-peer-deps` и установить `compose.production.yml` в `/opt/kubtel-site/`. Сохранить `/etc/kubtel-site.env` с боевыми параметрами форм и существующий том outbox. Включить публикацию через systemd:
 
 ```bash
-KUBTEL_SEED_API_TOKEN=... npm run seed
+sudo install -m 0644 ops/kubtel-cms-publish.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start kubtel-cms-publish.service
+sudo systemctl enable --now kubtel-cms-publish.timer
 ```
 
-The seed script uses REST endpoints and does not overwrite existing records with the same slug.
+Сервис проверяет опубликованные данные раз в две минуты после завершения предыдущей проверки. При изменении собирает образ сайта и проверяет healthcheck. В случае ошибки запуска возвращает предыдущий образ. Черновики не попадут в выгрузку. Ошибку сборки или выгрузки смотреть в `journalctl -u kubtel-cms-publish.service`.
 
-## Rebuild Webhook Notes
+В Strapi тексты редактируются в отдельных полях записи. Структурированные каталоги пока редактируются в JSON-поле соответствующей записи. Технический ключ `sourceKey` и ключи полей существующих записей сохранять. Для новых тарифов, услуг, FAQ, вакансий, промо и записей покрытия использовать ключ вида `<каталог>/<slug>.json`. Изображения могут храниться в медиатеке, в контенте сохраняется их URL. Для изображений на публичном сайте обеспечить доступность соответствующего URL.
 
-For production, configure a Strapi webhook on publish/unpublish events that triggers the hosting deploy pipeline. Do not trigger rebuilds from draft saves; use preview for draft review.
+## Приёмка
 
-## Backup and Export
+- Проверить реальный вход редактора с паролем, сохранение черновика и публикацию изменения. Проверить, что после сборки опубликованная правка видна на нужной странице.
+- Проверить `/api/health.json`, канонические URL, старые перенаправления и тестовую доставку заявок. Сохранить предыдущий рабочий образ.
+- Включить резервное копирование PostgreSQL, тома медиатеки и тома заявок. Хранить секреты отдельно от репозитория.
 
-Before bulk edits or price updates:
-
-1. Export Strapi database or run the hosting backup.
-2. Export media library if media changed.
-3. Keep the previous `seed/kubtel-seed.json` snapshot for recovery reference.
-4. After import, run the Astro adapter with `CMS_PROVIDER=strapi` and `CMS_FALLBACK_TO_LOCAL=true`, then run `npm run launch:check`.
+При переключении на эту схему отключить на GitHub старый workflow `Deploy production`. Он может заменить рабочий контейнер сборкой с исходным контентом из Git. Обновления сайта выполнять через `kubtel-cms-publish.service` после обновления согласованного checkout. Старые образы CMS-сборок можно удалять по регламенту ИТ, сохраняя текущий и предыдущий рабочие образы. GitHub Pages остаётся статическим предпросмотром.

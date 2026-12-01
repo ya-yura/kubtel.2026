@@ -11,6 +11,9 @@ export default ({ env }: StrapiConfigContext) => ({
   apiToken: {
     salt: env("API_TOKEN_SALT")
   },
+  secrets: {
+    encryptionKey: env("ENCRYPTION_KEY")
+  },
   transfer: {
     token: {
       salt: env("TRANSFER_TOKEN_SALT")

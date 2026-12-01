@@ -9,7 +9,7 @@ type EditorFile = {
 
 describe("Decap editorial records", () => {
   it("exposes every text record and every value as an editable field", () => {
-    const config = parse(readFileSync("public/admin/config.yml", "utf8")) as {
+    const config = parse(readFileSync("scripts/cms/legacy-decap-config.yml", "utf8")) as {
       collections: Array<{ files?: EditorFile[] }>;
     };
     const files = Object.groupBy(
