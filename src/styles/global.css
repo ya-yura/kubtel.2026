@@ -1418,23 +1418,23 @@ label span {
   font-weight: 780;
 }
 
-.form-field {
+:is(.form-field, .ds-field) {
   align-content: start;
   display: grid;
   gap: var(--kb-layout-grid-gap-compact);
   min-width: 0;
 }
 
-.form-field > span {
+:is(.form-field, .ds-field) > span {
   color: var(--kb-component-form-label-color);
-  font-size: 0.9rem;
-  font-weight: 780;
+  font-size: var(--kb-typography-label-size);
+  font-weight: var(--kb-typography-label-weight);
   line-height: var(--kb-typography-label-line-height);
 }
 
-.form-field small {
+:is(.form-field, .ds-field) small {
   color: var(--kb-component-form-hint-color);
-  font-size: 0.78rem;
+  font-size: var(--kb-typography-caption-size);
   line-height: var(--kb-typography-body-line-height);
 }
 
@@ -1810,16 +1810,6 @@ input[type="radio"] {
   cursor: not-allowed;
   opacity: var(--kb-component-button-disabled-opacity);
   pointer-events: none;
-}
-
-.ds-field {
-  align-content: start;
-  display: grid;
-  gap: var(--kb-layout-grid-gap-compact);
-}
-
-.ds-field small {
-  color: var(--kb-component-form-hint-color);
 }
 
 .ds-field.is-error input {
@@ -4001,7 +3991,7 @@ body.is-readable h2 {
   font-size: var(--kb-typography-heading-size);
 }
 
-body.is-readable :where(p, small, label span) {
+body.is-readable :where(p, small:not(.ds-field small), label:not(.ds-field) span) {
   color: var(--kb-color-text-secondary);
   line-height: var(--kb-typography-body-line-height);
 }
@@ -4063,7 +4053,7 @@ body.is-readable
     .business-proof-list small,
     .form-group legend,
     .business-request-form label,
-    .business-request-form label span,
+    .business-request-form label:not(.ds-field) span,
     .message-field,
     .consent-line span
   ) {

@@ -668,6 +668,10 @@ async function checkResponsiveLayouts(client, sessionId) {
         );
       }
 
+      if (route === "/business/request/") {
+        await checkBusinessContactLabel(client, sessionId, viewport.width);
+      }
+
       if (route === "/business/request/" && viewport.width <= 390) {
         await assertExpression(
           client,
@@ -682,6 +686,59 @@ async function checkResponsiveLayouts(client, sessionId) {
   }
 
   results.push(`responsive layouts checked at 320, 390, 768 and 1440px on ${routes.length} routes`);
+}
+
+function contrastRatio(foreground, background) {
+  const luminance = (rgb) => {
+    const [r, g, b] = rgb.slice(0, 3).map((component) => {
+      const channel = component / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+async function checkBusinessContactLabel(client, sessionId, width) {
+  const result = await evaluate(
+    client,
+    sessionId,
+    `(() => {
+      const input = document.querySelector('input[name="contactPerson"]');
+      const label = input?.labels?.[0]?.querySelector("span");
+      const group = label?.closest("fieldset");
+      if (!label || !group || !label.getClientRects().length) return null;
+
+      const style = getComputedStyle(label);
+      const color = style.color;
+      const tokenColor = style.getPropertyValue("--kb-component-form-label-color").trim();
+      const probe = document.createElement("span");
+      probe.style.color = tokenColor;
+      label.append(probe);
+      const usesTokenColor = tokenColor !== "" && getComputedStyle(probe).color === color;
+      probe.remove();
+
+      const channels = (value) => value.match(/[\\d.]+/g).map(Number);
+      const contrast = ${contrastRatio.toString()};
+      const backgroundLayers = [];
+      for (let element = group; element; element = element.parentElement) {
+        const layer = channels(getComputedStyle(element).backgroundColor);
+        backgroundLayers.push(layer);
+        if ((layer[3] ?? 1) === 1) break;
+      }
+      const background = backgroundLayers.reduceRight((base, [r, g, b, alpha = 1]) =>
+          [r, g, b].map((channel, index) => channel * alpha + base[index] * (1 - alpha)),
+          [255, 255, 255]
+      );
+      return { usesTokenColor, ratio: contrast(channels(color), background) };
+    })()`
+  );
+  assert(
+    result?.usesTokenColor && result.ratio >= 4.5,
+    `business contact label uses the form token and meets AA contrast at ${width}px: ${JSON.stringify(result)}`
+  );
 }
 
 async function checkMobileB2GRequest(client, sessionId) {
@@ -758,15 +815,7 @@ async function checkReadabilityToggle(client, sessionId) {
         '.business-calculator-form input:not([type="checkbox"])'
       ];
       const parse = (value) => (value.match(/[\\d.]+/g) || []).slice(0, 3).map(Number);
-      const luminance = (value) => {
-        const channels = parse(value).map((channel) => {
-          const normalized = channel / 255;
-          return normalized <= 0.04045
-            ? normalized / 12.92
-            : ((normalized + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-      };
+      const contrast = ${contrastRatio.toString()};
       const background = (element) => {
         let current = element;
         while (current) {
@@ -782,11 +831,7 @@ async function checkReadabilityToggle(client, sessionId) {
         const foreground = getComputedStyle(element).color;
         const elementBackground = getComputedStyle(element).backgroundColor;
         const surface = background(element);
-        const foregroundLuminance = luminance(foreground);
-        const backgroundLuminance = luminance(surface);
-        const ratio =
-          (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
-          (Math.min(foregroundLuminance, backgroundLuminance) + 0.05);
+        const ratio = contrast(parse(foreground), parse(surface));
         return {
           selector,
           foreground,
@@ -817,6 +862,8 @@ async function checkReadabilityToggle(client, sessionId) {
     })()`,
     "readability mode keeps secondary business links visible"
   );
+  await navigate(client, sessionId, "/business/request/");
+  await checkBusinessContactLabel(client, sessionId, desktopViewport().width);
   results.push("readability mode toggle ok");
 }
 
@@ -1202,19 +1249,10 @@ async function submitBusinessLeadForm(client, sessionId) {
       const status = document.querySelector(".form-status");
       const title = status?.querySelector("strong");
       if (!status || !title) return false;
+      const ratio = ${contrastRatio.toString()};
       const contrast = () => {
         const parse = (color) => (color.match(/[\\d.]+/g) ?? []).slice(0, 3).map(Number);
-        const luminance = (color) => {
-          const channels = parse(color).map((channel) => {
-            const value = channel / 255;
-            return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-          });
-          return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-        };
-        const foreground = luminance(getComputedStyle(title).color);
-        const background = luminance(getComputedStyle(status).backgroundColor);
-        return (Math.max(foreground, background) + 0.05) /
-          (Math.min(foreground, background) + 0.05);
+        return ratio(parse(getComputedStyle(title).color), parse(getComputedStyle(status).backgroundColor));
       };
       const originalClass = status.className;
       status.className = "form-status is-success";
@@ -1281,6 +1319,21 @@ async function captureVisualSamples(client, sessionId, directory) {
         `${path} has no horizontal overflow for screenshot viewport ${viewportName}`
       );
       await writeScreenshot(client, sessionId, join(directory, `${name}-${viewportName}.png`));
+      if (path === "/business/request/") {
+        await evaluate(
+          client,
+          sessionId,
+          `document.querySelector('[name="contactPerson"]')?.scrollIntoView({
+            block: "center",
+            behavior: "instant"
+          })`
+        );
+        await writeScreenshot(
+          client,
+          sessionId,
+          join(directory, `business-contact-${viewportName}.png`)
+        );
+      }
     }
   }
 

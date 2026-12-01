@@ -24,7 +24,7 @@
 
 ## CMS allowed choices
 
-Editorial catalog records may change copy and approved links. The business contact-person field uses the shared `FormField` appearance. Its autocomplete and length limit are part of the form contract.
+Editorial catalog records may change copy and approved links. The shared `FormField` reads the active theme's form label and hint tokens. Its autocomplete and length limit are part of the form contract.
 
 CMS may store only these governed choices:
 
