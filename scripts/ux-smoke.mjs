@@ -725,7 +725,7 @@ async function checkResponsiveLayouts(client, sessionId) {
           sessionId,
           `(() => {
             const nav = document.querySelector(".business-audience-nav");
-            return nav?.querySelectorAll('a[href^="/business/"]').length === 3 &&
+            return nav?.querySelectorAll(${JSON.stringify('a[href^="' + routePath("/business/") + '"]')}).length === 3 &&
               nav.getBoundingClientRect().bottom <= window.innerHeight;
           })()`,
           `business audience routes are visible without scrolling at ${viewport.width}px`
