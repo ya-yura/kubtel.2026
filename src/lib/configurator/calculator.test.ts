@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import individual from "@content/configurator/individual.json";
 import { calculateConfiguratorPrice } from "@lib/configurator/calculator";
 import type { ConfiguratorCatalog } from "@models/configurator";
+
+const individualCatalog = individual as ConfiguratorCatalog;
 
 const catalog: ConfiguratorCatalog = {
   title: "Тестовый каталог",
@@ -356,5 +359,43 @@ describe("calculateConfiguratorPrice", () => {
       monthlyPrice: 890,
       oneTimePrice: 4990
     });
+  });
+
+  it.each([1, 4])("charges a flat 200 rubles for router rental with %i units", (count) => {
+    const service = individualCatalog.services.find((item) => item.id === "internet");
+    expect(service).toBeDefined();
+    const fields = service!.fields.filter((field) =>
+      ["internet-equipment", "internet-router", "router-rent-count"].includes(field.id)
+    );
+    const result = calculateConfiguratorPrice(
+      { ...individualCatalog, services: [{ ...service!, fields }] },
+      "internet",
+      {
+        "internet-equipment": true,
+        "internet-router": "router-rent",
+        "router-rent-count": count
+      }
+    );
+
+    expect(result.monthlyTotal).toBe(200);
+  });
+
+  it.each([1, 4])("charges a flat 200 rubles for TV box rental with %i units", (count) => {
+    const service = individualCatalog.services.find((item) => item.id === "internet");
+    expect(service).toBeDefined();
+    const fields = service!.fields.filter((field) =>
+      ["internet-tv", "tv-device", "tv-device-rent-count"].includes(field.id)
+    );
+    const result = calculateConfiguratorPrice(
+      { ...individualCatalog, services: [{ ...service!, fields }] },
+      "internet",
+      {
+        "internet-tv": true,
+        "tv-device": "tv-device-rent",
+        "tv-device-rent-count": count
+      }
+    );
+
+    expect(result.monthlyTotal).toBe(300);
   });
 });

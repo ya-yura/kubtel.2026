@@ -88,8 +88,8 @@
             {
               "id": "tv-device-rent",
               "label": "Аренда приставки",
-              "description": "Стоимость указана за одну приставку в месяц",
-              "monthlyPrice": 0,
+              "description": "200 ₽ в месяц за любое количество приставок",
+              "monthlyPrice": 200,
               "oneTimePrice": 0
             },
             {
@@ -113,7 +113,7 @@
           "min": 1,
           "max": 5,
           "defaultValue": 1,
-          "monthlyPrice": 150,
+          "monthlyPrice": 0,
           "oneTimePrice": 0
         },
         {
@@ -204,8 +204,8 @@
             {
               "id": "router-rent",
               "label": "Аренда роутера",
-              "description": "Стоимость указана за один роутер в месяц",
-              "monthlyPrice": 0,
+              "description": "200 ₽ в месяц за любое количество роутеров",
+              "monthlyPrice": 200,
               "oneTimePrice": 0
             },
             {
@@ -229,7 +229,7 @@
           "min": 1,
           "max": 5,
           "defaultValue": 1,
-          "monthlyPrice": 150,
+          "monthlyPrice": 0,
           "oneTimePrice": 0
         },
         {

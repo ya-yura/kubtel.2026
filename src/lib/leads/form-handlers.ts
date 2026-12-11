@@ -3,11 +3,6 @@ import editorialCopy from "@content/copy/lib/leads/form-handlers.json";
 import { trackServerEvent } from "@lib/analytics/server";
 import { saveCareerApplicationToCms } from "@lib/careers/cms-delivery";
 import {
-  CareerResumeError,
-  validateCareerResumeFile,
-  type CareerResumeAttachment
-} from "@lib/careers/resume";
-import {
   careerApplicationFormSchema,
   hasHoneypotValue as hasCareerHoneypotValue,
   isSuspiciousSubmitSpeed as isSuspiciousCareerSubmitSpeed
@@ -420,33 +415,17 @@ export async function handleCareerApplicationFormPost(
       vacancies,
       userAgent: request.headers.get("user-agent")
     });
-    let resumeAttachment: CareerResumeAttachment | null;
-
-    try {
-      resumeAttachment = await validateCareerResumeFile(formData.get("resumeFile"), application.id);
-    } catch (error) {
-      if (error instanceof CareerResumeError) {
-        return createFormError(error.message, 400);
-      }
-
-      throw error;
-    }
-
-    application.resume.fileName = resumeAttachment?.originalName ?? null;
-
     const delivery = await Promise.all([
       saveCareerApplicationToCms(application),
       sendLeadToCrm(application),
       sendLeadToTelegram(application),
-      sendCareerApplicationToEmail(application, resumeAttachment)
+      sendCareerApplicationToEmail(application)
     ]);
-    const resumeEmailDelivery = delivery.find((result) => result.channel === "email");
     const shouldSaveToOutbox =
       delivery.some((result) => result.status === "failed") ||
-      delivery.every((result) => result.status === "skipped") ||
-      (resumeAttachment !== null && resumeEmailDelivery?.status !== "sent");
+      delivery.every((result) => result.status === "skipped");
     const outboxResult = shouldSaveToOutbox
-      ? await saveLeadToOutbox(application, delivery, resumeAttachment)
+      ? await saveLeadToOutbox(application, delivery)
       : createSkippedOutboxResult();
     const allDelivery = [...delivery, outboxResult];
 

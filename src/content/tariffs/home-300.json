@@ -12,7 +12,7 @@
   "includedServices": ["домашний интернет"],
   "availableOptions": ["routerRent", "staticIp", "tvPack"],
   "connectionPrice": null,
-  "routerRentPrice": 150,
+  "routerRentPrice": null,
   "staticIpPrice": 150,
   "isFeatured": true,
   "sortOrder": 20,

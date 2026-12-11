@@ -144,6 +144,25 @@ try {
   await checkRoute(client, sessionId, "/connect/", "Соберите свои услуги");
   await checkRoute(client, sessionId, "/support/", "Поддержка");
   await checkRoute(client, sessionId, "/contacts/", "Контакты");
+  await checkRoute(client, sessionId, "/careers/", "Работа в Kubtel");
+  const careerFormUploadState = await evaluate(
+    client,
+    sessionId,
+    `(() => {
+      const form = document.querySelector('[data-career-application-form]');
+      return {
+        hasForm: form !== null,
+        fileInputs: form?.querySelectorAll('input[type="file"]').length ?? -1,
+        enctype: form?.getAttribute("enctype") ?? null
+      };
+    })()`
+  );
+  assert(
+    careerFormUploadState.hasForm &&
+      careerFormUploadState.fileInputs === 0 &&
+      careerFormUploadState.enctype === null,
+    `career application form still exposes file uploads: ${JSON.stringify(careerFormUploadState)}`
+  );
   await checkRoute(client, sessionId, "/about/", "Kubtel");
   await checkRoute(client, sessionId, "/devices/", "Оборудование");
   await checkRoute(client, sessionId, "/search/", "Найти раздел");
@@ -297,9 +316,43 @@ async function checkResidentialServicePages(client, sessionId) {
     sessionId,
     `(() => {
       const panel = document.querySelector('[data-tab-panel-id="channels"]');
-      return panel !== null && !panel.hidden && panel.innerText.includes("БелРос");
+      return panel !== null && !panel.hidden && panel.textContent.includes("БелРос");
     })()`,
     "TV channel tab reveals the channel list"
+  );
+  await assertExpression(
+    client,
+    sessionId,
+    `(() => {
+      const groups = Array.from(document.querySelectorAll('[data-channel-group]'));
+      const total = document.querySelector('.channel-group-controls strong')?.textContent?.trim();
+      return groups.length > 0 && groups.every((group) => !group.open) &&
+        groups.every((group) => Number(group.querySelector('.channel-group-count')?.textContent) > 0) &&
+        Number(total) === document.querySelectorAll('[data-channel]').length;
+    })()`,
+    "TV categories start collapsed and show channel counts"
+  );
+  await evaluate(
+    client,
+    sessionId,
+    `document.querySelector('[data-channels-open-all]')?.click() === undefined`
+  );
+  await assertExpression(
+    client,
+    sessionId,
+    "Array.from(document.querySelectorAll('[data-channel-group]')).every((group) => group.open)",
+    "TV category control expands every group"
+  );
+  await evaluate(
+    client,
+    sessionId,
+    `document.querySelector('[data-channels-close-all]')?.click() === undefined`
+  );
+  await assertExpression(
+    client,
+    sessionId,
+    "Array.from(document.querySelectorAll('[data-channel-group]')).every((group) => !group.open)",
+    "TV category control collapses every group"
   );
 
   await setViewport(client, sessionId, mobileViewport());
@@ -575,6 +628,17 @@ async function checkMobilePath(client, sessionId) {
     sessionId,
     `document.querySelector(".mobile-nav")?.open === true`,
     "mobile menu can be opened"
+  );
+  await assertExpression(
+    client,
+    sessionId,
+    `(() => {
+      const options = [...new Set(Array.from(document.querySelectorAll('[data-location-option]'), (item) => item.dataset.locationOption))];
+      const current = Array.from(document.querySelectorAll('[data-location-current]')).map((item) => item.textContent?.trim());
+      return JSON.stringify(options) === JSON.stringify(["Краснодар", "Динская", "Яблоновский", "Тлюстенхабль", "Новая Адыгея"]) &&
+        current.every((location) => location === "Краснодар");
+    })()`,
+    "location selector contains the five current areas and defaults to Krasnodar"
   );
   const mobileMenuLayout = await evaluate(
     client,
@@ -953,6 +1017,41 @@ async function checkBusinessCalculator(client, sessionId) {
         !text.includes("3 дня");
     })()`,
     "CCTV calculator uses the approved default archive price"
+  );
+  await navigate(client, sessionId, "/business/?calculator=telephony#business-calculators");
+  await waitForExpression(
+    client,
+    sessionId,
+    `(() => {
+      const panel = document.querySelector('[data-service-panel="telephony"].is-active');
+      return (panel?.querySelector('[data-calculator-monthly]')?.innerText ?? "")
+        .replace(/\\D/g, "").includes("710");
+    })()`,
+    "digital unlimited ordinary telephony includes the monthly line fee"
+  );
+  await evaluate(
+    client,
+    sessionId,
+    `(() => {
+      const panel = document.querySelector('[data-service-panel="telephony"].is-active');
+      const connection = panel?.querySelector('input[name="connectionType"][value="analog"]');
+      const tariff = panel?.querySelector('input[name="tariff"][value="timed"]');
+      if (!connection || !tariff) return false;
+      connection.checked = true;
+      tariff.checked = true;
+      connection.dispatchEvent(new Event("change", { bubbles: true }));
+      tariff.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    })()`
+  );
+  await waitForExpression(
+    client,
+    sessionId,
+    `(() => {
+      const monthly = document.querySelector('[data-service-panel="telephony"].is-active [data-calculator-monthly]')?.innerText ?? "";
+      return monthly.replace(/\\D/g, "").includes("244");
+    })()`,
+    "analog ordinary telephony includes the monthly line fee"
   );
   const cctvInputsSet = await evaluate(
     client,

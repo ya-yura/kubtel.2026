@@ -62,14 +62,28 @@ function getChannelLogoSrc(path: string): string {
     </div>
     <p class="channel-result" data-channel-result aria-live="polite">{editorialCopy.p_9}</p>
   </div>
+  <div class="channel-group-controls">
+    <p>{editorialCopy.label_17} <strong>{channelCount}</strong></p>
+    <div>
+      <button type="button" class="card-action" data-channels-open-all>
+        {editorialCopy.button_18}
+      </button>
+      <button type="button" class="card-action is-secondary" data-channels-close-all>
+        {editorialCopy.button_19}
+      </button>
+    </div>
+  </div>
   <div class="channel-groups">
     {
       groups.map((group) => (
-        <section class="channel-group" data-channel-group={group.id}>
-          <div class="channel-group-head">
+        <details class="channel-group" data-channel-group={group.id}>
+          <summary class="channel-group-head">
+            <span class="channel-group-chevron" aria-hidden="true">
+              ›
+            </span>
             <h3>{group.title}</h3>
-            <span>{group.channels.length}</span>
-          </div>
+            <span class="channel-group-count">{group.channels.length}</span>
+          </summary>
           <ul class="channel-grid">
             {group.channels.map((channel) => (
               <li
@@ -116,7 +130,7 @@ function getChannelLogoSrc(path: string): string {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       ))
     }
   </div>
@@ -132,6 +146,7 @@ function getChannelLogoSrc(path: string): string {
     const search = root.querySelector<HTMLInputElement>("[data-channel-search]");
     const result = root.querySelector<HTMLElement>("[data-channel-result]");
     const empty = root.querySelector<HTMLElement>("[data-channel-empty]");
+    const groups = Array.from(root.querySelectorAll<HTMLDetailsElement>("[data-channel-group]"));
     let activeCategory = "all";
 
     root.querySelectorAll<HTMLImageElement>("[data-channel-logo]").forEach((image) => {
@@ -155,8 +170,13 @@ function getChannelLogoSrc(path: string): string {
         visibleCount += isVisible ? 1 : 0;
       });
 
-      root.querySelectorAll<HTMLElement>("[data-channel-group]").forEach((group) => {
-        group.hidden = group.querySelectorAll("[data-channel]:not([hidden])").length === 0;
+      groups.forEach((group) => {
+        const hasVisibleChannels =
+          group.querySelectorAll("[data-channel]:not([hidden])").length > 0;
+        group.hidden = !hasVisibleChannels;
+        if ((query || activeCategory !== "all") && hasVisibleChannels) {
+          group.open = true;
+        }
       });
 
       if (result) {
@@ -183,6 +203,21 @@ function getChannelLogoSrc(path: string): string {
         update();
       });
     });
+
+    root
+      .querySelector<HTMLButtonElement>("[data-channels-open-all]")
+      ?.addEventListener("click", () => {
+        groups.forEach((group) => {
+          if (!group.hidden) group.open = true;
+        });
+      });
+    root
+      .querySelector<HTMLButtonElement>("[data-channels-close-all]")
+      ?.addEventListener("click", () => {
+        groups.forEach((group) => {
+          group.open = false;
+        });
+      });
 
     update();
   });
@@ -264,6 +299,81 @@ function getChannelLogoSrc(path: string): string {
 
   .channel-panel .channel-group {
     padding: 1.25rem;
+  }
+
+  .channel-panel .channel-group-head {
+    align-items: center;
+    cursor: pointer;
+    display: grid;
+    gap: 0.65rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    list-style: none;
+    margin: -0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+  }
+
+  .channel-panel .channel-group-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .channel-panel .channel-group-head h3 {
+    margin: 0;
+  }
+
+  .channel-panel .channel-group-chevron {
+    color: var(--kb-color-action-primary-background);
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform var(--kb-motion-duration-fast) var(--kb-motion-easing-standard);
+  }
+
+  .channel-panel .channel-group[open] .channel-group-chevron {
+    transform: rotate(90deg);
+  }
+
+  .channel-panel .channel-group-count {
+    background: var(--kb-color-surface-soft);
+    border-radius: var(--kb-shape-pill);
+    color: var(--kb-color-text-secondary);
+    min-width: 2rem;
+    padding: 0.2rem 0.55rem;
+    text-align: center;
+  }
+
+  .channel-panel .channel-group-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin: 1.25rem 0 0.75rem;
+  }
+
+  .channel-panel .channel-group-controls p,
+  .channel-panel .channel-group-controls div {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .channel-panel .channel-group-controls p {
+    background: var(--kb-color-surface-soft);
+    border: 1px solid var(--kb-component-card-border);
+    border-radius: var(--kb-shape-pill);
+    color: var(--kb-color-text-secondary);
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .channel-panel .channel-group-controls .card-action {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    min-height: 2.75rem;
+    width: auto;
   }
 
   .channel-panel .channel-grid > li {

@@ -138,20 +138,6 @@ collections:
               "name": "data_1",
               "widget": "string"
             }
-      - name: lib_careers_resume
-        label: Проверка резюме
-        file: src/content/copy/lib/careers/resume.json
-        fields:
-          - {
-              "label": "Файл резюме должен быть не больше 5 МБ.",
-              "name": "data_1",
-              "widget": "string"
-            }
-          - {
-              "label": "Разрешены PDF, DOC, DOCX, RTF и TXT с корректным MIME-типом.",
-              "name": "data_2",
-              "widget": "string"
-            }
       - name: lib_careers_cms_delivery
         label: Доставка откликов
         file: src/content/copy/lib/careers/cms-delivery.json
@@ -228,12 +214,8 @@ collections:
           - { "label": "Краснодар", "name": "data_29", "widget": "string" }
           - { "label": "Краснодар", "name": "data_30", "widget": "string" }
           - { "label": "Динская", "name": "data_31", "widget": "string" }
-          - { "label": "Анапа", "name": "data_32", "widget": "string" }
-          - { "label": "Тимашевск", "name": "data_33", "widget": "string" }
           - { "label": "Яблоновский", "name": "data_34", "widget": "string" }
           - { "label": "Тлюстенхабль", "name": "data_35", "widget": "string" }
-          - { "label": "Агроном", "name": "data_36", "widget": "string" }
-          - { "label": "Дружелюбный", "name": "data_37", "widget": "string" }
           - { "label": "Новая Адыгея", "name": "data_38", "widget": "string" }
           - { "label": "2026-05-07", "name": "data_39", "widget": "string" }
           - {
@@ -976,7 +958,6 @@ collections:
           - { "label": "Имя:", "name": "data_43", "widget": "string" }
           - { "label": "Телефон:", "name": "data_44", "widget": "string" }
           - { "label": "Резюме:", "name": "data_45", "widget": "string" }
-          - { "label": "Файл резюме:", "name": "data_46", "widget": "string" }
           - { "label": "Комментарий:", "name": "data_47", "widget": "string" }
           - { "label": "Источник:", "name": "data_48", "widget": "string" }
           - {
@@ -1393,7 +1374,6 @@ collections:
               "widget": "string",
               "required": true
             }
-          - { "label": "Файл резюме", "name": "span_37", "widget": "string", "required": true }
           - {
               "label": "Дополнительная информация",
               "name": "span_38",
@@ -1476,6 +1456,12 @@ collections:
             }
           - { "label": "Напишите на", "name": "message_53", "widget": "string", "required": true }
           - { "label": "или позвоните", "name": "message_54", "widget": "string", "required": true }
+          - {
+              "label": "Отклик можно отправить без файла резюме. Укажите ссылку на него в форме.",
+              "name": "message_55",
+              "widget": "string",
+              "required": true
+            }
       - name: pages_individual_cctv_index
         label: "Видеонаблюдение"
         file: src/content/copy/pages/individual/cctv/index.json
@@ -4253,6 +4239,12 @@ collections:
           - { "label": "Серия ПРО:", "name": "message_101", "widget": "string" }
           - { "label": "Виртуальная АТС:", "name": "message_102", "widget": "string" }
           - { "label": "ГБ RAM", "name": "message_103", "widget": "string" }
+          - {
+              "label": "₽/мес. абонплата за линию",
+              "name": "data_109",
+              "widget": "string",
+              "required": true
+            }
           - { "label": "Размещение:", "name": "message_104", "widget": "string" }
           - { "label": "Вт, интернет", "name": "message_105", "widget": "string" }
           - { "label": "ежемесячно", "name": "message_106", "widget": "string" }
@@ -5199,6 +5191,9 @@ collections:
               "required": true
             }
           - { "label": "выбрана", "name": "message_14", "widget": "string", "required": true }
+          - { "label": "Всего каналов:", "name": "label_17", "widget": "string", "required": true }
+          - { "label": "Развернуть все", "name": "button_18", "widget": "string", "required": true }
+          - { "label": "Свернуть все", "name": "button_19", "widget": "string", "required": true }
       - name: components_ui_configuratorfield
         label: "Поля конфигуратора"
         file: src/content/copy/components/ui/ConfiguratorField.json

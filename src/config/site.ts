@@ -74,12 +74,8 @@ export const SITE = {
   serviceLocations: [
     editorialCopy.data_30,
     editorialCopy.data_31,
-    editorialCopy.data_32,
-    editorialCopy.data_33,
     editorialCopy.data_34,
     editorialCopy.data_35,
-    editorialCopy.data_36,
-    editorialCopy.data_37,
     editorialCopy.data_38
   ],
   countryCode: "RU",

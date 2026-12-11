@@ -184,7 +184,6 @@ function formatTelegramCareerApplication(lead: CareerApplicationSubmission): str
     `${editorialCopy.data_44}${escapeHtml(lead.applicant.phone)}`,
     `Email: ${escapeHtml(lead.applicant.email)}`,
     lead.resume.url ? `${editorialCopy.data_45}${escapeHtml(lead.resume.url)}` : null,
-    lead.resume.fileName ? `${editorialCopy.data_46}${escapeHtml(lead.resume.fileName)}` : null,
     lead.message ? `${editorialCopy.data_47}${escapeHtml(lead.message)}` : null,
     `${editorialCopy.data_48}${escapeHtml(lead.sourcePath)}`
   ]

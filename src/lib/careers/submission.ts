@@ -84,7 +84,7 @@ export function buildCareerApplicationSubmission({
     message: input.message || null,
     resume: {
       url: input.resumeUrl || null,
-      fileName: input.resumeFile || null
+      fileName: null
     },
     routing: {
       pipeline: "hr",

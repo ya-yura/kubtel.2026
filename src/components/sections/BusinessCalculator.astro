@@ -44,7 +44,11 @@ const getChoiceDescription = (fieldName: string, optionValue: string) => {
       telephonyPricing.ordinary.connectionOneTime[
         optionValue as keyof typeof telephonyPricing.ordinary.connectionOneTime
       ];
-    return `${formatTelephonyPrice(price)}${editorialCopy.data_81}`;
+    const monthlyPrice =
+      telephonyPricing.ordinary.lineMonthly[
+        optionValue as keyof typeof telephonyPricing.ordinary.lineMonthly
+      ];
+    return `${formatTelephonyPrice(price)}${editorialCopy.data_81} · ${formatTelephonyPrice(monthlyPrice)}${editorialCopy.data_109}`;
   }
 
   if (optionValue === "timed") {
@@ -555,7 +559,8 @@ const formatAdditionalDigitalPorts = (quantity: number) => {
         : editorialCopy.unlimitedTrafficNotice;
 
     if (variant === "basic") {
-      const monthly = pricing.ordinary.monthly[tariff];
+      const monthly =
+        pricing.ordinary.monthly[tariff] + pricing.ordinary.lineMonthly[connectionType];
       const oneTime = pricing.ordinary.connectionOneTime[connectionType];
       pushCalculatedLine(
         result,

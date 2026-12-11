@@ -129,7 +129,7 @@ export function calculateOrdinaryTelephony(
 ): BusinessCalculationResult<OrdinaryTelephonyInput> {
   return completeTelephonyCalculation(
     input,
-    pricing.ordinary.monthly[input.tariff],
+    pricing.ordinary.monthly[input.tariff] + pricing.ordinary.lineMonthly[input.connectionType],
     pricing.ordinary.connectionOneTime[input.connectionType],
     `${editorialCopy.data_25}${getConnectionLabel(input.connectionType)}, ${getTariffLabel(input.tariff)}`
   );
