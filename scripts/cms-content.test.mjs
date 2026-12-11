@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import { validateSnapshot } from "./cms-content.mjs";
 
@@ -35,4 +36,44 @@ test("rejects duplicate, unknown and unsafe keys", () => {
       validateSnapshot(snapshot(about, { ...replacement, sourceKey: "other/new.json" }), sources),
     /неизвестный ключ/
   );
+});
+
+test("publishes existing Strapi content with the updated service contracts", () => {
+  const keys = [
+    "copy/components/sections/ChannelList.json",
+    "copy/pages/careers.json",
+    "business/telephony-pricing.json",
+    "configurator/individual.json",
+    "tariff-options.json",
+    "tariffs/home-100.json"
+  ];
+  const sources = keys.map((sourceKey) => ({
+    sourceKey,
+    data: JSON.parse(readFileSync(`src/content/${sourceKey}`, "utf8"))
+  }));
+  const records = structuredClone(sources);
+  const [channels, careers, telephony, configurator, options, tariff] = records.map(
+    ({ data }) => data
+  );
+  channels.p_3 = "Подборка редактора";
+  delete channels.button_18;
+  delete channels.button_19;
+  delete channels.label_17;
+  delete careers.message_55;
+  careers.span_37 = "Файл резюме";
+  delete telephony.ordinary.lineMonthly;
+  const fields = configurator.services.find(({ id }) => id === "internet").fields;
+  fields.find(({ id }) => id === "router-rent-count").monthlyPrice = 150;
+  fields
+    .find(({ id }) => id === "internet-router")
+    .choices.find(({ id }) => id === "router-rent").monthlyPrice = 0;
+  options.routerRent.monthly = 150;
+  tariff.routerRentPrice = 150;
+  records.push({ sourceKey: "copy/lib/careers/resume.json", data: { data_1: "Архив" } });
+  const adapted = validateSnapshot(snapshot(...records), sources);
+  const expected = structuredClone(sources);
+  expected[0].data.p_3 = "Подборка редактора";
+  assert.deepEqual(adapted, expected);
+  assert.equal(options.routerRent.monthly, 150);
+  assert.deepEqual(validateSnapshot(snapshot(...adapted), sources), adapted);
 });

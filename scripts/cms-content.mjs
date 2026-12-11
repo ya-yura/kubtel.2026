@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/pro
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { adaptServiceContent } from "./cms/service-content-release.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const contentRoot = resolve(root, "src/content");
@@ -41,8 +42,9 @@ export function validateSnapshot(snapshot, sources) {
     throw new Error("Неизвестный формат выгрузки CMS");
   }
   const expected = new Map(sources.map((record) => [record.sourceKey, record.data]));
+  const records = adaptServiceContent(snapshot.records, sources);
   const seen = new Set();
-  for (const { sourceKey, data } of snapshot.records) {
+  for (const { sourceKey, data } of records) {
     safePath(sourceKey);
     const canonical = sourceKey.toLowerCase();
     if (seen.has(canonical) || (!expected.has(sourceKey) && !isCollectionRecord(sourceKey))) {
@@ -67,7 +69,7 @@ export function validateSnapshot(snapshot, sources) {
       throw new Error(`Обязательная запись не опубликована в CMS: ${key}`);
     }
   }
-  return snapshot.records;
+  return records;
 }
 
 async function api(path, options = {}) {
@@ -174,8 +176,7 @@ async function main(command, path) {
   }
   if (command === "export") {
     const records = (await readRecords("published", { populate: "fields" })).map(toSnapshotRecord);
-    const snapshot = { version: 1, records };
-    validateSnapshot(snapshot, sources);
+    const snapshot = { version: 1, records: validateSnapshot({ version: 1, records }, sources) };
     await mkdir(dirname(resolve(path)), { recursive: true });
     const temporary = `${path}.${randomUUID()}.tmp`;
     await writeFile(temporary, JSON.stringify(snapshot) + "\n", { mode: 0o600, flag: "wx" });
