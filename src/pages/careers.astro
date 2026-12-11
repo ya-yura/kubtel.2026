@@ -16,7 +16,9 @@ const formStartedAt = Date.now().toString();
 const actionResult = isStaticPreview
   ? undefined
   : Astro.request.method === "POST"
-    ? await handleCareerApplicationFormPost(await Astro.request.formData(), Astro.request)
+    ? Astro.request.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data")
+      ? { status: 400 as const, error: { message: editorialCopy.message_55 } }
+      : await handleCareerApplicationFormPost(await Astro.request.formData(), Astro.request)
     : undefined;
 const actionData = actionResult?.data;
 const actionError = actionResult?.error;
@@ -125,7 +127,6 @@ const employmentLabels: Record<JobEmploymentType, string> = {
     <form
       class="business-request-form career-application-form"
       method="post"
-      enctype="multipart/form-data"
       action={isStaticPreview ? "#career-application" : Astro.url.pathname}
       data-career-application-form
       data-static-preview={isStaticPreview ? "true" : undefined}
@@ -202,10 +203,6 @@ const employmentLabels: Record<JobEmploymentType, string> = {
               maxlength="300"
               placeholder={editorialCopy.placeholder_36}
             />
-          </label>
-          <label class="form-field">
-            <span>{editorialCopy.span_37}</span>
-            <input name="resumeFile" type="file" accept=".pdf,.doc,.docx,.rtf,.txt" />
           </label>
         </div>
       </fieldset>

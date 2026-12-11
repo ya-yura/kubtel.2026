@@ -35,7 +35,6 @@ describe("buildCareerApplicationSubmission", () => {
         email: "irina@example.ru",
         vacancySlug: "support-specialist",
         resumeUrl: "https://example.ru/resume.pdf",
-        resumeFile: "resume.pdf",
         message: "Есть опыт в поддержке",
         consent: true,
         website: "",
@@ -48,7 +47,7 @@ describe("buildCareerApplicationSubmission", () => {
     expect(application.applicationType).toBe("career");
     expect(application.vacancy.title).toBe("Специалист технической поддержки");
     expect(application.resume.url).toBe("https://example.ru/resume.pdf");
-    expect(application.resume.fileName).toBe("resume.pdf");
+    expect(application.resume.fileName).toBeNull();
     expect(application.routing.pipeline).toBe("hr");
   });
 
@@ -62,7 +61,6 @@ describe("buildCareerApplicationSubmission", () => {
           email: "irina@example.ru",
           vacancySlug: "support-specialist",
           resumeUrl: "",
-          resumeFile: "",
           message: "",
           consent: true,
           website: "",

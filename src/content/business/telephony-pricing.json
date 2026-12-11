@@ -8,6 +8,10 @@
       "unlimited": 555,
       "timed": 0
     },
+    "lineMonthly": {
+      "analog": 244,
+      "digital": 155
+    },
     "trafficPerMinute": 0.6
   },
   "multichannel": {

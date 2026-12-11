@@ -3,7 +3,6 @@ import editorialCopy from "@content/copy/lib/integrations/email.json";
 import nodemailer from "nodemailer";
 import { getBusinessInquiryTitle } from "@lib/business/inquiry-topics";
 import { getSalesLeadEmail } from "@lib/integrations/lead-recipients";
-import type { CareerResumeAttachment } from "@lib/careers/resume";
 import type { CareerApplicationSubmission } from "@lib/careers/submission";
 import type { DeliveryResult } from "@lib/integrations/types";
 import type { BusinessLeadSubmission } from "@lib/leads/business-submission";
@@ -70,7 +69,6 @@ function isConfiguratorLead(
 
 export async function sendCareerApplicationToEmail(
   application: CareerApplicationSubmission,
-  attachment: CareerResumeAttachment | null,
   env = process.env
 ): Promise<DeliveryResult> {
   return sendEmail(
@@ -90,16 +88,7 @@ export async function sendCareerApplicationToEmail(
         `${editorialCopy.data_41}${application.sourcePath}`
       ]
         .filter((line): line is string => Boolean(line))
-        .join("\n"),
-      attachments: attachment
-        ? [
-            {
-              filename: attachment.safeName,
-              content: Buffer.from(attachment.bytes),
-              contentType: attachment.mimeType
-            }
-          ]
-        : undefined
+        .join("\n")
     },
     env
   );

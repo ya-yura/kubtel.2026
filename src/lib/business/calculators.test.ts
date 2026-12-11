@@ -44,7 +44,7 @@ describe("business calculators", () => {
   it("calculates ordinary telephony by connection type and tariff", () => {
     const result = calculateOrdinaryTelephony({ connectionType: "digital", tariff: "unlimited" });
 
-    expect(result.monthly).toBe(555);
+    expect(result.monthly).toBe(710);
     expect(result.oneTime).toBe(1000);
     expect(result.requiredConsultation).toBe(false);
   });
@@ -52,8 +52,15 @@ describe("business calculators", () => {
   it("uses the fixed one-time payment for analog ordinary connection", () => {
     const result = calculateOrdinaryTelephony({ connectionType: "analog", tariff: "timed" });
 
-    expect(result.monthly).toBe(0);
+    expect(result.monthly).toBe(244);
     expect(result.oneTime).toBe(5000);
+  });
+
+  it.each([
+    { connectionType: "digital" as const, tariff: "timed" as const, monthly: 155 },
+    { connectionType: "analog" as const, tariff: "unlimited" as const, monthly: 799 }
+  ])("includes line fee for $connectionType/$tariff ordinary telephony", (input) => {
+    expect(calculateOrdinaryTelephony(input).monthly).toBe(input.monthly);
   });
 
   it("declines port quantities in Russian summaries", () => {

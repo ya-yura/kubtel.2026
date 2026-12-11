@@ -53,7 +53,6 @@ export const careerApplicationFormSchema = z.object({
     (value) => value.length === 0 || /^https?:\/\/\S+$/i.test(value),
     editorialCopy.data_13
   ),
-  resumeFile: optionalText(180),
   message: optionalText(1200),
   consent: consentSchema,
   website: honeypotSchema.default(""),
